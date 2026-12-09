@@ -403,6 +403,11 @@ const ICON_RULES = [
   [/chou-fleur|brocoli/i, "🥦"], [/patate douce|pommes? de terre|rösti|parmentier/i, "🥔"], [/tofu/i, "🥢"], [/tarte/i, "🥧"],
   [/lentilles|pois chiches|haricots/i, "🫘"]
 ];
+/* Images : générées (img/s = vignette, img/l = grande) ou photo perso (IndexedDB, voir app.js).
+   L'émoji reste dessous : il sert de repli tant que l'image charge, ou si elle n'existe pas. */
+const userPhotos = new Map();
+const artSrc = (r, size) => userPhotos.get(r.id) || `img/${size}/${r.id}.webp`;
+const artFor = r => `<span class="art-emoji">${iconFor(r)}</span><img class="art-img" data-rid="${r.id}" src="${artSrc(r, "s")}" alt="" loading="lazy" decoding="async">`;
 function iconFor(r) {
   const veg = r.diet.includes("vegetarien");
   const rules = ICON_RULES.filter(x => !(veg && x[2]));

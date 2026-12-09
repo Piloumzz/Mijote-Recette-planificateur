@@ -1,5 +1,8 @@
 /* Mijote : service worker (hors ligne). Changez VERSION à chaque mise à jour des fichiers. */
-const VERSION = "mijote-v3.1.0";
+const VERSION = "mijote-v3.2.0";
+/* Les images de recettes ont leur propre cache : elles survivent aux mises à jour du code
+   et ne sont pas préchargées (environ 10 à 15 Mo au total), seulement gardées à la demande. */
+const IMG_CACHE = "mijote-img-v1", IMG_MAX = 400;
 const ASSETS = [
   "./", "index.html", "app.js", "engine.js", "data/recipes.js", "data/catalog.js", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png",
@@ -9,7 +12,7 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== IMG_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 /* Réseau d'abord pour la page (mises à jour visibles), cache d'abord pour le reste. */
 self.addEventListener("fetch", e => {
@@ -17,6 +20,13 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put("index.html", copy)); return res; }).catch(() => caches.match("index.html")));
+    return;
+  }
+  if (new URL(req.url).pathname.includes("/img/")) {
+    e.respondWith(caches.open(IMG_CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res.ok) c.put(req, res.clone()).then(() => c.keys()).then(ks => { if (ks.length > IMG_MAX) c.delete(ks[0]); });
+      return res;
+    }))));
     return;
   }
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {

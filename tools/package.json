@@ -1,0 +1,14 @@
+{
+  "name": "mijote-tools",
+  "private": true,
+  "type": "module",
+  "description": "Outils hors ligne de Mijote (génération des images). Non déployés : seul le contenu de img/ est servi.",
+  "scripts": {
+    "images": "node generate-images.mjs",
+    "images:dry": "node generate-images.mjs --dry-run"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -616,7 +616,7 @@ function slotHTML(sl, idx) {
   const double = sl.feeds !== undefined;
   return `<li class="meal" data-idx="${idx}" style="--c:${STYLE_COLOR[r.category]}">
     <button type="button" class="meal-open" data-open="${idx}" aria-haspopup="dialog" aria-label="Voir la recette ${esc(r.name)}, ${esc(label)}">
-      <span class="meal-art" aria-hidden="true">${iconFor(r)}</span>
+      <span class="meal-art" aria-hidden="true">${artFor(r)}</span>
       <span class="meal-body">
         <span class="meal-kicker"><span>${MEAL_LABEL[sl.meal]}</span><span class="cat"><i></i>${esc(STYLE_LABEL[r.category])}</span>${double ? `<span class="x2">× 2 pour demain midi</span>` : ""}</span>
         <span class="meal-name">${esc(r.name)}</span>
@@ -877,7 +877,7 @@ function catCard(r) {
   const inPlan = state.picker !== null && state.plan.slots.some((s, k) => s.rid === r.id && k !== state.picker && k !== state.plan.slots[state.picker].feeds);
   return `<li class="rcard${inPlan ? " is-used" : ""}" style="--c:${STYLE_COLOR[r.category]}">
     <button type="button" class="rcard-open" data-recipe="${r.id}" aria-haspopup="dialog">
-      <span class="meal-art" aria-hidden="true">${iconFor(r)}</span>
+      <span class="meal-art" aria-hidden="true">${artFor(r)}</span>
       <span class="meal-body"><span class="meal-kicker"><span class="cat"><i></i>${esc(isMain(r) ? STYLE_LABEL[r.category] : COURSE_LABEL[r.course])}</span>${h && h.n ? `<span class="cooked">${ICON.done.replace('width="20" height="20"', 'width="13" height="13"')} cuisiné${h.rating ? " · " + "★".repeat(h.rating) : ""}</span>` : ""}${inPlan ? `<span class="x2">déjà au planning</span>` : ""}</span>
         <span class="meal-name">${esc(r.name)}</span>
         <span class="meal-meta"><span class="pill">${ICON.clock}${fmtDur(totalTime(r))}</span><span class="pill">${eur(r.costPerPerson)} / pers.</span>${diffPill(r.difficulty)}</span></span>
@@ -954,7 +954,7 @@ function renderProgress({ intro = false } = {}) {
         ${acquired.length ? `<ul class="skill-list">${acquired.map(s => `<li class="on">${esc(s)}</li>`).join("")}</ul>` : `<p class="muted">Aucune pour l'instant. Ouvrez une recette et touchez « J'ai cuisiné ce plat » une fois terminée.</p>`}
         <h3 class="eyebrow">À découvrir</h3><ul class="skill-list">${toLearn.slice(0, 18).map(s => `<li>${esc(s)}</li>`).join("")}${toLearn.length > 18 ? `<li class="more">+ ${toLearn.length - 18}</li>` : ""}</ul></section>
       <section class="history card"><h2>Historique</h2>
-        ${recent.length ? `<ul class="hist-list">${recent.map(id => { const r = recipeById(id), h = state.history[id]; return `<li><button type="button" data-recipe="${id}"><span class="meal-art small" aria-hidden="true" style="--c:${STYLE_COLOR[r.category]}">${iconFor(r)}</span><span class="hist-txt"><span class="meal-name">${esc(r.name)}</span><span class="small muted">${new Date(h.last).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} · cuisiné ${h.n} ${plur(h.n, "fois", "fois")}</span></span><span class="stars-ro" aria-label="${h.rating ? h.rating + " sur 5" : "Pas de note"}">${h.rating ? "★".repeat(h.rating) + "☆".repeat(5 - h.rating) : ""}</span></button></li>`; }).join("")}</ul>` : `<p class="muted">Votre historique apparaîtra ici.</p>`}
+        ${recent.length ? `<ul class="hist-list">${recent.map(id => { const r = recipeById(id), h = state.history[id]; return `<li><button type="button" data-recipe="${id}"><span class="meal-art small" aria-hidden="true" style="--c:${STYLE_COLOR[r.category]}">${artFor(r)}</span><span class="hist-txt"><span class="meal-name">${esc(r.name)}</span><span class="small muted">${new Date(h.last).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} · cuisiné ${h.n} ${plur(h.n, "fois", "fois")}</span></span><span class="stars-ro" aria-label="${h.rating ? h.rating + " sur 5" : "Pas de note"}">${h.rating ? "★".repeat(h.rating) + "☆".repeat(5 - h.rating) : ""}</span></button></li>`; }).join("")}</ul>` : `<p class="muted">Votre historique apparaîtra ici.</p>`}
         ${recent.length ? `<button type="button" class="btn btn-ghost btn-sm" data-action="reset-history">Effacer la progression</button>` : ""}</section>
     </div>`;
   tween($("#pg-n"), lvl.cooked, fmtInt, 900);
@@ -1058,6 +1058,7 @@ function openRecipe(rid, opener, slotIdx) {
         <p class="rcp-cost">${eur(r.costPerPerson * portions)} pour ${portions} ${plur(portions, "portion", "portions")} · ${eur(r.costPerPerson)} par personne</p></div>
       <button type="button" class="x-btn" data-close aria-label="Fermer la recette">${CLOSE}</button>
     </header>
+    ${photoFigure(r)}
     <dl class="facts">${facts.map(([v, l]) => `<div class="fact"><dd>${v}</dd><dt>${l}</dt></div>`).join("")}</dl>
     ${notes.join("")}
     ${r.skills && r.skills.length ? `<section class="learn" aria-labelledby="learn-h"><h3 id="learn-h" class="eyebrow">Ce que vous allez apprendre</h3><ul>${r.skills.map(k => `<li>${esc(k)}</li>`).join("")}</ul></section>` : ""}
@@ -1073,6 +1074,70 @@ function openRecipe(rid, opener, slotIdx) {
   anim($(".rcp-art", root), [{ transform: "scale(.5) rotate(-20deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 800, delay: 120, easing: E_SPRING, fill: "backwards" });
   enter($$(".fact, .learn li, .ing-list li, .steps-tl li, .tips", root), { y: 10, delay: 200, step: 22, dur: 520 });
 }
+/* ---------- photos : image générée (img/l) ou photo perso stockée sur l'appareil (IndexedDB) ---------- */
+const PHOTO_DB = "mijote-photos", PHOTO_STORE = "photos";
+const photoDB = () => new Promise((res, rej) => {
+  if (!window.indexedDB) return rej(new Error("indexedDB indisponible"));
+  const q = indexedDB.open(PHOTO_DB, 1);
+  q.onupgradeneeded = () => q.result.createObjectStore(PHOTO_STORE);
+  q.onsuccess = () => res(q.result);
+  q.onerror = () => rej(q.error);
+});
+const photoTx = (mode, fn) => photoDB().then(db => new Promise((res, rej) => {
+  const tx = db.transaction(PHOTO_STORE, mode), st = tx.objectStore(PHOTO_STORE), out = fn(st);
+  tx.oncomplete = () => { db.close(); res(out && out.result); };
+  tx.onerror = tx.onabort = () => { db.close(); rej(tx.error); };
+}));
+function loadPhotos() {
+  return photoDB().then(db => new Promise(res => {
+    const out = [], q = db.transaction(PHOTO_STORE).objectStore(PHOTO_STORE).openCursor();
+    q.onsuccess = () => { const c = q.result; if (c) { out.push([c.key, c.value]); c.continue(); } else { db.close(); res(out); } };
+    q.onerror = () => { db.close(); res(out); };
+  })).then(rows => { rows.forEach(([id, blob]) => userPhotos.set(id, URL.createObjectURL(blob))); }).catch(() => {});
+}
+function photoFigure(r) {
+  const mine = userPhotos.has(r.id);
+  return `<figure class="rcp-photo" data-photo-fig="${r.id}">
+    <img class="art-img" data-rid="${r.id}" src="${artSrc(r, "l")}" alt="${mine ? "Votre photo de" : "Illustration de"} ${esc(r.name)}" decoding="async">
+    <figcaption class="rcp-photo-bar">${mine ? "" : `<span class="rcp-photo-note">Illustration générée</span>`}
+      <label class="chip chip-sm rcp-photo-btn"><input type="file" accept="image/*" class="sr-only" data-photo-in="${r.id}">${mine ? "Changer ma photo" : "Ma photo"}</label>
+      ${mine ? `<button type="button" class="chip chip-sm rcp-photo-btn" data-photo-del="${r.id}">Retirer</button>` : ""}</figcaption></figure>`;
+}
+function refreshPhoto(rid) {
+  const fig = $(`[data-photo-fig="${rid}"]`);
+  if (fig) { const r = recipeById(rid); fig.outerHTML = photoFigure(r); const lbl = $(`[data-photo-fig="${rid}"] label`); if (lbl) lbl.focus?.(); }
+}
+async function resizeImage(file, max = 1000) {
+  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const cv = document.createElement("canvas");
+  cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+  cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
+  bmp.close && bmp.close();
+  const blob = await new Promise(r => cv.toBlob(r, "image/webp", 0.82));
+  return blob && blob.type === "image/webp" ? blob : new Promise(r => cv.toBlob(r, "image/jpeg", 0.85));
+}
+document.addEventListener("error", e => { const t = e.target; if (t && t.classList && t.classList.contains("art-img")) { const fig = t.closest(".rcp-photo"); t.remove(); if (fig) fig.classList.add("no-img"); } }, true);
+document.addEventListener("change", async e => {
+  const inp = e.target.closest && e.target.closest("[data-photo-in]");
+  if (!inp || !inp.files || !inp.files[0]) return;
+  const rid = inp.dataset.photoIn;
+  try {
+    const blob = await resizeImage(inp.files[0]);
+    await photoTx("readwrite", st => st.put(blob, rid));
+    if (userPhotos.has(rid)) URL.revokeObjectURL(userPhotos.get(rid));
+    userPhotos.set(rid, URL.createObjectURL(blob));
+    refreshPhoto(rid); toast("Photo enregistrée sur cet appareil");
+  } catch (err) { toast("Impossible d'enregistrer cette photo"); }
+});
+document.addEventListener("click", async e => {
+  const b = e.target.closest && e.target.closest("[data-photo-del]");
+  if (!b) return;
+  const rid = b.dataset.photoDel;
+  try { await photoTx("readwrite", st => st.delete(rid)); } catch (err) { /* ignore */ }
+  if (userPhotos.has(rid)) { URL.revokeObjectURL(userPhotos.get(rid)); userPhotos.delete(rid); }
+  refreshPhoto(rid); toast("Photo retirée");
+});
 function markCooked(rid, rating) {
   const before = levelFor(state.history);
   const h = state.history[rid] || { n: 0, last: 0, rating: 0 };
@@ -1554,4 +1619,5 @@ if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) {
 load();
 updateTabs(true);
 render({ intro: true });
+loadPhotos().then(() => $$("img.art-img[data-rid]").forEach(img => { const u = userPhotos.get(img.dataset.rid); if (u) img.src = u; }));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { placeStepPill(true); updateTabs(true); const tr = $("#daynav"), a = tr && $("button.is-active", tr); if (a) movePill($(".daynav-pill", tr), a, true); });
