@@ -6,6 +6,8 @@
    Équipements : base, four, airfryer, micro-ondes, mixeur, vapeur
    difficulty : 1 facile, 2 intermédiaire, 3 avancé
    instructions : "Titre de l'étape|Texte" ; skills : techniques travaillées ; tips : astuces de chef
+   course : plat (défaut), entree, dessert, petit-dejeuner ; variants et batch : voir en fin de fichier
+   Les quantités écrites dans le texte des étapes sont pour 1 personne (comme baseQty).
    ============================================================ */
 const T = { SP: "sans-porc", H: "halal", SL: "sans-lactose", SG: "sans-gluten", VG: "vegetarien", VN: "vegan" };
 const i = (item, baseQty, unit = "g") => ({ item, baseQty, unit });
@@ -61,7 +63,7 @@ RECIPES.push(
     "Laquer|Badigeonner une seconde fois et passer 2 à 3 minutes sous le gril, en surveillant : le miel caramélise en quelques secondes. Le cœur doit rester légèrement nacré et se détacher en lamelles.",
     "Dresser|Répartir le riz, poser le saumon, les concombres égouttés et l'avocat tranché arrosé de citron vert. Napper de la laque réservée, parsemer de sésame et d'oignon vert."
   ],
-  tips: ["Un saumon trop cuit devient sec et blanchâtre en surface : sortez-le dès que la chair s'effeuille sous la pression du doigt.", "Le gril change tout : la laque doit bulle et brunir sur les bords, pas noircir."]
+  tips: ["Un saumon trop cuit devient sec et blanchâtre en surface : sortez-le dès que la chair s'effeuille sous la pression du doigt.", "Le gril change tout : la laque doit buller et brunir sur les bords, pas noircir."]
 },
 {
   id: "p04", name: "Escalope de dinde panée aux herbes, purée de patate douce et salade croquante", category: "proteine",
@@ -138,7 +140,7 @@ RECIPES.push(
     "Base aromatique|Dans la même cocotte, faire revenir l'oignon et le poivron en dés 6 minutes, puis l'ail 1 minute.",
     "Épices et concentré|Ajouter cumin, paprika, origan et concentré de tomate. Remuer 1 minute jusqu'à ce que le concentré fonce : il perd son goût de métal et devient sucré.",
     "Mijoter|Remettre la viande, les tomates et 100 ml d'eau par personne. Couvrir à moitié et laisser frémir 30 minutes, puis ajouter les haricots rincés et poursuivre 10 minutes. Goûter : un trait de citron vert et une pincée de sucre équilibrent l'acidité si besoin.",
-    "Riz|Cuire le riz rincé dans 2 fois son volume d'eau salée, couvert, 12 minutes.",
+    "Riz|Cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes à feu très doux, puis 5 minutes de repos hors du feu sans soulever le couvercle.",
     "Crème au citron vert|Mélanger le yaourt avec le zeste et un peu de jus de citron vert. Servir le chili sur le riz, avec une cuillère de crème et la coriandre."
   ],
   tips: ["Le chili est meilleur réchauffé le lendemain : les épices ont le temps de se fondre.", "Le concentré de tomate « pincé » (cuit dans le gras) est un réflexe de chef dans toutes les sauces tomate."]
@@ -198,10 +200,10 @@ RECIPES.push(
   ingredients: [i("Bœuf haché 15 % MG", 160), i("Échalote", 1.5, "pièce"), i("Vinaigre de cidre", 1, "càs"), i("Crème liquide 30 %", 30, "ml"), i("Moutarde à l'ancienne", 1, "càc"), i("Pomme de terre grenaille", 220), i("Haricots verts", 120), i("Beurre", 15), i("Huile d'olive", 15, "ml"), i("Persil plat", 5), i("Thym", 0.5, "càc")],
   instructions: [
     "Pommes de terre|Couper les grenailles en deux, les cuire 8 minutes à l'eau bouillante salée, égoutter et laisser sécher à l'air 5 minutes.",
-    "Façonner|Former le steak sans trop le tasser (un steak compressé devient caoutchouteux), sur 2,5 cm d'épaisseur. Creuser légèrement le centre avec le pouce : il ne gonflera pas en boule à la cuisson. Saler juste avant de cuire.",
+    "Façonner|Former le steak sans trop le tasser (un steak compressé devient caoutchouteux), sur 2 cm d'épaisseur. Creuser légèrement le centre avec le pouce : il ne gonflera pas en boule à la cuisson. Saler juste avant de cuire.",
     "Sauter les pommes de terre|Les faire dorer face coupée dans l'huile et la moitié du beurre à feu moyen-vif 10 minutes, ajouter le thym, saler.",
     "Haricots verts|Les cuire 6 minutes dans l'eau bouillante salée, puis les plonger dans l'eau glacée : ils restent vert vif et croquants. Les réchauffer au moment de servir.",
-    "Cuire le steak|Poêle très chaude, filet d'huile, 4 minutes par face. Retourner une seule fois. Réserver sur une assiette.",
+    "Cuire le steak|Poêle très chaude, filet d'huile, 3 minutes par face pour former la croûte, puis feu moyen et 2 à 3 minutes de plus par face. Un steak haché se mange cuit à cœur (plus de rose au centre, jus clair, 70 °C) : le hachage répartit dans toute la masse les bactéries de la surface. Réserver sur une assiette.",
     "Sauce échalote|Baisser le feu, faire fondre l'échalote ciselée dans le reste de beurre 2 minutes, déglacer au vinaigre en grattant les sucs, réduire presque à sec, ajouter la crème et la moutarde. Laisser réduire jusqu'à ce que la sauce nappe la cuillère.",
     "Servir|Napper le steak, ajouter le jus rendu sur l'assiette dans la sauce, servir avec les pommes et les haricots persillés."
   ],
@@ -284,7 +286,7 @@ RECIPES.push(
     "Frites|Couper les pommes de terre en bâtonnets de 1 cm, les rincer à l'eau froide jusqu'à ce qu'elle soit claire (on retire l'amidon de surface), puis bien sécher. Enrober de fécule, huile, paprika et sel. Étaler sans qu'elles se touchent sur une plaque et cuire 35 minutes à 220 °C en retournant à mi-cuisson.",
     "Oignons caramélisés|Émincer finement l'oignon, le cuire à feu doux dans un filet d'huile et une pincée de sel 20 minutes en remuant de temps en temps. Il doit devenir brun doré et fondant : c'est le sucre naturel qui caramélise lentement. Ajouter une cuillère d'eau s'il accroche.",
     "Sauce burger|Mélanger mayonnaise, ketchup, moutarde et la moitié des cornichons hachés finement.",
-    "Préparer la viande|Diviser le bœuf en deux boules de 75 g sans les tasser. Les garder au frais jusqu'à la cuisson : une viande froide se smashe mieux.",
+    "Préparer la viande|Diviser le bœuf en deux boules par burger, de 75 g chacune, sans les tasser. Les garder au frais jusqu'à la cuisson : une viande froide se smashe mieux.",
     "Smasher|Chauffer une poêle en fonte à sec jusqu'à ce qu'elle fume. Poser une boule, la recouvrir d'un carré de papier cuisson et l'écraser fermement avec une casserole jusqu'à 7 mm d'épaisseur. Saler. Laisser 2 minutes sans toucher : une croûte brune se forme sur toute la surface.",
     "Finir|Gratter le steak avec une spatule fine pour garder la croûte, retourner, poser le cheddar, cuire 1 minute. Superposer les deux steaks.",
     "Monter|Toaster le pain beurré côté coupé. Sauce, salade, steaks au fromage, oignons caramélisés, cornichons, chapeau. Servir avec les frites."
@@ -357,7 +359,7 @@ RECIPES.push(
 },
 {
   id: "f06", name: "Fish and chips au four, chapelure panko et sauce tartare maison", category: "fastfood",
-  diet: [T.SP, T.H], equipments: ["four"], prepTime: 25, cookTime: 35, difficulty: 2,
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 25, cookTime: 35, difficulty: 2,
   costPerPerson: 4.3, calories: 740, protein: 38,
   skills: ["Panure panko", "Sauce tartare", "Frites au four"],
   ingredients: [i("Dos de cabillaud", 150), i("Farine de blé", 15), i("Œuf", 0.5, "pièce"), i("Panko", 35), i("Paprika doux", 0.5, "càc"), i("Pomme de terre", 250), i("Petits pois (boîte)", 80), i("Menthe fraîche", 3), i("Yaourt grec", 40), i("Mayonnaise", 15), i("Cornichons", 15), i("Câpres", 1, "càc"), i("Citron", 0.5, "pièce"), i("Huile d'olive", 25, "ml")],
@@ -490,7 +492,7 @@ RECIPES.push(
   ingredients: [i("Blanc de poulet", 150), i("Farine de blé", 25), i("Œuf", 0.5, "pièce"), i("Panko", 35), i("Oignon", 0.5, "pièce"), i("Carotte", 60), i("Pomme", 0.25, "pièce"), i("Curry en poudre", 2, "càc"), i("Garam masala", 0.5, "càc"), i("Sauce soja", 10, "ml"), i("Miel", 1, "càc"), i("Bouillon de volaille (cube)", 0.5, "pièce"), i("Riz rond", 75), i("Huile neutre", 40, "ml")],
   instructions: [
     "Base de sauce|Faire revenir l'oignon émincé et la carotte en dés dans 1 cuillère d'huile 8 minutes. Ajouter la pomme râpée 2 minutes : elle apporte la douceur fruitée typique du curry japonais.",
-    "Roux au curry|Ajouter 10 g de farine et les épices, remuer 1 minute, puis verser 250 ml de bouillon chaud par personne en fouettant. Ajouter sauce soja et miel, mijoter 15 minutes. Mixer ou laisser rustique.",
+    "Roux au curry|Ajouter 10 g de farine par personne (le reste sert à la panure) et les épices, remuer 1 minute, puis verser 250 ml de bouillon chaud par personne en fouettant. Ajouter sauce soja et miel, mijoter 15 minutes. Mixer ou laisser rustique.",
     "Riz|Rincer le riz rond jusqu'à eau claire, cuire avec 1,2 fois son volume d'eau, couvert, 12 minutes puis 10 minutes de repos.",
     "Paner|Ouvrir le blanc en portefeuille pour obtenir 1,5 cm d'épaisseur. Sel, farine restante, œuf, panko bien pressé.",
     "Frire|Chauffer le reste d'huile (1 cm de hauteur) à feu moyen : un grain de panko doit grésiller sans brunir instantanément. Cuire 3 à 4 minutes par face jusqu'à une panure dorée. Égoutter sur une grille pour que le dessous reste croustillant.",
@@ -632,7 +634,7 @@ RECIPES.push(
 },
 {
   id: "s07", name: "Velouté de butternut rôtie au cumin, graines torréfiées et tartines au chèvre", category: "sain",
-  diet: [T.SP, T.H, T.VG], equipments: ["four", "mixeur"], prepTime: 15, cookTime: 35, difficulty: 1,
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four", "mixeur"], prepTime: 15, cookTime: 35, difficulty: 1,
   costPerPerson: 2.6, calories: 480, protein: 15,
   skills: ["Rôtir avant de mixer", "Ajuster la texture d'un velouté", "Graines torréfiées"],
   ingredients: [i("Courge butternut", 350), i("Oignon", 0.5, "pièce"), i("Ail", 1, "gousse"), i("Cumin moulu", 1, "càc"), i("Bouillon de légumes (cube)", 0.5, "pièce"), i("Lait de coco", 40, "ml"), i("Graines de courge", 10), i("Pain de campagne", 1, "tranche"), i("Fromage de chèvre", 30), i("Huile d'olive", 15, "ml")],
@@ -847,7 +849,7 @@ RECIPES.push(
     "Base|Faire revenir oignon et poivron en dés 8 minutes jusqu'à coloration, ajouter l'ail 1 minute.",
     "Épices et umami|Ajouter cumin, paprika, cacao et concentré de tomate, cuire 1 minute en remuant. Le cacao non sucré apporte une profondeur qui remplace le goût de la viande, sans se reconnaître.",
     "Mijoter|Ajouter les tomates, la patate douce en dés de 1,5 cm et 150 ml d'eau. Mijoter 20 minutes, puis les haricots rincés 10 minutes. La patate douce se défait en partie et épaissit.",
-    "Riz|Cuire le riz rincé dans 2 fois son volume d'eau salée, couvert, 12 minutes.",
+    "Riz|Cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes à feu très doux, puis 5 minutes de repos hors du feu sans soulever le couvercle.",
     "Guacamole|Écraser l'avocat avec jus de citron vert, coriandre et sel.",
     "Servir|Chili sur le riz, guacamole, un trait de citron vert."
   ],
@@ -909,7 +911,7 @@ RECIPES.push(
   ingredients: [i("Riz arborio", 80), i("Champignons de Paris", 150), i("Petits pois (boîte)", 60), i("Échalote", 1, "pièce"), i("Ail", 1, "gousse"), i("Bouillon de légumes (cube)", 0.5, "pièce"), i("Vinaigre de cidre", 1, "càc"), i("Persil plat", 15), i("Huile d'olive", 35, "ml"), i("Citron", 0.25, "pièce")],
   instructions: [
     "Bouillon chaud|Dissoudre le cube dans 350 ml d'eau par personne et le garder frémissant : un bouillon froid casse la cuisson du riz.",
-    "Huile de persil|Mixer le persil avec 20 ml d'huile et une pincée de sel jusqu'à ce que l'huile devienne verte. Réserver.",
+    "Huile de persil|Hacher le persil le plus finement possible au couteau et le mélanger avec 20 ml d'huile par personne et une pincée de sel. Avec un mixeur, l'huile devient plus verte et plus lisse. Réserver.",
     "Champignons|Saisir les champignons émincés à feu vif dans une cuillère d'huile 6 minutes, saler, réserver.",
     "Nacrer|Faire suer l'échalote ciselée et l'ail 3 minutes, ajouter le riz non rincé et remuer 2 minutes jusqu'à ce que les grains soient brillants et translucides sur les bords. Déglacer au vinaigre.",
     "Mouiller|Ajouter le bouillon louche par louche, en remuant régulièrement, et en attendant que chaque louche soit presque absorbée. Le frottement des grains libère l'amidon qui crée l'onctuosité. 17 à 18 minutes.",
@@ -972,7 +974,7 @@ RECIPES.push(
   skills: ["Houmous ultra-lisse", "Rôtir à l'air fryer", "Dresser en assiette creuse"],
   ingredients: [i("Chou-fleur", 250), i("Pois chiches (boîte)", 120), i("Tahini", 25), i("Citron", 0.75, "pièce"), i("Ail", 1, "gousse"), i("Cumin moulu", 1, "càc"), i("Paprika fumé", 0.5, "càc"), i("Pita", 1, "pièce"), i("Persil plat", 5), i("Grenade", 0.25, "pièce"), i("Huile d'olive", 25, "ml")],
   instructions: [
-    "Houmous|Faire chauffer les pois chiches 5 minutes dans leur jus : chauds, ils mixent plus lisse. Égoutter en gardant le jus. Mixer d'abord tahini, jus de citron et ail 1 minute jusqu'à une crème, puis ajouter les pois chiches et 2 à 3 cuillères de jus. Mixer 3 minutes, saler.",
+    "Houmous|Égoutter les pois chiches en gardant leur jus. Si vous pouvez les chauffer quelques minutes dans ce jus, faites-le : chauds, ils mixent plus lisse. Mixer d'abord tahini, jus de citron et ail 1 minute jusqu'à une crème, puis ajouter les pois chiches et 2 à 3 cuillères de jus. Mixer 3 minutes, saler.",
     "Chou-fleur|Détailler en bouquets moyens, enrober d'huile, cumin, paprika et sel. Air fryer 200 °C, 15 à 18 minutes en secouant à mi-cuisson : bords grillés, cœur tendre.",
     "Pita|La réchauffer 2 minutes à l'air fryer, la couper en triangles.",
     "Dresser|Étaler le houmous en spirale avec le dos d'une cuillère dans une assiette creuse, verser un filet d'huile dans le creux, poser le chou-fleur, parsemer de grains de grenade et de persil."
@@ -1021,7 +1023,8 @@ RECIPES.push(
     "Laque|Mélanger tamari, sirop d'érable, gingembre et ail râpés, 1 cuillère de vinaigre.",
     "Laquer|Retourner les aubergines, badigeonner généreusement de laque, poursuivre 10 à 12 minutes en badigeonnant une seconde fois.",
     "Concombre écrasé|Écraser le concombre avec le plat d'un couteau, le couper en morceaux irréguliers, saler 10 minutes, égoutter, assaisonner du reste de vinaigre, huile de sésame et sésame. Les surfaces irrégulières retiennent mieux la sauce.",
-    "Servir|Riz cuit, aubergine, concombre, oignon vert."
+    "Riz|Cuire le riz rincé avec 1,3 fois son volume d'eau, couvert, 12 minutes à feu très doux, puis 5 minutes de repos.",
+    "Servir|Riz, aubergine laquée, concombre, oignon vert."
   ],
   tips: ["Une aubergine mal cuite est spongieuse et amère : la chair doit s'écraser sans résistance.", "Le sirop d'érable remplace le miel pour rester vegan."]
 },
@@ -1305,7 +1308,7 @@ RECIPES.push(
     "Sauce|Yaourt, citron, sel, menthe ciselée.",
     "Servir|Sauce yaourt froide sur les aubergines chaudes, reste des herbes."
   ],
-  tips: ["Les pignons brûlent en quelques secondes : surveillez-les sans quitter la poêle.", "Recette proche de l'imam bayildi turc : remplacez l'agneau par des lentilles pour une version végétarienne."]
+  tips: ["Les pignons brûlent en quelques secondes : surveillez-les sans quitter la poêle.", "C'est la famille du karnıyarık turc, l'aubergine farcie à la viande. Sa cousine sans viande, l'imam bayildi, farcit l'aubergine d'oignons et de tomates confits."]
 },
 {
   id: "m16", name: "Saumon à la grecque en plaque : orzo, tomates, olives, feta et citron", category: "mediterraneen",
@@ -1346,7 +1349,7 @@ RECIPES.push(
   diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 3, cookTime: 12, difficulty: 3,
   costPerPerson: 2.2, calories: 640, protein: 24,
   skills: ["Émulsion fromage-amidon", "Torréfier le poivre", "Peu d'eau, beaucoup d'amidon"],
-  ingredients: [i("Spaghetti", 100), i("Pecorino", 40), i("Poivre noir", 1, "càc"), i("Huile d'olive", 5, "ml")],
+  ingredients: [i("Spaghetti", 100), i("Pecorino", 40), i("Poivre noir", 1, "càc")],
   instructions: [
     "Peu d'eau|Cuire les spaghetti dans peu d'eau (environ 1 litre pour 2 personnes), peu salée : l'eau devient très chargée en amidon, c'est elle qui fera la sauce.",
     "Poivre|Concasser grossièrement le poivre et le torréfier 1 minute à sec dans une grande poêle jusqu'à ce qu'il embaume.",
@@ -1833,7 +1836,7 @@ RECIPES.push(
 RECIPES.push(
 {
   id: "g01", name: "Magret de canard rôti, gastrique au miel et cidre, purée de céleri-rave et panais glacés", category: "gastronomique",
-  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 30, cookTime: 40, difficulty: 3,
+  diet: [T.SP, T.H], equipments: ["base", "four", "mixeur"], prepTime: 30, cookTime: 40, difficulty: 3,
   costPerPerson: 11.5, calories: 780, protein: 42,
   skills: ["Rendre la graisse d'un magret à froid", "Gastrique (sauce aigre-douce)", "Légumes glacés à brillant"],
   ingredients: [i("Magret de canard", 200), i("Céleri-rave", 200), i("Lait", 100, "ml"), i("Beurre", 30), i("Panais", 120), i("Miel", 2, "càc"), i("Vinaigre de cidre", 2, "càs"), i("Fond de volaille (déshydraté)", 1, "càc"), i("Échalote", 1, "pièce"), i("Thym", 0.5, "càc"), i("Sucre", 0.5, "càc"), i("Poivre noir", 0.5, "càc")],
@@ -1943,7 +1946,7 @@ RECIPES.push(
   instructions: [
     "Ail confit|Mettre les gousses en chemise dans une petite casserole, couvrir d'huile d'olive et cuire à feu très doux 25 minutes : l'ail devient fondant et sucré.",
     "Tian|Préchauffer le four à 180 °C. Faire fondre l'oignon émincé et l'étaler au fond d'un petit plat. Trancher courgette, aubergine et tomate en rondelles de même diamètre et 3 mm d'épaisseur, les alterner debout en rosace serrée. Huile, sel, thym. Couvrir d'aluminium 30 minutes, puis découvrir 20 minutes.",
-    "Croûte|Mixer persil, panko, romarin, une gousse d'ail confit et le beurre mou jusqu'à une pâte verte. L'étaler entre deux feuilles de papier cuisson sur 3 mm et la mettre au congélateur 10 minutes.",
+    "Croûte|Mixer (ou hacher très finement au couteau, puis écraser à la fourchette) persil, panko, romarin, une gousse d'ail confit et le beurre mou jusqu'à une pâte verte. L'étaler entre deux feuilles de papier cuisson sur 3 mm et la mettre au congélateur 10 minutes.",
     "Saisir le carré|Saler, saisir côté gras dans une poêle chaude 4 minutes pour rendre le gras, puis 1 minute sur les autres faces. Laisser tiédir 5 minutes.",
     "Croûter|Badigeonner le dessus de moutarde, découper la plaque d'herbes durcie à la taille et la poser : elle épouse la viande proprement.",
     "Rôtir|Monter le four à 200 °C, 10 à 14 minutes : 55 °C à cœur pour un agneau rosé. Repos 10 minutes.",
@@ -2005,7 +2008,7 @@ RECIPES.push(
 },
 {
   id: "g11", name: "Ravioles maison ricotta-épinards, beurre de sauge et noisettes", category: "gastronomique",
-  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 70, cookTime: 10, difficulty: 3,
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 45, cookTime: 10, difficulty: 3,
   costPerPerson: 8.0, calories: 760, protein: 28,
   skills: ["Pâte fraîche aux œufs", "Abaisser et façonner des ravioles", "Beurre de sauge"],
   ingredients: [i("Farine T00", 100), i("Œuf", 1, "pièce"), i("Ricotta", 80), i("Épinards frais", 100), i("Parmesan", 30), i("Muscade", 0.25, "càc"), i("Citron", 0.25, "pièce"), i("Beurre", 30), i("Sauge", 3), i("Noisettes", 10)],
@@ -2135,10 +2138,513 @@ RECIPES.push(
     "Repos|8 minutes sur une grille. Poivrer seulement maintenant : le poivre brûle et devient amer dans la poêle.",
     "Dresser|Trancher contre les fibres en lamelles épaisses, rondelle de beurre maître d'hôtel qui fond dessus, part de pommes Anna, roquette."
   ],
-  tips: ["L'entrecôte est persillée : son gras intramusculaire fond à la cuisson et la nourrit, d'où sa tendreté.", "Le beurre maître d'hôtel se congèle en rondelles : un bistrot instantané pour tous vos grillades."]
+  tips: ["L'entrecôte est persillée : son gras intramusculaire fond à la cuisson et la nourrit, d'où sa tendreté.", "Le beurre maître d'hôtel se congèle en rondelles : un bistrot instantané pour toutes vos grillades."]
 }
 );
 
+
+/* ---------- PLATS CLASSIQUES : CUISINE FRANÇAISE, DU MONDE ET BATCH COOKING ---------- */
+RECIPES.push(
+{
+  id: "p17", name: "Bœuf bourguignon mijoté, lardons, champignons et petits oignons", category: "proteine", course: "plat",
+  diet: [T.SL], equipments: ["base"], prepTime: 30, cookTime: 180, difficulty: 2,
+  costPerPerson: 6.0, calories: 720, protein: 48,
+  skills: ["Saisir une viande à braiser par petites quantités", "Singer (lier à la farine)", "Garniture bourguignonne cuite à part"],
+  ingredients: [i("Paleron de bœuf", 200), i("Vin rouge", 150, "ml"), i("Lardons", 30), i("Champignons de Paris", 80), i("Petits oignons grelots", 50), i("Carotte", 70), i("Oignon", 0.25, "pièce"), i("Ail", 1, "gousse"), i("Farine de blé", 8), i("Concentré de tomate", 1, "càc"), i("Fond de veau (déshydraté)", 0.5, "càc"), i("Thym", 0.5, "càc"), i("Laurier", 1, "feuille"), i("Huile neutre", 15, "ml"), i("Persil plat", 5)],
+  instructions: [
+    "Préparer la viande|Couper le paleron en cubes de 5 cm (plus petits, ils se défont pendant le mijotage) et les éponger soigneusement au papier absorbant. Saler juste avant de saisir.",
+    "Lardons|Dans une cocotte froide, faire rendre les lardons à feu moyen 5 minutes jusqu'à ce qu'ils soient dorés. Les réserver en gardant leur graisse.",
+    "Saisir|Monter le feu, ajouter l'huile et saisir la viande en plusieurs fois, en une seule couche, 2 minutes par face, jusqu'à une croûte brun foncé. Une cocotte trop pleine fait bouillir la viande au lieu de la dorer. Réserver.",
+    "Singer|Faire revenir l'oignon émincé et la carotte en rondelles épaisses 5 minutes, ajouter l'ail et le concentré 1 minute. Remettre la viande, saupoudrer de farine et remuer 2 minutes à feu moyen : la farine grille légèrement et liera la sauce sans goût de cru.",
+    "Mouiller|Verser le vin en grattant bien les sucs du fond, porter à ébullition 3 minutes pour chasser l'alcool, puis ajouter le fond dissous dans 100 ml d'eau chaude par personne, le thym et le laurier. Le liquide doit presque couvrir la viande.",
+    "Mijoter|Couvrir et laisser frémir 2 h 30 à 3 heures à feu très doux (ou au four à 150 °C), en remuant de temps en temps. La viande est prête quand elle se coupe à la cuillère.",
+    "Garniture|30 minutes avant la fin, faire dorer à la poêle les petits oignons épluchés 8 minutes avec un filet d'huile, ajouter les champignons en quartiers 5 minutes, saler. Les ajouter à la cocotte avec les lardons pour les 15 dernières minutes.",
+    "Servir|Retirer le laurier, rectifier le sel et le poivre, parsemer de persil. Servir avec des pommes de terre vapeur, une purée ou des pâtes fraîches."
+  ],
+  tips: ["Le paleron, la macreuse ou le gîte sont faits pour ce plat : un morceau maigre et tendre (rumsteck, filet) deviendrait sec et filandreux.", "Préparé la veille, il est encore meilleur : la graisse figée se retire à la cuillère et la sauce a eu le temps de se poser."]
+},
+{
+  id: "p18", name: "Butter chicken : poulet tandoori en sauce tomate crémeuse au beurre, riz basmati", category: "proteine", course: "plat",
+  diet: [T.SP, T.H, T.SG], equipments: ["base", "four"], prepTime: 20, cookTime: 40, difficulty: 2,
+  costPerPerson: 3.8, calories: 720, protein: 42,
+  skills: ["Marinade au yaourt et aux épices", "Griller avant de mijoter", "Sauce tomate montée au beurre et à la crème"],
+  ingredients: [i("Haut de cuisse de poulet désossé", 160), i("Yaourt grec", 40), i("Garam masala", 1.5, "càc"), i("Paprika doux", 1, "càc"), i("Piment d'Espelette", 0.25, "càc"), i("Gingembre frais", 10), i("Ail", 2, "gousse"), i("Citron", 0.25, "pièce"), i("Oignon", 0.25, "pièce"), i("Tomates concassées", 150), i("Beurre", 15), i("Crème liquide 30 %", 40, "ml"), i("Miel", 0.5, "càc"), i("Riz basmati", 65), i("Coriandre fraîche", 5), i("Huile neutre", 10, "ml")],
+  instructions: [
+    "Mariner|Couper le poulet en gros morceaux. Le mélanger avec le yaourt, la moitié du garam masala, la moitié du paprika, la moitié du gingembre et de l'ail râpés, le jus du citron et du sel. Laisser au moins 30 minutes au frais, idéalement plusieurs heures.",
+    "Griller|Préchauffer le four en position gril, au maximum. Étaler le poulet égoutté de l'excès de marinade sur une plaque huilée et le passer 10 à 12 minutes sous le gril en le retournant une fois : les bords doivent noircir par endroits. Il finira de cuire dans la sauce.",
+    "Base de sauce|Faire fondre la moitié du beurre avec l'huile à feu moyen, ajouter l'oignon finement haché 6 minutes, puis le reste de gingembre et d'ail 1 minute, le reste des épices et le piment 30 secondes.",
+    "Mijoter|Ajouter les tomates et 50 ml d'eau par personne, cuire 12 minutes. Mixer la sauce si vous voulez la texture lisse du restaurant, ou l'écraser simplement.",
+    "Riz|Pendant ce temps, cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes à feu très doux, puis 5 minutes de repos.",
+    "Finir|Ajouter le poulet grillé, la crème et le miel à la sauce, mijoter 8 minutes à feu doux. Hors du feu, incorporer le reste du beurre froid : la sauce devient brillante et veloutée. Goûter, saler. Servir avec le riz et la coriandre."
+  ],
+  tips: ["Le passage sous le gril donne le goût fumé du four tandoor : ne le sautez pas, c'est ce qui distingue ce plat d'un simple poulet à la crème.", "Le haut de cuisse supporte le double passage gril puis sauce sans sécher, contrairement au blanc."]
+},
+{
+  id: "s17", name: "Poulet basquaise aux poivrons, tomates et piment d'Espelette, riz blanc", category: "sain", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 20, cookTime: 50, difficulty: 1,
+  costPerPerson: 3.6, calories: 620, protein: 40,
+  skills: ["Piperade (poivrons fondus)", "Saisir puis mijoter une volaille", "Dégraisser une sauce"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Poivron rouge", 1, "pièce"), i("Oignon", 0.5, "pièce"), i("Ail", 2, "gousse"), i("Tomates concassées", 150), i("Piment d'Espelette", 0.5, "càc"), i("Thym", 0.5, "càc"), i("Laurier", 1, "feuille"), i("Huile d'olive", 15, "ml"), i("Riz basmati", 65), i("Persil plat", 5)],
+  instructions: [
+    "Dorer le poulet|Éponger les hauts de cuisse, les saler et les faire dorer côté peau 8 minutes dans l'huile, à feu moyen, dans une sauteuse, puis 3 minutes de l'autre côté. Réserver et retirer une partie de la graisse rendue.",
+    "Piperade|Dans la même sauteuse, faire fondre l'oignon et les poivrons en lanières 12 minutes à feu moyen en remuant : ils doivent devenir souples et légèrement confits. Ajouter l'ail 1 minute.",
+    "Mijoter|Ajouter les tomates, le thym, le laurier, la moitié du piment et un demi-verre d'eau. Remettre le poulet, peau vers le haut et hors de la sauce. Couvrir et cuire 30 minutes à feu doux.",
+    "Riz|Cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes à feu très doux, puis 5 minutes de repos.",
+    "Finir|Retirer le couvercle les 5 dernières minutes pour réduire la sauce. Le poulet est cuit quand le jus est clair près de l'os. Rectifier le sel, ajouter le reste du piment et le persil. Servir sur le riz."
+  ],
+  tips: ["Le piment d'Espelette s'ajoute en deux fois : une partie cuit avec la sauce, l'autre en finition pour garder son parfum fruité.", "Laisser la peau hors de la sauce pendant le mijotage l'empêche de devenir molle."]
+},
+{
+  id: "m17", name: "Soupe au pistou provençale, légumes d'été et haricots blancs", category: "mediterraneen", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 30, cookTime: 40, difficulty: 1,
+  costPerPerson: 3.0, calories: 520, protein: 20,
+  skills: ["Soupe-repas de légumes", "Pistou au mortier ou au couteau", "Ordre d'ajout des légumes"],
+  ingredients: [i("Haricots blancs (boîte)", 100), i("Haricots verts", 70), i("Courgette", 100), i("Pomme de terre", 80), i("Carotte", 60), i("Tomate", 80), i("Oignon", 0.25, "pièce"), i("Ditalini", 30), i("Basilic frais", 15), i("Ail", 2, "gousse"), i("Parmesan", 20), i("Huile d'olive", 30, "ml")],
+  instructions: [
+    "Tailler|Couper carotte, pomme de terre et courgette en dés de 1 cm, les haricots verts en tronçons de 2 cm, l'oignon en petits dés, la tomate en morceaux.",
+    "Base|Faire suer l'oignon dans un filet d'huile 5 minutes, ajouter carotte, pomme de terre et tomate, puis 400 ml d'eau par personne et du sel. Frémir 15 minutes.",
+    "Légumes tendres|Ajouter les haricots verts et la courgette, cuire 10 minutes, puis les pâtes et les haricots blancs rincés, encore 10 minutes. Les pâtes doivent être tendres et la soupe épaisse : ajouter de l'eau si besoin.",
+    "Pistou|Écraser l'ail avec une pincée de gros sel au mortier (ou le hacher très finement), ajouter le basilic et piler, puis le parmesan râpé et le reste de l'huile en filet jusqu'à une pommade verte.",
+    "Servir|Couper le feu, laisser tiédir 2 minutes, puis servir avec une cuillère de pistou par bol, à mélanger à table. Cuit, le basilic perdrait son parfum."
+  ],
+  tips: ["Le pistou provençal ne contient pas de pignons, contrairement au pesto génois : ail, basilic, huile et fromage suffisent.", "La soupe se garde 3 jours et se congèle sans les pâtes ; le pistou se conserve à part, couvert d'un film d'huile."]
+},
+{
+  id: "m18", name: "Couscous au poulet et légumes, bouillon aux épices et semoule beurrée", category: "mediterraneen", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 30, cookTime: 60, difficulty: 2,
+  costPerPerson: 3.7, calories: 740, protein: 40,
+  skills: ["Bouillon épicé maghrébin", "Ajout des légumes par temps de cuisson", "Rouler et aérer une semoule"],
+  ingredients: [i("Cuisse de poulet", 1, "pièce"), i("Oignon", 0.5, "pièce"), i("Carotte", 80), i("Navet", 80), i("Courgette", 100), i("Pois chiches (boîte)", 60), i("Tomates concassées", 80), i("Concentré de tomate", 1, "càc"), i("Ras el hanout", 1, "càc"), i("Curcuma", 0.25, "càc"), i("Cannelle", 0.25, "càc"), i("Coriandre fraîche", 5), i("Persil plat", 5), i("Semoule", 75), i("Beurre", 10), i("Huile d'olive", 15, "ml"), i("Harissa", 0.5, "càc")],
+  instructions: [
+    "Bouillon|Dans une grande marmite, faire revenir le poulet salé et l'oignon émincé dans l'huile 6 minutes. Ajouter le concentré, le ras el hanout, le curcuma et la cannelle 1 minute, puis les tomates et 500 ml d'eau par personne. Ajouter les tiges de coriandre et de persil ficelées. Frémir 20 minutes.",
+    "Légumes durs|Ajouter les carottes et les navets coupés en gros tronçons, cuire 20 minutes.",
+    "Légumes tendres|Ajouter la courgette en gros tronçons et les pois chiches rincés, cuire 12 à 15 minutes : les légumes doivent être fondants mais entiers. Saler, retirer le bouquet d'herbes.",
+    "Semoule|Verser la semoule dans un saladier, l'arroser d'un filet d'huile et du sel, frotter entre les mains pour enrober chaque grain. Ajouter le même volume d'eau bouillante (ou de bouillon), couvrir 5 minutes, puis égrainer à la fourchette avec le beurre en dés.",
+    "Sauce relevée|Délayer la harissa dans une louche de bouillon : chacun en ajoute selon son goût.",
+    "Servir|Semoule au fond, légumes et poulet dessus, bouillon dans un bol à part, herbes ciselées."
+  ],
+  tips: ["Ajouter les légumes en deux temps évite d'avoir des carottes crues et des courgettes en purée dans la même marmite.", "Enrober la semoule d'huile avant l'eau empêche les grains de coller entre eux."]
+},
+{
+  id: "x17", name: "Poulet teriyaki laqué minute, riz et brocoli", category: "express", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 5, cookTime: 15, difficulty: 1,
+  costPerPerson: 3.3, calories: 640, protein: 38,
+  skills: ["Sauce teriyaki maison", "Laquer à la poêle", "Cuisson simultanée"],
+  ingredients: [i("Haut de cuisse de poulet désossé", 150), i("Sauce soja", 25, "ml"), i("Miel", 2, "càc"), i("Vinaigre de riz", 1, "càc"), i("Gingembre frais", 5), i("Ail", 1, "gousse"), i("Fécule de maïs", 2), i("Riz jasmin", 70), i("Brocoli", 120), i("Graines de sésame", 5), i("Oignon vert", 1, "pièce"), i("Huile neutre", 10, "ml")],
+  instructions: [
+    "Riz|Lancer en premier le riz rincé avec 1,3 fois son volume d'eau, couvert, 12 minutes à feu très doux, puis 5 minutes de repos.",
+    "Sauce|Mélanger sauce soja, miel, vinaigre de riz, gingembre et ail râpés, la fécule et 2 cuillères à soupe d'eau.",
+    "Brocoli|Cuire les bouquets 3 minutes à l'eau bouillante salée ou à la vapeur : ils doivent rester croquants.",
+    "Saisir|Poêle chaude avec l'huile, poser le poulet côté peau (ou côté lisse) et le laisser dorer 5 minutes sans le bouger, retourner et cuire 4 minutes.",
+    "Laquer|Baisser le feu, verser la sauce et retourner le poulet dedans 1 à 2 minutes : elle épaissit, réduit et devient sirupeuse. Couper le feu dès qu'elle nappe, sinon le miel brûle.",
+    "Servir|Trancher le poulet, le poser sur le riz avec le brocoli, napper du reste de sauce, parsemer de sésame et d'oignon vert."
+  ],
+  tips: ["Une teriyaki japonaise se fait avec du mirin et du saké ; le miel et le vinaigre de riz donnent un équilibre proche sans alcool.", "Remuez la sauce juste avant de la verser : la fécule se dépose au fond du bol."]
+},
+{
+  id: "x18", name: "Spaghetti aglio, olio e peperoncino (ail, huile, piment) et persil", category: "express", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.VG, T.VN], equipments: ["base"], prepTime: 3, cookTime: 12, difficulty: 2,
+  costPerPerson: 1.1, calories: 600, protein: 15,
+  skills: ["Infuser l'ail sans le brûler", "Émulsion huile-eau de cuisson", "Plat de placard"],
+  ingredients: [i("Spaghetti", 100), i("Ail", 3, "gousse"), i("Piment d'Espelette", 0.5, "càc"), i("Huile d'olive", 30, "ml"), i("Persil plat", 8)],
+  instructions: [
+    "Pâtes|Cuire les spaghetti dans une eau salée, 1 minute de moins que le temps du paquet. Garder un grand verre d'eau de cuisson.",
+    "Infuser|Pendant ce temps, mettre l'huile, l'ail en fines lamelles et le piment dans une grande poêle froide. Chauffer à feu doux : l'ail doit frémir 3 à 4 minutes et devenir à peine doré. Brun, il devient amer : mieux vaut recommencer.",
+    "Émulsionner|Verser une demi-louche d'eau de cuisson dans la poêle (attention aux projections), puis les spaghetti égouttés. Remuer vivement 1 à 2 minutes à feu moyen en ajoutant de l'eau par petites touches : l'huile et l'amidon forment une sauce légère qui enrobe les pâtes au lieu de les graisser.",
+    "Servir|Ajouter le persil ciselé, goûter, saler si besoin et servir aussitôt."
+  ],
+  tips: ["Le plat napolitain le plus simple, et le plus révélateur : avec si peu d'ingrédients, la qualité de l'huile et la cuisson de l'ail font tout.", "Pas de parmesan dans la version traditionnelle ; une chapelure dorée à l'huile le remplace si vous voulez du croquant."]
+},
+{
+  id: "e19", name: "Quiche lorraine à la crème et aux lardons, salade verte", category: "economique", course: "plat",
+  diet: [], equipments: ["base", "four"], prepTime: 20, cookTime: 45, difficulty: 2,
+  costPerPerson: 2.4, calories: 640, protein: 22,
+  skills: ["Cuire une pâte à blanc", "Appareil à quiche", "Cuisson d'une crème prise"],
+  ingredients: [i("Pâte brisée", 0.17, "pièce"), i("Lardons", 35), i("Œuf", 0.5, "pièce"), i("Crème liquide 30 %", 40, "ml"), i("Lait", 40, "ml"), i("Muscade", 0.1, "càc"), i("Salade verte", 50), i("Moutarde", 0.5, "càc"), i("Vinaigre de cidre", 1, "càc"), i("Huile d'olive", 10, "ml")],
+  instructions: [
+    "Cuire à blanc|Préchauffer le four à 180 °C. Foncer un moule de 24 cm avec la pâte (un rouleau pour 6 parts), piquer le fond à la fourchette, couvrir de papier cuisson et de légumes secs. Cuire 15 minutes, retirer papier et poids, puis 5 minutes de plus : le fond restera croustillant sous la crème.",
+    "Lardons|Faire revenir les lardons à sec 5 minutes dans une poêle, les égoutter sur du papier absorbant.",
+    "Appareil|Battre les œufs avec la crème, le lait, la muscade et du poivre. Saler très peu : les lardons le sont déjà.",
+    "Cuire|Répartir les lardons sur le fond de tarte, verser l'appareil et enfourner 25 à 30 minutes. La quiche est prête quand elle est dorée et que le centre tremble à peine.",
+    "Reposer|Laisser tiédir 10 minutes avant de couper : la crème finit de prendre et les parts se tiennent.",
+    "Salade|Vinaigrette moutarde, vinaigre, huile, sel. Assaisonner au dernier moment."
+  ],
+  tips: ["La quiche lorraine d'origine ne contient pas de fromage : seulement des lardons, des œufs et de la crème.", "Un centre qui tremble encore légèrement à la sortie du four donne une crème fondante ; trop cuite, elle devient granuleuse et rend de l'eau."]
+},
+{
+  id: "e20", name: "Endives au jambon gratinées, béchamel au comté", category: "economique", course: "plat",
+  diet: [T.SG], equipments: ["base", "four"], prepTime: 20, cookTime: 45, difficulty: 2,
+  costPerPerson: 3.1, calories: 560, protein: 30,
+  skills: ["Braiser des endives pour retirer leur eau", "Béchamel", "Gratiner"],
+  ingredients: [i("Endive", 300), i("Jambon blanc", 2, "tranche"), i("Citron", 0.25, "pièce"), i("Sucre", 0.5, "càc"), i("Beurre", 20), i("Fécule de maïs", 10), i("Lait", 200, "ml"), i("Muscade", 0.25, "càc"), i("Comté", 30)],
+  instructions: [
+    "Braiser les endives|Retirer les feuilles abîmées et creuser un petit cône à la base pour enlever une partie de l'amertume. Les cuire entières à feu moyen dans une sauteuse avec 10 g de beurre par personne, le jus du citron, le sucre et une pincée de sel, à couvert 15 minutes, puis à découvert 5 minutes pour les dorer légèrement.",
+    "Égoutter|Les laisser égoutter dans une passoire 10 minutes en les pressant doucement : une endive pleine d'eau donne un gratin noyé.",
+    "Béchamel sans gluten|Délayer la fécule dans un peu de lait froid. Chauffer le reste du lait avec le reste du beurre, verser la fécule délayée en fouettant et cuire 2 minutes jusqu'à épaississement. Saler, poivrer, muscade, la moitié du comté râpé.",
+    "Rouler|Préchauffer le four à 200 °C. Enrouler chaque endive dans une tranche de jambon et les serrer dans un plat beurré.",
+    "Gratiner|Napper de béchamel, parsemer du reste de comté et cuire 20 minutes jusqu'à ce que le dessus soit doré et bouillonnant."
+  ],
+  tips: ["La fécule remplace le roux de farine et rend la béchamel sans gluten, sans changer le goût.", "Le sucre et le citron au braisage équilibrent l'amertume naturelle de l'endive."]
+},
+{
+  id: "e21", name: "Moules marinières au vin blanc, échalote et persil, pain grillé", category: "economique", course: "plat",
+  diet: [T.SP], equipments: ["base"], prepTime: 15, cookTime: 10, difficulty: 1,
+  costPerPerson: 3.6, calories: 480, protein: 32,
+  skills: ["Trier et nettoyer des moules", "Cuisson à l'étuvée", "Jus de cuisson réduit au beurre"],
+  ingredients: [i("Moules", 500), i("Échalote", 1, "pièce"), i("Ail", 1, "gousse"), i("Vin blanc", 60, "ml"), i("Beurre", 15), i("Thym", 0.25, "càc"), i("Laurier", 0.5, "feuille"), i("Persil plat", 10), i("Pain de campagne", 1, "tranche")],
+  instructions: [
+    "Trier|Rincer les moules à l'eau froide en les frottant, retirer les filaments (le byssus) en tirant vers la pointe. Jeter les moules cassées et celles qui restent ouvertes après une petite tape sur le plan de travail : elles sont mortes.",
+    "Aromates|Dans une grande cocotte, faire suer l'échalote ciselée et l'ail haché dans la moitié du beurre 2 minutes, sans coloration.",
+    "Étuver|Monter le feu au maximum, ajouter le vin, le thym, le laurier, puis les moules. Couvrir et cuire 4 à 6 minutes en secouant la cocotte deux fois : elles s'ouvrent sous l'effet de la vapeur.",
+    "Vérifier|Dès que toutes les moules sont ouvertes, les sortir à l'écumoire dans des bols chauds. Jeter celles qui sont restées fermées.",
+    "Jus|Laisser reposer le jus 1 minute (le sable tombe au fond), en verser le dessus dans une petite casserole, faire bouillir 1 minute et monter avec le reste du beurre. Ajouter le persil ciselé et poivrer, sans saler : l'eau des moules l'est assez.",
+    "Servir|Napper les moules de jus, servir avec le pain grillé pour saucer."
+  ],
+  tips: ["Une moule trop cuite devient caoutchouteuse et se détache de sa coquille : retirez-les dès l'ouverture.", "Avec des frites, c'est le moules-frites belge et nordiste : comptez alors 400 g de moules par personne."]
+},
+{
+  id: "e22", name: "Galettes de sarrasin complètes (jambon, œuf, fromage) et salade", category: "economique", course: "plat",
+  diet: [T.SG], equipments: ["base"], prepTime: 15, cookTime: 20, difficulty: 2,
+  costPerPerson: 2.9, calories: 760, protein: 38,
+  skills: ["Pâte à galette de sarrasin", "Étaler une galette à la poêle", "Plier une complète"],
+  ingredients: [i("Farine de sarrasin", 70), i("Œuf", 2, "pièce"), i("Jambon blanc", 2, "tranche"), i("Emmental râpé", 50), i("Beurre", 15), i("Salade verte", 40), i("Vinaigre de cidre", 1, "càc"), i("Huile d'olive", 10, "ml")],
+  instructions: [
+    "Pâte|Mélanger la farine de sarrasin avec une bonne pincée de sel, verser 160 ml d'eau froide par personne petit à petit en fouettant, jusqu'à une pâte lisse et fluide comme une crème liquide. Laisser reposer au moins 1 heure au frais (idéalement une nuit) : la pâte s'épaissit, la ramener à la bonne consistance avec un peu d'eau.",
+    "Poêle|Chauffer une grande poêle antiadhésive à feu moyen-vif et la graisser au papier absorbant imbibé de beurre fondu. Elle doit être chaude : une goutte d'eau y danse.",
+    "Cuire la galette|Verser une petite louche de pâte en inclinant la poêle pour couvrir tout le fond d'une couche fine. Cuire 2 minutes jusqu'à ce que les bords dorent et se décollent.",
+    "Garnir|Retourner la galette, baisser le feu, parsemer d'emmental, poser le jambon et casser un œuf au centre. Couvrir 2 à 3 minutes, le temps que le blanc prenne.",
+    "Plier|Rabattre les quatre bords vers le centre pour former un carré en laissant le jaune visible, poser une noisette de beurre sur les bords. Glisser sur l'assiette.",
+    "Servir|Deux galettes par personne, avec la salade assaisonnée de vinaigre, huile et sel."
+  ],
+  tips: ["Le sarrasin ne contient pas de gluten, mais beaucoup de farines sont moulues avec du blé : vérifiez la mention « sans gluten » sur le paquet si c'est nécessaire.", "La première galette rate presque toujours : elle sert à régler la chaleur de la poêle."]
+}
+);
+
+/* ---------- ENTRÉES ---------- */
+RECIPES.push(
+{
+  id: "a01", name: "Gaspacho andalou de tomates, concombre et poivron", category: "vegan", course: "entree",
+  diet: [T.SP, T.H, T.SL, T.SG, T.VG, T.VN], equipments: ["mixeur"], prepTime: 15, cookTime: 0, difficulty: 1,
+  costPerPerson: 1.6, calories: 190, protein: 3,
+  skills: ["Soupe froide émulsionnée", "Assaisonner une préparation froide"],
+  ingredients: [i("Tomate", 250), i("Concombre", 60), i("Poivron rouge", 0.25, "pièce"), i("Oignon rouge", 0.1, "pièce"), i("Ail", 0.25, "gousse"), i("Vinaigre de vin blanc", 1, "càs"), i("Huile d'olive", 20, "ml"), i("Basilic frais", 2)],
+  instructions: [
+    "Couper|Couper grossièrement les tomates bien mûres, le concombre épluché, le poivron épépiné et l'oignon. Garder quelques petits dés de chaque légume pour la garniture.",
+    "Mixer|Mixer les légumes avec l'ail, le vinaigre et du sel jusqu'à une texture très lisse, 2 minutes au moins.",
+    "Émulsionner|Ajouter l'huile en filet en mixant encore : elle donne au gaspacho sa texture crémeuse et sa couleur orangée.",
+    "Refroidir|Goûter, ajuster sel et vinaigre, puis réserver au moins 1 heure au réfrigérateur. Le froid atténue les saveurs : l'assaisonnement doit être un peu plus marqué qu'une soupe chaude.",
+    "Servir|Bien froid, avec les petits dés de légumes, un filet d'huile et le basilic."
+  ],
+  tips: ["Le gaspacho n'a d'intérêt qu'avec des tomates de saison très mûres : hors saison, préférez une autre entrée.", "Passé au chinois, il devient parfaitement soyeux ; c'est facultatif."]
+},
+{
+  id: "a02", name: "Œufs mimosa à la ciboulette et salade", category: "economique", course: "entree",
+  diet: [T.SP, T.H, T.SL, T.SG, T.VG], equipments: ["base"], prepTime: 15, cookTime: 10, difficulty: 1,
+  costPerPerson: 0.9, calories: 260, protein: 11,
+  skills: ["Œuf dur sans cerne vert", "Garnir à la poche ou à la cuillère"],
+  ingredients: [i("Œuf", 1.5, "pièce"), i("Mayonnaise", 15), i("Moutarde", 0.5, "càc"), i("Ciboulette", 3), i("Paprika doux", 0.1, "càc"), i("Salade verte", 20)],
+  instructions: [
+    "Œufs durs|Plonger les œufs à température ambiante dans l'eau bouillante et cuire exactement 10 minutes, puis les refroidir 5 minutes dans l'eau glacée. Trop cuit, le jaune prend un cerne vert et un goût soufré.",
+    "Écaler|Écaler sous un filet d'eau froide, couper les œufs en deux dans la longueur et retirer les jaunes.",
+    "Farce|Écraser finement les jaunes à la fourchette en gardant une cuillère de côté pour le décor. Mélanger avec la mayonnaise, la moutarde, la moitié de la ciboulette ciselée, sel et poivre.",
+    "Garnir|Remplir les blancs à la cuillère ou à la poche, en dôme.",
+    "Mimosa|Passer le jaune réservé à travers une passoire fine au-dessus des œufs : il tombe en petites boules jaunes, comme la fleur. Parsemer de ciboulette et d'une pointe de paprika. Servir sur la salade."
+  ],
+  tips: ["Des œufs de quelques jours s'écalent beaucoup plus facilement que des œufs du jour.", "Une mayonnaise maison (jaune, moutarde, huile) rend la farce plus fine ; elle se garde alors 24 heures seulement."]
+},
+{
+  id: "a03", name: "Carottes râpées au citron, huile d'olive et persil", category: "vegan", course: "entree",
+  diet: [T.SP, T.H, T.SL, T.SG, T.VG, T.VN], equipments: [], prepTime: 10, cookTime: 0, difficulty: 1,
+  costPerPerson: 0.6, calories: 130, protein: 1,
+  skills: ["Râper fin ou gros selon l'usage", "Faire mariner une crudité"],
+  ingredients: [i("Carotte", 150), i("Citron", 0.25, "pièce"), i("Huile d'olive", 10, "ml"), i("Persil plat", 3), i("Cumin moulu", 0.1, "càc")],
+  instructions: [
+    "Râper|Éplucher les carottes et les râper avec la grille fine : plus fines, elles absorbent mieux la vinaigrette et deviennent plus tendres.",
+    "Assaisonner|Mélanger le jus de citron avec du sel, la pointe de cumin, puis l'huile.",
+    "Mariner|Verser sur les carottes, mélanger et laisser 10 minutes à température ambiante : le citron et le sel les attendrissent.",
+    "Servir|Ajouter le persil ciselé au moment de servir."
+  ],
+  tips: ["Un zeste et un trait de jus d'orange remplacent bien une partie du citron, pour une version plus douce.", "Préparées trop à l'avance, elles rendent de l'eau : 2 heures maximum avant de servir."]
+},
+{
+  id: "a04", name: "Caviar d'aubergine fumé au tahini (baba ganoush) et pita", category: "mediterraneen", course: "entree",
+  diet: [T.SP, T.H, T.SL, T.VG, T.VN], equipments: ["four"], prepTime: 15, cookTime: 40, difficulty: 1,
+  costPerPerson: 1.6, calories: 280, protein: 7,
+  skills: ["Brûler la peau pour le goût fumé", "Égoutter une chair de légume", "Émulsion au tahini"],
+  ingredients: [i("Aubergine", 250), i("Tahini", 15), i("Citron", 0.25, "pièce"), i("Ail", 0.5, "gousse"), i("Cumin moulu", 0.1, "càc"), i("Huile d'olive", 10, "ml"), i("Persil plat", 3), i("Pita", 0.5, "pièce")],
+  instructions: [
+    "Griller|Piquer l'aubergine entière, la poser sur une plaque et la passer sous le gril du four au maximum 30 à 40 minutes en la tournant toutes les 10 minutes. La peau doit être noire et la chair complètement effondrée : c'est ce qui donne le goût fumé.",
+    "Égoutter|Ouvrir l'aubergine, récupérer la chair à la cuillère et la laisser égoutter 10 minutes dans une passoire : le jus amer et l'eau s'écoulent.",
+    "Mélanger|Hacher la chair au couteau (pas au mixeur, qui la rend gluante), puis ajouter le tahini, le jus de citron, l'ail râpé, le cumin et du sel. Mélanger vivement : le tahini lie et rend la purée crémeuse.",
+    "Servir|Étaler dans une assiette creuse, creuser un sillon, verser l'huile dedans et parsemer de persil. Servir avec la pita grillée en triangles."
+  ],
+  tips: ["Sur la flamme d'une gazinière, 10 minutes suffisent pour griller la peau : c'est la méthode la plus fumée.", "Sans tahini, avec seulement ail, citron et huile d'olive, vous obtenez le caviar d'aubergine provençal."]
+},
+{
+  id: "a05", name: "Céleri rémoulade à la moutarde", category: "sain", course: "entree",
+  diet: [T.SP, T.H, T.SL, T.SG, T.VG], equipments: [], prepTime: 15, cookTime: 0, difficulty: 1,
+  costPerPerson: 0.8, calories: 220, protein: 2,
+  skills: ["Tailler en julienne fine", "Sauce rémoulade"],
+  ingredients: [i("Céleri-rave", 150), i("Citron", 0.25, "pièce"), i("Mayonnaise", 25), i("Moutarde", 1, "càc"), i("Persil plat", 3)],
+  instructions: [
+    "Éplucher|Retirer l'écorce épaisse du céleri-rave au couteau et couper la chair en quartiers.",
+    "Râper|Râper avec une grille à julienne ou à gros trous, puis arroser immédiatement de jus de citron et mélanger : le céleri noircit très vite à l'air.",
+    "Attendrir|Saler légèrement et laisser 10 minutes : le céleri perd sa raideur et un peu d'eau. Presser à la main.",
+    "Rémoulade|Mélanger la mayonnaise avec la moutarde et du poivre. Elle doit piquer légèrement : c'est l'identité du plat.",
+    "Servir|Mélanger le céleri et la sauce, ajouter le persil ciselé. Meilleur après 1 heure au frais."
+  ],
+  tips: ["Le céleri-rave cru est dur : râpé fin et salé quelques minutes, il devient tendre et absorbe la sauce.", "Pour une version plus légère, remplacez la moitié de la mayonnaise par du yaourt grec."]
+},
+{
+  id: "a06", name: "Salade caprese : tomates, mozzarella, basilic et huile d'olive", category: "mediterraneen", course: "entree",
+  diet: [T.SP, T.H, T.SG, T.VG], equipments: [], prepTime: 10, cookTime: 0, difficulty: 1,
+  costPerPerson: 1.8, calories: 300, protein: 15,
+  skills: ["Saler les tomates à l'avance", "Dresser une salade en alternance"],
+  ingredients: [i("Tomate", 200), i("Mozzarella", 80), i("Basilic frais", 4), i("Huile d'olive", 15, "ml")],
+  instructions: [
+    "Tomates|Trancher les tomates à 1 cm, les saler légèrement et les laisser 10 minutes sur une assiette : le sel concentre leur goût et fait sortir un jus parfumé.",
+    "Mozzarella|Égoutter la mozzarella, la trancher à la même épaisseur et la sortir du réfrigérateur 15 minutes avant : froide, elle n'a presque aucun goût.",
+    "Dresser|Alterner tomates et mozzarella en les faisant se chevaucher, glisser les feuilles de basilic entre elles.",
+    "Assaisonner|Arroser du jus des tomates et de l'huile d'olive, poivrer. Saler légèrement la mozzarella."
+  ],
+  tips: ["La caprese traditionnelle n'a pas de vinaigre balsamique : l'huile d'olive suffit avec de bonnes tomates.", "Hors saison, des tomates cerises coupées en deux sont plus goûteuses que de grosses tomates fades."]
+},
+{
+  id: "a07", name: "Rouleaux de printemps aux crevettes, herbes et sauce nuoc-mâm", category: "sain", course: "entree",
+  diet: [T.SP, T.SL, T.SG], equipments: ["base"], prepTime: 30, cookTime: 5, difficulty: 2,
+  costPerPerson: 2.5, calories: 260, protein: 16,
+  skills: ["Réhydrater une galette de riz", "Rouler serré", "Nuoc-mâm préparé (nuoc cham)"],
+  ingredients: [i("Galettes de riz", 2, "pièce"), i("Crevettes décortiquées", 60), i("Nouilles de riz", 20), i("Salade verte", 15), i("Carotte", 30), i("Concombre", 30), i("Menthe fraîche", 3), i("Coriandre fraîche", 3), i("Sauce nuoc-mâm", 1, "càc"), i("Citron vert", 0.25, "pièce"), i("Sucre", 1, "càc"), i("Ail", 0.25, "gousse")],
+  instructions: [
+    "Garniture|Cuire les crevettes 2 minutes dans l'eau frémissante salée, les refroidir et les couper en deux dans l'épaisseur. Tremper les nouilles 5 minutes dans l'eau très chaude, rincer à l'eau froide. Tailler carotte et concombre en fins bâtonnets.",
+    "Sauce|Dissoudre le sucre dans 2 cuillères à soupe d'eau tiède, ajouter le nuoc-mâm, le jus de citron vert et l'ail haché. Elle doit être à la fois salée, sucrée et acide.",
+    "Réhydrater|Plonger une galette de riz 5 à 10 secondes dans l'eau tiède : elle doit être encore un peu ferme, elle finit de s'assouplir sur le plan de travail. Trop trempée, elle se déchire.",
+    "Garnir|Poser sur le tiers inférieur une feuille de salade, un peu de nouilles, de carotte, de concombre et d'herbes. Disposer les demi-crevettes, face rose vers le bas, juste au-dessus.",
+    "Rouler|Rabattre le bas sur la garniture, replier les côtés, puis rouler en serrant : les crevettes apparaissent par transparence.",
+    "Servir|Aussitôt, ou sous un torchon humide jusqu'à 2 heures, avec la sauce."
+  ],
+  tips: ["Travaillez sur une planche légèrement humide plutôt que sèche : la galette ne colle pas.", "La galette de riz ne contient que du riz, de l'eau et du sel : vérifiez la liste d'ingrédients, certaines marques ajoutent du tapioca, jamais de blé."]
+}
+);
+
+/* ---------- PETIT-DÉJEUNER ---------- */
+RECIPES.push(
+{
+  id: "b01", name: "Pancakes moelleux, fruits rouges et sirop d'érable", category: "economique", course: "petit-dejeuner",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 10, cookTime: 15, difficulty: 1,
+  costPerPerson: 1.3, calories: 480, protein: 12,
+  skills: ["Ne pas trop mélanger une pâte levée", "Cuisson à la poêle à sec"],
+  ingredients: [i("Farine de blé", 60), i("Levure chimique", 0.6, "càc"), i("Sucre", 8), i("Œuf", 0.5, "pièce"), i("Lait", 75, "ml"), i("Beurre", 10), i("Fruits rouges surgelés", 50), i("Sirop d'érable", 2, "càc")],
+  instructions: [
+    "Sec et liquide|Mélanger la farine, la levure, le sucre et une pincée de sel dans un saladier. Dans un bol, battre l'œuf avec le lait et le beurre fondu tiédi.",
+    "Mélanger juste assez|Verser le liquide sur les ingrédients secs et mélanger à la cuillère jusqu'à ce qu'il n'y ait plus de farine visible, pas plus. Il reste quelques grumeaux : c'est voulu. Trop travaillée, la pâte donne des pancakes plats et caoutchouteux.",
+    "Repos|Laisser reposer 5 minutes : la levure commence à agir et la pâte gonfle légèrement.",
+    "Cuire|Chauffer une poêle antiadhésive à feu moyen, sans matière grasse ou presque. Verser une petite louche de pâte (3 pancakes par personne). Retourner quand des bulles éclatent à la surface et que les bords paraissent secs, environ 2 minutes, puis 1 minute de l'autre côté.",
+    "Servir|Empiler, ajouter les fruits rouges décongelés et le sirop d'érable."
+  ],
+  tips: ["Le premier pancake sert de test : si le dessous brunit avant que les bulles apparaissent, baissez le feu.", "La pâte se prépare la veille et se garde au réfrigérateur ; elle sera un peu moins aérée."]
+},
+{
+  id: "b02", name: "Porridge crémeux aux flocons d'avoine, pomme poêlée et cannelle", category: "sain", course: "petit-dejeuner",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 5, cookTime: 10, difficulty: 1,
+  costPerPerson: 0.9, calories: 420, protein: 14,
+  skills: ["Cuisson lente d'une céréale", "Poêler un fruit"],
+  ingredients: [i("Flocons d'avoine", 50), i("Lait", 200, "ml"), i("Pomme", 0.5, "pièce"), i("Cannelle", 0.25, "càc"), i("Miel", 1, "càc"), i("Noix", 10)],
+  instructions: [
+    "Cuire|Verser les flocons et le lait dans une casserole avec une pincée de sel. Porter doucement à frémissement et cuire 5 à 6 minutes à feu doux en remuant souvent : l'amidon de l'avoine épaissit le lait et le rend crémeux.",
+    "Pomme|Pendant ce temps, couper la pomme en petits dés et la poêler 3 minutes dans une poêle chaude avec la cannelle, jusqu'à ce qu'elle soit tendre et dorée.",
+    "Ajuster|Le porridge épaissit en refroidissant : ajouter un trait de lait si besoin pour qu'il reste coulant.",
+    "Servir|Dans un bol, avec la pomme, le miel et les noix concassées."
+  ],
+  tips: ["La pincée de sel ne se sent pas mais fait ressortir le goût de l'avoine et du lait.", "Les flocons trempés la veille dans le lait (overnight oats) se mangent froids sans cuisson."]
+},
+{
+  id: "b03", name: "Granola maison aux amandes et sirop d'érable, yaourt et fruits rouges", category: "sain", course: "petit-dejeuner",
+  diet: [T.SP, T.H, T.VG], equipments: ["four"], prepTime: 10, cookTime: 30, difficulty: 1,
+  costPerPerson: 1.2, calories: 430, protein: 17,
+  skills: ["Torréfier des céréales au four", "Former des grappes croustillantes"],
+  ingredients: [i("Flocons d'avoine", 35), i("Amandes", 8), i("Graines de courge", 4), i("Sirop d'érable", 2, "càc"), i("Huile neutre", 5, "ml"), i("Cannelle", 0.1, "càc"), i("Yaourt grec", 125), i("Fruits rouges surgelés", 50)],
+  instructions: [
+    "Mélanger|Préchauffer le four à 150 °C. Mélanger les flocons, les amandes concassées, les graines, la cannelle et une pincée de sel. Ajouter le sirop d'érable et l'huile, mélanger jusqu'à ce que tout soit enrobé.",
+    "Étaler|Étaler en couche fine et serrée sur une plaque couverte de papier cuisson, en tassant avec le dos d'une cuillère : c'est ce qui crée les grappes.",
+    "Cuire|Cuire 25 à 30 minutes jusqu'à une couleur dorée, en retournant les bords vers le centre à mi-cuisson sans tout émietter. Une température basse dore sans brûler le sucre.",
+    "Refroidir|Laisser refroidir complètement sur la plaque sans y toucher : le granola durcit et croustille en refroidissant. Casser en morceaux.",
+    "Servir|Sur le yaourt, avec les fruits rouges. Le reste se garde 3 semaines dans un bocal fermé."
+  ],
+  tips: ["Préparez-en 5 ou 6 portions d'un coup : le temps de four est le même, et c'est l'idéal en batch cooking.", "Ajoutez fruits secs ou pépites de chocolat après la cuisson : au four, ils brûlent ou durcissent."]
+},
+{
+  id: "b04", name: "Pain perdu doré à la cannelle", category: "economique", course: "petit-dejeuner",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 5, cookTime: 8, difficulty: 1,
+  costPerPerson: 0.9, calories: 430, protein: 14,
+  skills: ["Imbiber sans détremper", "Dorer au beurre à feu moyen"],
+  ingredients: [i("Pain de campagne", 2, "tranche"), i("Œuf", 1, "pièce"), i("Lait", 80, "ml"), i("Sucre", 10), i("Cannelle", 0.25, "càc"), i("Beurre", 10)],
+  instructions: [
+    "Appareil|Battre l'œuf avec le lait, la moitié du sucre, la cannelle et une pincée de sel dans une assiette creuse.",
+    "Imbiber|Tremper les tranches de pain rassis 20 à 30 secondes par face : le cœur doit être imbibé sans que la tranche se déchire. Un pain frais boit trop vite et s'effondre.",
+    "Dorer|Faire fondre le beurre à feu moyen. Quand il mousse, poser les tranches et cuire 3 minutes par face jusqu'à une croûte dorée. Saupoudrer le reste du sucre sur le dessus juste avant de retourner : il caramélise.",
+    "Servir|Aussitôt, nature, avec des fruits ou un filet de miel."
+  ],
+  tips: ["Le pain perdu est né pour utiliser le pain rassis : un pain de deux jours donne le meilleur résultat.", "Feu trop fort, l'extérieur brûle avant que le cœur soit cuit : il doit rester crémeux, pas liquide."]
+},
+{
+  id: "b05", name: "Banana bread aux bananes très mûres", category: "economique", course: "petit-dejeuner",
+  diet: [T.SP, T.H, T.VG], equipments: ["four"], prepTime: 15, cookTime: 55, difficulty: 1,
+  costPerPerson: 0.6, calories: 260, protein: 4,
+  skills: ["Méthode du mélange en deux temps", "Tester la cuisson d'un cake"],
+  ingredients: [i("Banane", 0.4, "pièce"), i("Beurre", 9), i("Sucre", 12), i("Œuf", 0.15, "pièce"), i("Farine de blé", 25), i("Levure chimique", 0.3, "càc"), i("Cannelle", 0.1, "càc")],
+  instructions: [
+    "Préparer|Préchauffer le four à 175 °C. Beurrer et fariner un moule à cake (un cake fait 8 tranches).",
+    "Bananes|Écraser les bananes à la fourchette en purée grossière : plus elles sont tachetées de noir, plus elles sont sucrées et parfumées.",
+    "Mélange humide|Ajouter le beurre fondu tiédi, le sucre et l'œuf battu, mélanger.",
+    "Mélange sec|Incorporer la farine, la levure, la cannelle et une pincée de sel en mélangeant juste jusqu'à disparition de la farine : trop travaillée, la pâte devient élastique et le cake se creuse.",
+    "Cuire|Verser dans le moule et cuire 50 à 60 minutes. Si le dessus colore trop vite, le couvrir de papier aluminium à mi-cuisson. Une lame plantée au centre doit ressortir sèche ou avec quelques miettes humides.",
+    "Refroidir|Laisser 10 minutes dans le moule puis démouler sur une grille. Il se tranche mieux complètement refroidi."
+  ],
+  tips: ["Les bananes noires dont personne ne veut sont les meilleures pour cette recette ; elles se congèlent épluchées en attendant.", "Il se garde 4 jours emballé et se congèle en tranches, à griller directement le matin."]
+}
+);
+
+/* ---------- DESSERTS ---------- */
+RECIPES.push(
+{
+  id: "d01", name: "Crêpes fines au beurre, sucre et citron", category: "economique", course: "dessert",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 10, cookTime: 25, difficulty: 1,
+  costPerPerson: 0.8, calories: 390, protein: 12,
+  skills: ["Pâte à crêpes sans grumeaux", "Étaler une crêpe fine"],
+  ingredients: [i("Farine de blé", 60), i("Œuf", 1, "pièce"), i("Lait", 125, "ml"), i("Beurre", 12), i("Sucre", 10), i("Citron", 0.25, "pièce")],
+  instructions: [
+    "Pâte|Mettre la farine et une pincée de sel dans un saladier, creuser un puits, y casser les œufs et commencer à fouetter au centre. Verser le lait petit à petit en fouettant : la pâte reste épaisse et lisse au début, ce qui évite les grumeaux. Finir avec la moitié du beurre fondu.",
+    "Repos|Laisser reposer au moins 30 minutes (idéalement 1 heure) : la farine s'hydrate et les crêpes seront plus souples et moins cassantes.",
+    "Poêle|Chauffer une poêle antiadhésive à feu moyen-vif et la graisser au papier absorbant imbibé du reste de beurre fondu.",
+    "Cuire|Verser une petite louche de pâte en tournant aussitôt la poêle pour couvrir le fond d'une couche très fine. Cuire 1 minute jusqu'à ce que les bords dorent, retourner et cuire 30 secondes.",
+    "Servir|Saupoudrer de sucre, arroser de quelques gouttes de citron, plier en quatre."
+  ],
+  tips: ["Si la pâte est trop épaisse après le repos, ajoutez un peu de lait : elle doit avoir la consistance d'une crème liquide.", "Empilées sur une assiette posée sur une casserole d'eau frémissante et couvertes, les crêpes restent chaudes et souples."]
+},
+{
+  id: "d02", name: "Mousse au chocolat noir", category: "economique", course: "dessert",
+  diet: [T.SP, T.H, T.SG, T.VG], equipments: ["base"], prepTime: 20, cookTime: 5, difficulty: 2,
+  costPerPerson: 0.8, calories: 310, protein: 9,
+  skills: ["Fondre du chocolat au bain-marie", "Monter des blancs en neige", "Incorporer sans casser les blancs"],
+  ingredients: [i("Chocolat noir pâtissier", 35), i("Œuf", 1, "pièce"), i("Sucre", 3)],
+  instructions: [
+    "Fondre|Faire fondre le chocolat en morceaux au bain-marie, dans un bol posé sur une casserole d'eau frémissante sans que le fond touche l'eau. Remuer doucement, retirer dès qu'il est lisse et le laisser tiédir 5 minutes.",
+    "Séparer|Séparer les blancs des jaunes. La moindre trace de jaune dans les blancs les empêche de monter.",
+    "Jaunes|Incorporer les jaunes un par un au chocolat tiède en mélangeant : le mélange épaissit et devient brillant.",
+    "Blancs|Monter les blancs avec une pincée de sel. Quand ils sont mousseux, ajouter le sucre et fouetter jusqu'à des blancs fermes et brillants qui forment un bec au bout du fouet.",
+    "Incorporer|Mélanger un tiers des blancs au chocolat énergiquement pour l'assouplir, puis ajouter le reste en soulevant délicatement à la spatule, du centre vers les bords, en tournant le bol. S'arrêter dès qu'il n'y a plus de traînées blanches.",
+    "Prendre|Répartir en ramequins et réserver au moins 4 heures au réfrigérateur."
+  ],
+  tips: ["Un chocolat à 60-70 % de cacao donne une mousse équilibrée ; au-delà, elle devient amère et ferme.", "La mousse contient des œufs crus : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles. Utilisez des œufs très frais et consommez-la sous 24 heures."]
+},
+{
+  id: "d03", name: "Tiramisu au café, mascarpone et cacao", category: "mediterraneen", course: "dessert",
+  diet: [T.SP, T.H, T.VG], equipments: [], prepTime: 25, cookTime: 0, difficulty: 2,
+  costPerPerson: 1.4, calories: 420, protein: 9,
+  skills: ["Crème au mascarpone", "Imbiber des biscuits juste ce qu'il faut", "Montage en couches"],
+  ingredients: [i("Mascarpone", 42), i("Œuf", 0.5, "pièce"), i("Sucre", 12), i("Biscuits cuillère", 4, "pièce"), i("Café soluble", 1, "càc"), i("Cacao en poudre", 0.5, "càc")],
+  instructions: [
+    "Café|Dissoudre le café dans 50 ml d'eau chaude par personne et le laisser refroidir complètement : chaud, il ferait fondre la crème.",
+    "Crème|Séparer les œufs. Fouetter les jaunes avec le sucre 2 à 3 minutes jusqu'à ce que le mélange blanchisse et épaississe, puis incorporer le mascarpone au fouet jusqu'à une crème lisse.",
+    "Blancs|Monter les blancs en neige ferme avec une pincée de sel et les incorporer délicatement à la crème à la spatule, en soulevant.",
+    "Biscuits|Tremper chaque biscuit 1 seconde par face dans le café : il doit être imbibé en surface et rester ferme au centre. Trop trempé, il se transforme en bouillie au fond du plat.",
+    "Monter|Dans un plat ou des verres : une couche de biscuits, une couche de crème, à nouveau biscuits et crème. Lisser le dessus.",
+    "Repos|Couvrir et réserver au moins 6 heures, idéalement une nuit. Saupoudrer de cacao au tamis juste avant de servir, sinon il prend l'humidité et fonce."
+  ],
+  tips: ["Le repos n'est pas facultatif : c'est pendant ces heures que les biscuits s'attendrissent et que la crème se raffermit.", "Contient des œufs crus : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles. Utilisez des œufs très frais."]
+},
+{
+  id: "d04", name: "Riz au lait à la vanille, cuisson lente", category: "economique", course: "dessert",
+  diet: [T.SP, T.H, T.SG, T.VG], equipments: ["base"], prepTime: 5, cookTime: 40, difficulty: 1,
+  costPerPerson: 0.7, calories: 310, protein: 9,
+  skills: ["Cuisson lente dans le lait", "Infuser une gousse de vanille"],
+  ingredients: [i("Riz rond", 25), i("Lait", 250, "ml"), i("Sucre", 20), i("Gousse de vanille", 0.15, "pièce")],
+  instructions: [
+    "Blanchir le riz|Verser le riz dans une casserole d'eau bouillante 2 minutes, puis l'égoutter : on retire l'amidon de surface qui ferait attacher et coller.",
+    "Infuser|Porter le lait à frémissement avec la gousse de vanille fendue et grattée.",
+    "Cuire|Ajouter le riz et une pincée de sel, baisser à feu très doux et cuire 35 à 40 minutes à petit frémissement, sans couvrir, en remuant régulièrement surtout à la fin : le lait ne doit jamais bouillir fort ni attacher au fond.",
+    "Sucrer|Ajouter le sucre seulement à la fin, quand le riz est tendre : sucré trop tôt, le grain cuit mal. Le riz doit être fondant et le mélange encore coulant, car il épaissit beaucoup en refroidissant.",
+    "Servir|Retirer la gousse. Tiède ou froid, nature ou avec un caramel ou une compote."
+  ],
+  tips: ["Le riz rond (dit à dessert) libère son amidon et donne le crémeux ; un riz long reste en grains séparés.", "La gousse rincée et séchée se glisse dans un bocal de sucre : il prend le parfum de la vanille."]
+},
+{
+  id: "d05", name: "Tarte fine aux pommes sur pâte feuilletée", category: "economique", course: "dessert",
+  diet: [T.SP, T.H, T.VG], equipments: ["four"], prepTime: 15, cookTime: 25, difficulty: 1,
+  costPerPerson: 0.9, calories: 330, protein: 3,
+  skills: ["Trancher finement et régulièrement", "Cuire une pâte feuilletée bien dorée dessous"],
+  ingredients: [i("Pâte feuilletée", 0.25, "pièce"), i("Pomme", 1, "pièce"), i("Beurre", 8), i("Sucre", 8), i("Cannelle", 0.1, "càc")],
+  instructions: [
+    "Préparer|Préchauffer le four à 200 °C avec une plaque à l'intérieur. Dérouler la pâte sur du papier cuisson et la piquer à la fourchette, en laissant une bordure de 1 cm sans la piquer : elle gonflera autour des pommes.",
+    "Trancher|Éplucher les pommes, retirer le cœur et les couper en lamelles de 2 à 3 mm, toutes de la même épaisseur pour qu'elles cuisent ensemble.",
+    "Garnir|Disposer les lamelles en rosace ou en rangées qui se chevauchent largement. Badigeonner de beurre fondu, saupoudrer de sucre et de cannelle.",
+    "Cuire|Glisser la tarte sur son papier sur la plaque chaude : le dessous cuit d'un coup et ne reste pas pâle. Cuire 25 minutes jusqu'à ce que les bords de pommes caramélisent.",
+    "Servir|Tiède. Un peu de confiture d'abricot chauffée et étalée au pinceau la fait briller comme en pâtisserie."
+  ],
+  tips: ["Choisissez des pommes qui se tiennent à la cuisson : golden, reine des reinettes, pink lady.", "La plaque préchauffée est l'astuce qui évite le fond de tarte mou."]
+},
+{
+  id: "d06", name: "Clafoutis aux cerises", category: "economique", course: "dessert",
+  diet: [T.SP, T.H, T.VG], equipments: ["four"], prepTime: 15, cookTime: 40, difficulty: 1,
+  costPerPerson: 1.2, calories: 290, protein: 7,
+  skills: ["Appareil à flan", "Cuire une crème prise au four"],
+  ingredients: [i("Cerises", 85), i("Œuf", 0.5, "pièce"), i("Sucre", 17), i("Farine de blé", 13), i("Lait", 50, "ml"), i("Beurre", 4)],
+  instructions: [
+    "Moule|Préchauffer le four à 180 °C. Beurrer généreusement un plat (un plat de 24 cm pour 6) et le saupoudrer d'un peu de sucre.",
+    "Cerises|Laver et équeuter les cerises. La tradition limousine les garde avec leur noyau : il parfume le flan d'une note d'amande et les cerises rendent moins de jus. Les répartir en une couche dans le plat.",
+    "Appareil|Fouetter les œufs avec le sucre, ajouter la farine et une pincée de sel, puis le lait progressivement jusqu'à une pâte lisse et fluide.",
+    "Cuire|Verser sur les cerises et cuire 35 à 40 minutes. Le clafoutis gonfle, dore, et le centre est juste pris : une lame en ressort sans pâte liquide.",
+    "Servir|Tiède ou froid, saupoudré de sucre. Il retombe en refroidissant, c'est normal."
+  ],
+  tips: ["Prévenez vos convives s'il y a des noyaux.", "Hors saison, des cerises surgelées (sans décongeler) ou des abricots, poires ou prunes conviennent ; ce n'est alors plus un clafoutis mais une flognarde."]
+},
+{
+  id: "d07", name: "Fondant au chocolat", category: "economique", course: "dessert",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 15, cookTime: 22, difficulty: 1,
+  costPerPerson: 0.8, calories: 380, protein: 5,
+  skills: ["Fondre chocolat et beurre", "Sortir un gâteau encore fondant"],
+  ingredients: [i("Chocolat noir pâtissier", 25), i("Beurre", 19), i("Sucre", 19), i("Œuf", 0.5, "pièce"), i("Farine de blé", 6)],
+  instructions: [
+    "Préparer|Préchauffer le four à 180 °C. Beurrer et fariner un moule de 22 cm (8 parts).",
+    "Fondre|Faire fondre le chocolat et le beurre en morceaux au bain-marie, ou au micro-ondes par tranches de 30 secondes en remuant entre chaque. Laisser tiédir.",
+    "Pâte|Fouetter les œufs avec le sucre 1 minute, ajouter le chocolat fondu, puis la farine et une pincée de sel. Mélanger juste jusqu'à ce que la pâte soit lisse.",
+    "Cuire|Verser dans le moule et cuire 20 à 22 minutes. Les bords sont pris, le centre tremble encore légèrement : une lame plantée au centre ressort avec une trace de pâte humide.",
+    "Refroidir|Laisser tiédir 15 minutes avant de démouler : chaud, il se casse. Il se raffermit en refroidissant et devient fondant."
+  ],
+  tips: ["Le temps de cuisson fait tout : deux minutes de trop et le fondant devient un gâteau sec.", "Il est encore meilleur le lendemain, à température ambiante."]
+},
+{
+  id: "d08", name: "Panna cotta vanille à l'agar-agar, coulis de fruits rouges", category: "sain", course: "dessert",
+  diet: [T.SP, T.H, T.SG, T.VG], equipments: ["base"], prepTime: 10, cookTime: 5, difficulty: 2,
+  costPerPerson: 1.3, calories: 380, protein: 3,
+  skills: ["Gélifier à l'agar-agar", "Coulis de fruits"],
+  ingredients: [i("Crème liquide 30 %", 100, "ml"), i("Lait", 25, "ml"), i("Sucre", 18), i("Gousse de vanille", 0.15, "pièce"), i("Agar-agar", 0.5), i("Fruits rouges surgelés", 60), i("Citron", 0.1, "pièce")],
+  instructions: [
+    "Infuser|Porter la crème et le lait à frémissement avec les deux tiers du sucre et la gousse de vanille fendue et grattée. Couper le feu, couvrir et laisser infuser 10 minutes. Retirer la gousse.",
+    "Gélifier|Délayer l'agar-agar dans la crème froide ou tiède en fouettant (environ 2 g pour 500 ml de liquide), puis porter à ébullition et laisser bouillir 1 minute en fouettant : l'agar-agar ne gélifie qu'après avoir bouilli.",
+    "Mouler|Verser dans des verrines ou des ramequins et réserver 2 heures au réfrigérateur : la crème prend en refroidissant.",
+    "Coulis|Chauffer les fruits rouges avec le reste du sucre 5 minutes, ajouter quelques gouttes de citron, mixer ou écraser et passer au tamis pour retirer les pépins. Laisser refroidir.",
+    "Servir|Napper de coulis au moment de servir."
+  ],
+  tips: ["L'agar-agar, d'origine végétale, remplace la gélatine (souvent de porc) : la panna cotta devient végétarienne et halal.", "Il gélifie plus fermement que la gélatine : ne dépassez pas la dose, sinon la texture devient cassante au lieu de tremblante."]
+},
+{
+  id: "d09", name: "Crumble aux pommes et à la cannelle", category: "economique", course: "dessert",
+  diet: [T.SP, T.H, T.VG], equipments: ["four"], prepTime: 15, cookTime: 35, difficulty: 1,
+  costPerPerson: 0.9, calories: 400, protein: 3,
+  skills: ["Sabler une pâte à la main", "Fruits cuits sous une croûte"],
+  ingredients: [i("Pomme", 1.5, "pièce"), i("Farine de blé", 25), i("Beurre", 25), i("Sucre", 25), i("Cannelle", 0.25, "càc"), i("Citron", 0.1, "pièce")],
+  instructions: [
+    "Pommes|Préchauffer le four à 180 °C. Éplucher les pommes et les couper en cubes de 2 cm, les mélanger avec la cannelle, quelques gouttes de citron et un tiers du sucre. Les étaler dans un plat.",
+    "Sabler|Mélanger du bout des doigts la farine, le reste du sucre, une pincée de sel et le beurre froid en dés, en frottant comme pour émietter, jusqu'à obtenir un sable avec des grumeaux de la taille d'un petit pois. Ne pas pétrir : la pâte deviendrait une croûte compacte.",
+    "Couvrir|Répartir la pâte sablée sur les pommes sans tasser.",
+    "Cuire|Cuire 30 à 35 minutes : le dessus est doré et croustillant, le jus des pommes bouillonne sur les bords.",
+    "Servir|Tiède, avec une cuillère de crème fraîche ou de yaourt."
+  ],
+  tips: ["Le beurre doit rester froid : fondu, il donne une pâte grasse qui ne croustille pas.", "Remplacez un tiers de la farine par des flocons d'avoine ou de la poudre d'amande pour un crumble plus croquant."]
+}
+);
 
 /* ---------- MÉTADONNÉES : repos, anticipation, restes ----------
    waitTime : minutes de marinade, trempage ou repos hors préparation active
@@ -2156,10 +2662,109 @@ const RECIPE_META = {
   e01: { waitTime: 15, ahead: "Cuire le riz la veille : un riz froid saute sans coller." },
   e04: { waitTime: 10 }, m03: { waitTime: 20 }, m05: { waitTime: 30 },
   g01: { waitTime: 30 }, g02: { waitTime: 45 }, g11: { waitTime: 30 }, g17: { waitTime: 10 }, g18: { waitTime: 45 },
-  g08: { ahead: "Braiser les joues la veille : meilleures réchauffées, et la graisse figée se retire facilement." }
+  v17: { waitTime: 20 }, m09: { waitTime: 15 }, e11: { waitTime: 10 }, g10: { waitTime: 15 },
+  g08: { ahead: "Braiser les joues la veille : meilleures réchauffées, et la graisse figée se retire facilement." },
+  p17: { ahead: "Préparer le bourguignon la veille : réchauffé, il est meilleur et se dégraisse facilement." },
+  p18: { waitTime: 30, ahead: "Mettre le poulet à mariner la veille au soir." },
+  e22: { waitTime: 60, ahead: "Préparer la pâte à galettes la veille au soir." },
+  a01: { waitTime: 60 }, d01: { waitTime: 30 }, d02: { waitTime: 240 }, d08: { waitTime: 120 },
+  d03: { waitTime: 360, ahead: "Monter le tiramisu la veille : il doit reposer au moins 6 heures." }
 };
-const NO_LEFTOVER = ["p09", "p16", "f01", "f02", "f03", "f04", "f05", "f06", "f08", "f10", "f11", "f12", "f13", "f14", "s09", "v08", "x01", "x02", "x06", "x07", "x13", "x15", "e06", "e07", "e14", "m07", "g03", "g04", "g05", "g09", "g10", "g13", "g14", "g15"];
+const NO_LEFTOVER = ["p09", "p16", "f01", "f02", "f03", "f04", "f05", "f06", "f08", "f10", "f11", "f12", "f13", "f14", "s09", "v08", "x01", "x02", "x06", "x07", "x13", "x15", "e06", "e07", "e14", "m07", "g03", "g04", "g05", "g09", "g10", "g13", "g14", "g15", "x18", "e21", "e22"];
+
+/* ---------- VARIANTES ET SUBSTITUTIONS ----------
+   Affichées sous les astuces dans la fiche recette. Une variante qui change un régime
+   (porc, alcool, gluten, lactose) le dit explicitement : les tags diet de la recette
+   ne décrivent que la version principale.                                            */
+const VARIANTS = {
+  p01: ["Plus rapide : blancs de poulet aplatis à 1,5 cm, 5 minutes par face ; ils seront moins juteux que la cuisse.", "Sans lactose : montez la sauce avec 1 cuillère d'huile d'olive au lieu du beurre."],
+  p02: ["Végétarien : tofu ferme pressé à la place du bœuf, veloutage et cuisson identiques.", "Autres légumes : pois gourmands ou poivron, ajoutés en même temps que les brocolis."],
+  p05: ["Sans gluten : quinoa à la place du boulgour (12 minutes dans 2 fois son volume d'eau).", "Agneau haché à la place du bœuf : c'est la version la plus courante au Maghreb et au Levant."],
+  p08: ["Sans viande : voir le chili sin carne (v04), ou remplacez le bœuf par des lentilles corail et des champignons hachés.", "Plus relevé : un piment frais émincé ou une pointe de piment de Cayenne avec les épices."],
+  p09: ["Sans lactose : cuisson à l'huile d'olive, comté remplacé par des herbes fraîches.", "Autre garniture : épinards tombés ou jambon en lanières."],
+  p12: ["Sans lactose : remplacez la crème par 2 cuillères à soupe d'eau et un peu plus de moutarde."],
+  p14: ["Sans gluten : farinez à la fécule de maïs et servez avec du riz.", "Veau, cabillaud ou colin à la place de la dinde ; le poisson cuit 2 minutes par face."],
+  p16: ["Plus piquant et plus proche de l'original : 1 ou 2 petits piments oiseau frais écrasés avec l'ail à la place du piment d'Espelette."],
+  f01: ["Végétarien : la galette de haricots noirs du burger f11 se glisse dans le même montage."],
+  f04: ["Garnitures : champignons poêlés, jambon de dinde, olives ; ajoutées avant le passage sous le gril."],
+  f05: ["Sans porc : jambon de dinde.", "Croque-madame : un œuf au plat posé sur le dessus."],
+  f09: ["Plus de légumes : bouquets de brocoli cuits avec les pâtes les 3 dernières minutes."],
+  f12: ["L'original se fait au guanciale (joue de porc séchée) ; la pancetta est le substitut le plus proche, les lardons fumés changent nettement le goût."],
+  f16: ["Végétarien : la bolognaise de lentilles et champignons (v05) à la place de la viande.", "Sans gluten : feuilles sans gluten et béchamel à la fécule (10 g pour 180 ml de lait)."],
+  s01: ["Plus rapide : pois chiches poêlés 7 minutes au lieu du four."],
+  s04: ["Vegan : avocat à la place du chèvre, sirop d'érable à la place du miel."],
+  s05: ["Végétarien : tofu ferme pressé à la place de la dinde."],
+  s09: ["Sans lactose : sans feta ni yaourt, finir avec un filet d'huile d'olive et des graines torréfiées."],
+  s10: ["Végétarien : pois chiches et patate douce en cubes à la place du poulet, 20 minutes de mijotage."],
+  s14: ["Le galanga, cousin du gingembre plus citronné, est l'aromate d'origine ; on le trouve en épicerie asiatique.", "Végétarien : tofu et champignons, sauce soja à la place du nuoc-mâm."],
+  v01: ["Plus rapide : sans pickles, avec un quartier de citron."],
+  v02: ["Deux poignées d'épinards ajoutées dans le dal les 2 dernières minutes."],
+  v05: ["Sans gluten : pâtes sans gluten, tamari au lieu de sauce soja, amandes concassées grillées au lieu de la chapelure."],
+  v10: ["Avec des crevettes ou du poulet sautés à la place du tofu.", "Plus authentique : une cuillère de pâte de tamarin à la place du concentré de tomate."],
+  v16: ["Végétarien non vegan : beurre noisette à la sauge (voir g11) ou beurre et parmesan."],
+  m01: ["Citron confit en dés à la place du citron frais, pour un goût plus marocain."],
+  m03: ["Végétarienne : lentilles vertes cuites à la place de l'agneau, même sauce."],
+  m04: ["Avec du riz, des pâtes ou du pain grillé frotté d'ail à la place de la polenta."],
+  m07: ["Plus doux : paprika doux à la place de la harissa.", "Avec des merguez poêlées ajoutées dans la sauce (la recette n'est alors plus végétarienne)."],
+  m10: ["Sans crevettes (halal) : doublez le poulet et ajoutez des haricots verts plats, comme dans la paella valencienne."],
+  m14: ["Avec de l'agneau haché, plus parfumé ; du pain pour saucer à la place de la semoule."],
+  x02: ["Plus doux : moitié pecorino, moitié parmesan."],
+  x05: ["Végétarien : tofu à la place du poulet.", "Sans gluten : nouilles de riz et tamari."],
+  x06: ["Vegan : huile d'olive au lieu du beurre, levure maltée au lieu du parmesan."],
+  x12: ["Sans lactose : 3 cuillères à soupe de crème d'avoine ou de coco à la place de la crème."],
+  e01: ["Plus complet : dés de jambon de dinde, crevettes ou tofu ajoutés avec les petits pois.", "Sans gluten : tamari à la place de la sauce soja."],
+  e03: ["Végétarien : la version lentilles et champignons (v18).", "Avec un reste de bœuf braisé ou de pot-au-feu émietté : c'est le hachis parmentier d'origine."],
+  e08: ["Sans porc : jambon de dinde.", "Végétarien : champignons poêlés et petits pois à la place du jambon, bouillon de légumes."],
+  e13: ["Sans porc : saucisses de volaille, posées sur les lentilles pour les 20 dernières minutes seulement."],
+  e17: ["Végétarien : champignons poêlés et épinards à la place du thon."],
+  g02: ["Version classique : flamber la sauce avec 2 cuillères à soupe de cognac avant le fond (elle n'est alors plus sans alcool)."],
+  g08: ["Paleron à la place des joues : même cuisson, un peu moins fondant."],
+  p17: ["Sans porc : sans lardons, champignons dorés à l'huile et une pincée de paprika fumé pour le côté fumé.", "Cocotte-minute : 50 minutes une fois la soupape en rotation, garniture ajoutée ensuite."],
+  p18: ["Plus léger : yaourt grec à la place de la crème, ajouté hors du feu (il tranche s'il bout).", "Sans lactose : huile et crème de coco à la place du beurre et de la crème, marinade au citron et aux épices sans yaourt."],
+  s17: ["Version basque traditionnelle : quelques tranches de jambon de Bayonne revenues avec les poivrons (la recette n'est alors plus sans porc ni halal).", "Mélangez poivrons rouges et verts, plus proche de la piperade d'origine."],
+  m17: ["Vegan : pistou sans fromage, avec une poignée d'amandes pilées.", "Sans gluten : riz ou pas de pâtes du tout."],
+  m18: ["Végétarien : sans poulet, avec plus de pois chiches, du potiron et un bouillon de légumes.", "Couscous royal : merguez grillées à part et agneau ajouté au bouillon."],
+  x17: ["Sans gluten : tamari à la place de la sauce soja.", "Saumon teriyaki : pavé saisi 3 minutes côté peau et 2 minutes de l'autre côté, laqué 1 minute."],
+  x18: ["Plus complet : crevettes saisies ou chapelure dorée à l'huile ajoutées à la fin."],
+  e19: ["Sans porc : lardons de volaille ou saumon fumé.", "Végétarienne : poireaux fondus au beurre et comté (quiche aux poireaux).", "Sans pâte : l'appareil cuit seul dans un plat beurré 25 minutes devient un flan, sans gluten."],
+  e20: ["Sans porc : jambon de dinde.", "Béchamel classique : roux de 15 g de beurre et 15 g de farine pour 200 ml de lait (elle n'est alors plus sans gluten)."],
+  e21: ["À la normande : 2 cuillères à soupe de crème fraîche dans le jus réduit.", "Sans alcool : eau citronnée ou bouillon de poisson à la place du vin."],
+  e22: ["Végétarienne : champignons poêlés et épinards à la place du jambon.", "Un œuf dans la pâte (1 pour 250 g de farine) rend les galettes plus souples et moins cassantes."],
+  a01: ["Version traditionnelle : une tranche de pain rassis trempée et mixée avec les légumes (elle n'est alors plus sans gluten)."],
+  a02: ["Plus copieux : thon émietté ou crevettes hachées dans la farce."],
+  a03: ["Version marocaine : zeste et jus d'orange, raisins secs et une pointe de cannelle."],
+  a04: ["Sans gluten : bâtonnets de concombre et de carotte à la place de la pita."],
+  a05: ["Une pomme verte râpée avec le céleri, pour plus de fraîcheur.", "Plus léger : moitié mayonnaise, moitié yaourt grec."],
+  a06: ["En été, des pêches ou nectarines tranchées avec les tomates ; de la burrata à la place de la mozzarella."],
+  a07: ["Végétarien : tofu ferme grillé et avocat à la place des crevettes, sauce soja à la place du nuoc-mâm.", "Sauce cacahuète : beurre de cacahuète, sauce soja, citron vert et un peu d'eau chaude."],
+  b01: ["Sans lactose : lait végétal et huile neutre.", "Plus aériens : lait additionné d'un trait de citron 5 minutes avant (babeurre maison)."],
+  b02: ["Vegan : lait d'avoine ou de soja et sirop d'érable."],
+  b03: ["Vegan : yaourt de soja ou de coco."],
+  b04: ["Avec de la brioche rassise, trempée 10 secondes seulement.", "Salé : sans sucre ni cannelle, avec parmesan râpé et herbes."],
+  b05: ["Avec 60 g de noix ou de pépites de chocolat par cake, ajoutées à la fin.", "Sans lactose : huile neutre à la place du beurre."],
+  d01: ["Sans lactose : lait d'avoine et huile neutre.", "Version salée bretonne : voir les galettes de sarrasin (e22)."],
+  d02: ["Sans œufs crus et vegan : le jus d'une boîte de pois chiches (aquafaba) monté en neige remplace les blancs, sans jaunes."],
+  d03: ["Sans œufs crus : 100 ml de crème liquide montée en chantilly puis mélangée au mascarpone sucré.", "Aux fruits rouges : framboises écrasées et sirop de sucre à la place du café."],
+  d04: ["Façon caramel : un fond de caramel dans les ramequins avant le riz.", "Vegan : moitié lait de coco, moitié lait d'amande."],
+  d05: ["Avec des poires ou des abricots, même cuisson."],
+  d06: ["Sans gluten : fécule de maïs ou poudre d'amande à la place de la farine."],
+  d07: ["Sans gluten : fécule de maïs ou poudre d'amande à la place de la farine.", "Coulants individuels : ramequins beurrés, 9 à 11 minutes à 200 °C."],
+  d08: ["Avec de la gélatine : 2 feuilles pour 250 ml, ramollies à l'eau froide et ajoutées hors du feu (elle n'est alors plus végétarienne ni halal, sauf gélatine bovine certifiée).", "Vegan : lait et crème de coco."],
+  d09: ["Sans gluten : poudre d'amande et flocons de sarrasin à la place de la farine.", "Autres fruits : poires, prunes, rhubarbe ou fruits rouges surgelés."]
+};
+
+/* ---------- BATCH COOKING ----------
+   Plats qui se préparent en grande quantité et se gardent 3 jours au réfrigérateur
+   ou se congèlent sans perdre en qualité.                                          */
+const BATCH = ["p08", "p15", "f16", "v01", "v02", "v04", "v05", "v07", "v13", "v18", "s07", "m03", "e03", "e13", "g08", "g12",
+  "p17", "p18", "s17", "m17", "m18", "a04", "b03", "b05", "d09"];
+
+/* course : plat (par défaut), entree, dessert, petit-dejeuner.
+   Seuls les plats entrent dans la génération du planning (déjeuner, dîner). */
 RECIPES.forEach(r => {
   Object.assign(r, { waitTime: 0, ahead: null }, RECIPE_META[r.id] || {});
   r.leftover = !NO_LEFTOVER.includes(r.id);
+  r.course = r.course || "plat";
+  r.variants = r.variants || VARIANTS[r.id] || [];
+  r.batch = BATCH.includes(r.id);
 });
