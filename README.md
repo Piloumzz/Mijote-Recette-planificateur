@@ -46,7 +46,7 @@ Copier une recette existante du même type et changer l'`id` (unique). Champs à
 
 Chaque recette peut avoir une image `img/s/<id>.webp` et `img/l/<id>.webp`. Sans image, l'émoji sert de repli : le site fonctionne avec 0 ou 166 images.
 
-Génération (Node 20 ou plus, une clé API OpenAI) :
+Génération (Node 20 ou plus). Deux fournisseurs : OpenAI (payant, une clé API) ou Cloudflare Workers AI avec FLUX.1 schnell (gratuit dans la limite quotidienne, variables `CLOUDFLARE_ACCOUNT_ID` et `CLOUDFLARE_API_TOKEN`, images carrées recadrées par le script ; si le quota du jour est atteint, le script s'arrête et se relance le lendemain) :
 
 ```
 cd tools && npm install
