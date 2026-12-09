@@ -103,6 +103,7 @@ const AISLE_COLOR = { "Fruits & Légumes": "#2F9A63", "Boucherie / Poissonnerie"
 const DIFF_LABEL = ["", "Facile", "Intermédiaire", "Avancé"];
 const diffPill = d => `<span class="pill diff" data-d="${d}" title="Difficulté"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${DIFF_LABEL[d]}</span>`;
 const fmtDur = m => (m >= 90 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : `${m} min`);
+const stepQtyRe = /\d\s*(g|ml)\b/;
 function splitStep(s) { const k = s.indexOf("|"); return k < 0 ? [null, s] : [s.slice(0, k), s.slice(k + 1)]; }
 const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 
@@ -114,7 +115,7 @@ const defaultCfg = () => ({ days: { 0: "dinner", 1: "dinner", 2: "dinner", 3: "d
 const state = {
   tab: "plan", view: "wizard", step: 0, cfg: defaultCfg(), plan: null,
   checked: new Set(), pantry: new Set(), favorites: new Set(), history: {},
-  catalog: { q: "", styles: [], diff: [], time: "all", fav: false, compatible: false, season: false },
+  catalog: { q: "", course: [], styles: [], diff: [], time: "all", fav: false, compatible: false, season: false, batch: false },
   picker: null, busy: false, shop: null
 };
 function save() {
@@ -856,16 +857,18 @@ function catalogFilter() {
   return RECIPES.filter(r => {
     if (state.picker !== null) {
       const sl = state.plan.slots[state.picker];
-      if (!eligible(r, { ...cfg, styles: cfg.styles.concat("gastronomique") })) return false;
+      if (!isMain(r) || !eligible(r, { ...cfg, styles: cfg.styles.concat("gastronomique") })) return false;
       if (sl.feeds !== undefined && !r.leftover) return false;
     } else if (c.compatible && !eligible(r, { ...cfg, styles: cfg.styles.concat("gastronomique") })) return false;
     if (q && !norm(r.name + " " + r.ingredients.map(g => g.item).join(" ") + " " + (r.skills || []).join(" ")).includes(q)) return false;
+    if (c.course.length && !c.course.includes(r.course)) return false;
     if (c.styles.length && !c.styles.some(s => matchesStyle(r, s))) return false;
     if (c.diff.length && !c.diff.includes(r.difficulty)) return false;
     if (c.time === "20" && totalTime(r) > 20) return false;
     if (c.time === "45" && totalTime(r) > 45) return false;
     if (c.fav && !state.favorites.has(r.id)) return false;
     if (c.season && outOfSeason(r).length) return false;
+    if (c.batch && !r.batch) return false;
     return true;
   });
 }
@@ -875,7 +878,7 @@ function catCard(r) {
   return `<li class="rcard${inPlan ? " is-used" : ""}" style="--c:${STYLE_COLOR[r.category]}">
     <button type="button" class="rcard-open" data-recipe="${r.id}" aria-haspopup="dialog">
       <span class="meal-art" aria-hidden="true">${iconFor(r)}</span>
-      <span class="meal-body"><span class="meal-kicker"><span class="cat"><i></i>${esc(STYLE_LABEL[r.category])}</span>${h && h.n ? `<span class="cooked">${ICON.done.replace('width="20" height="20"', 'width="13" height="13"')} cuisiné${h.rating ? " · " + "★".repeat(h.rating) : ""}</span>` : ""}${inPlan ? `<span class="x2">déjà au planning</span>` : ""}</span>
+      <span class="meal-body"><span class="meal-kicker"><span class="cat"><i></i>${esc(isMain(r) ? STYLE_LABEL[r.category] : COURSE_LABEL[r.course])}</span>${h && h.n ? `<span class="cooked">${ICON.done.replace('width="20" height="20"', 'width="13" height="13"')} cuisiné${h.rating ? " · " + "★".repeat(h.rating) : ""}</span>` : ""}${inPlan ? `<span class="x2">déjà au planning</span>` : ""}</span>
         <span class="meal-name">${esc(r.name)}</span>
         <span class="meal-meta"><span class="pill">${ICON.clock}${fmtDur(totalTime(r))}</span><span class="pill">${eur(r.costPerPerson)} / pers.</span>${diffPill(r.difficulty)}</span></span>
     </button>${favBtn(r.id, " fav-float")}</li>`;
@@ -890,12 +893,14 @@ function renderCatalog({ intro = false } = {}) {
       <header class="cat-hero"><div><p class="eyebrow">Catalogue</p><h1 tabindex="-1" id="cat-title">Toutes les <em>recettes</em></h1></div>
         <label class="search"><span class="sr-only">Rechercher une recette, un ingrédient ou une technique</span>${ICON.search}<input id="cat-q" type="search" placeholder="Rechercher : risotto, poulet, émulsion…" value="${esc(c.q)}" autocomplete="off"></label></header>
       <div class="filters card">
+        ${pk === null ? `<div class="frow"><span class="flabel">Type</span><div class="fchips">${chips(COURSES, "course", x => x.id, x => x.label)}</div></div>` : ""}
         <div class="frow"><span class="flabel">Styles</span><div class="fchips">${chips(STYLES, "styles", s => s.id, s => s.label)}</div></div>
         <div class="frow"><span class="flabel">Difficulté</span><div class="fchips">${chips([1, 2, 3], "diff", d => d, d => DIFF_LABEL[d])}
           <span class="fsep"></span>${[["all", "Tous les temps"], ["45", "45 min max"], ["20", "20 min max"]].map(([v, l]) => `<button type="button" class="chip chip-sm${c.time === v ? " is-active" : ""}" data-ctime="${v}" aria-pressed="${c.time === v}">${l}</button>`).join("")}</div></div>
         <div class="frow"><span class="flabel">Affiner</span><div class="fchips">
           <button type="button" class="chip chip-sm${c.fav ? " is-active" : ""}" data-ctoggle="fav" aria-pressed="${c.fav}">${ICON.heart} Favoris (${state.favorites.size})</button>
           <button type="button" class="chip chip-sm${c.season ? " is-active" : ""}" data-ctoggle="season" aria-pressed="${c.season}">De saison</button>
+          <button type="button" class="chip chip-sm${c.batch ? " is-active" : ""}" data-ctoggle="batch" aria-pressed="${c.batch}">Batch cooking</button>
           ${pk === null ? `<button type="button" class="chip chip-sm${c.compatible ? " is-active" : ""}" data-ctoggle="compatible" aria-pressed="${c.compatible}">Compatible avec mes réglages</button>` : ""}
           <button type="button" class="chip chip-sm" data-action="reset-filters">Réinitialiser</button></div></div>
       </div>
@@ -925,7 +930,7 @@ function renderProgress({ intro = false } = {}) {
   const pct = lvl.next ? Math.round(((lvl.cooked - lvl.min) / (lvl.next.min - lvl.min)) * 100) : 100;
   const tdiff = Math.min(3, lvl.diff + 1);
   const seed = Math.floor(Date.now() / 864e5);
-  const challengePool = RECIPES.filter(r => r.difficulty === tdiff && !cookedIds.includes(r.id) && r.category !== "gastronomique" && eligible(r, { ...state.cfg, styles: [] }));
+  const challengePool = RECIPES.filter(r => isMain(r) && r.difficulty === tdiff && !cookedIds.includes(r.id) && r.category !== "gastronomique" && eligible(r, { ...state.cfg, styles: [] }));
   const challenge = challengePool.length ? challengePool[seed % challengePool.length] : null;
   const recent = cookedIds.sort((a, b) => state.history[b].last - state.history[a].last).slice(0, 12);
   const toLearn = allSkills.filter(s => !acquired.includes(s));
@@ -1027,19 +1032,20 @@ function starsHTML(rid) {
 }
 function openRecipe(rid, opener, slotIdx) {
   const { r, P, portions, sl, double, leftoverSlot } = recipeContext(rid, slotIdx);
-  const tags = `<span class="tag tag-cat">${esc(STYLE_LABEL[r.category])}</span>` + r.diet.map(t => `<span class="tag">${DIET_LABEL[t]}</span>`).join("");
+  const tags = `<span class="tag tag-cat">${esc(isMain(r) ? STYLE_LABEL[r.category] : COURSE_LABEL[r.course])}</span>` + (r.batch ? `<span class="tag">Batch cooking</span>` : "") + r.diet.map(t => `<span class="tag">${DIET_LABEL[t]}</span>`).join("");
   const ing = r.ingredients.map(g => { const l = recipeIngredientLine(g, portions); return `<li><span class="ing-q">${esc(l.qty)}</span><span>${esc(l.name)}</span></li>`; }).join("");
   const equip = r.equipments.length ? r.equipments.map(e => EQUIP_LABEL[e]).join(", ") : "Aucun matériel de cuisson";
   const facts = [[fmtDur(totalTime(r)), "temps total"], [`${r.prepTime} min`, "préparation"], [r.cookTime ? fmtDur(r.cookTime) : "Aucune", "cuisson"]];
   if (r.waitTime) facts.push([`${r.waitTime} min`, "marinade ou repos"]);
   facts.push([`${r.calories}`, "kcal par pers. (est.)"], [`${r.protein} g`, "protéines (est.)"], [DIFF_LABEL[r.difficulty], "difficulté"]);
   const oos = outOfSeason(r), h = state.history[r.id];
-  const where = sl ? `${DAYS[sl.day]} · ${MEAL_LABEL[sl.meal].toLowerCase()}${leftoverSlot ? " · restes" : ""}` : STYLE_LABEL[r.category];
+  const where = sl ? `${DAYS[sl.day]} · ${MEAL_LABEL[sl.meal].toLowerCase()}${leftoverSlot ? " · restes" : ""}` : isMain(r) ? STYLE_LABEL[r.category] : COURSE_LABEL[r.course];
   const notes = [];
   if (double) notes.push(`<p class="alert tone-info"><span><strong>Quantités pour ${portions} portions :</strong> gardez la moitié pour demain midi, dans une boîte fermée au réfrigérateur dès que le plat a tiédi (moins de 2 heures). À consommer sous 3 jours.</span></p>`);
   if (leftoverSlot) notes.push(`<p class="alert tone-info"><span><strong>Restes :</strong> réchauffez jusqu'à ce que le plat soit bien chaud à cœur, en ajoutant un trait d'eau aux plats en sauce ou aux féculents. Les quantités ci-dessous sont celles de la recette d'origine, déjà cuisinée hier soir.</span></p>`);
   if (portions >= 5) notes.push(`<p class="alert tone-warn"><span><strong>${portions} portions :</strong> faites saisir viandes, poissons et légumes en plusieurs fois, ou dans deux poêles. Une poêle surchargée fait bouillir au lieu de dorer. Les temps de cuisson au four peuvent s'allonger de 5 à 10 minutes pour un plat plus rempli.</span></p>`);
   if (r.ahead) notes.push(`<p class="alert tone-info"><span><strong>À anticiper :</strong> ${esc(r.ahead)}</span></p>`);
+  if (portions > 1 && stepQtyRe.test(r.instructions.join(" "))) notes.push(`<p class="alert tone-info"><span><strong>Quantités dans les étapes :</strong> les grammes et millilitres cités dans le texte sont pour 1 personne. Multipliez-les par ${portions} ; la liste d'ingrédients, elle, est déjà calculée.</span></p>`);
   if (state.cfg.seasonal && oos.length) notes.push(`<p class="alert tone-warn"><span><strong>Hors saison en ${MONTHS[currentMonth() - 1]} :</strong> ${esc(oos.join(", "))}. Plus cher et moins goûteux : remplacez si possible par un légume de saison.</span></p>`);
   const pickMode = state.picker !== null && opener && opener.closest && opener.closest("#rgrid");
   const footer = `${favBtn(r.id, " fav-lg")}
@@ -1059,6 +1065,7 @@ function openRecipe(rid, opener, slotIdx) {
       <section aria-labelledby="ing-h"><h3 id="ing-h">Ingrédients <span class="muted">· ${portions} ${plur(portions, "portion", "portions")}</span></h3><ul class="ing-list">${ing}</ul><p class="small muted">Sel et eau ne sont pas comptés. Le poivre n'apparaît que lorsqu'il est un ingrédient principal.</p></section>
       <section aria-labelledby="prep-h"><h3 id="prep-h">Préparation</h3><ol class="steps-tl">${r.instructions.map(s => { const [t, d] = splitStep(s); return `<li><div>${t ? `<strong class="step-title">${esc(t)}</strong>` : ""}<p>${esc(d)}</p></div></li>`; }).join("")}</ol>
         ${r.tips && r.tips.length ? `<aside class="tips" aria-label="Astuces de chef"><p class="eyebrow">Astuces de chef</p><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></aside>` : ""}
+        ${r.variants && r.variants.length ? `<aside class="tips" aria-label="Variantes et substitutions"><p class="eyebrow">Variantes et substitutions</p><ul>${r.variants.map(t => `<li>${esc(t)}</li>`).join("")}</ul></aside>` : ""}
         <p class="small muted">Matériel : ${esc(equip)}</p>
         <div class="rate-row"><span class="eyebrow">Votre note</span>${starsHTML(r.id)}</div></section>
     </div>` });
@@ -1201,7 +1208,8 @@ function openCook(rid, portions) {
   if (modal) closeModal(true);
   const r = recipeById(rid);
   cook.rid = rid; cook.portions = portions; cook.step = 0;
-  cook.steps = [{ title: "Mise en place", text: "Sortez et préparez tous les ingrédients avant d'allumer le feu : c'est la règle d'or des cuisines professionnelles.", ing: true }]
+  const qtyNote = portions > 1 && stepQtyRe.test(r.instructions.join(" ")) ? ` Les grammes et millilitres cités dans les étapes sont pour 1 personne : multipliez-les par ${portions}.` : "";
+  cook.steps = [{ title: "Mise en place", text: "Sortez et préparez tous les ingrédients avant d'allumer le feu : c'est la règle d'or des cuisines professionnelles." + qtyNote, ing: true }]
     .concat(r.instructions.map(s => { const [t, d] = splitStep(s); return { title: t || "Étape", text: d }; }))
     .concat([{ title: "Bon appétit", text: r.tips && r.tips.length ? r.tips[0] : "Prenez le temps de goûter et d'ajuster l'assaisonnement.", end: true }]);
   const root = $("#cook-root");
@@ -1375,7 +1383,7 @@ view.addEventListener("click", e => {
   }
   if (d.ctime) { state.catalog.time = d.ctime; $$("[data-ctime]").forEach(b => { b.classList.toggle("is-active", b === t); b.setAttribute("aria-pressed", b === t); }); return fillCatalog(); }
   if (d.ctoggle) { const k = d.ctoggle; state.catalog[k] = !state.catalog[k]; t.classList.toggle("is-active", state.catalog[k]); t.setAttribute("aria-pressed", state.catalog[k]); return fillCatalog(); }
-  if (d.action === "reset-filters") { state.catalog = { q: "", styles: [], diff: [], time: "all", fav: false, compatible: false, season: false }; return renderCatalog(); }
+  if (d.action === "reset-filters") { state.catalog = { q: "", course: [], styles: [], diff: [], time: "all", fav: false, compatible: false, season: false, batch: false }; return renderCatalog(); }
   if (d.action === "reset-history") {
     if (confirm("Effacer toute la progression (recettes cuisinées et notes) ? Cette action est définitive.")) { state.history = {}; persist(); renderProgress(); toast("Progression effacée"); }
     return;

@@ -54,7 +54,12 @@ const PRICES = {
   "Tomates cerises|g": 5, "Tomates concassées|g": 2.5, "Tomate|g": 3, "Tortilla de blé|pièce": 0.25, "Tortilla de maïs|pièce": 0.3,
   "Vin blanc|ml": 7, "Vin rouge|ml": 8, "Vinaigre de cidre|càc": 0.02, "Vinaigre de cidre|càs": 0.06, "Vinaigre de riz|càc": 0.04,
   "Vinaigre de riz|càs": 0.12, "Vinaigre de vin blanc|càs": 0.06, "Yaourt grec|g": 5, "Zeste d'orange|pièce": 0.5,
-  "Échalote|pièce": 0.3, "Épaule de veau|g": 24, "Épinards frais|g": 8, "Œuf|pièce": 0.3
+  "Échalote|pièce": 0.3, "Épaule de veau|g": 24, "Épinards frais|g": 8, "Œuf|pièce": 0.3,
+  /* ajouts : desserts, petit-déjeuner, entrées, plats classiques */
+  "Agar-agar|g": 200, "Banane|pièce": 0.25, "Biscuits cuillère|pièce": 0.12, "Café soluble|càc": 0.08, "Cerises|g": 8,
+  "Chocolat noir pâtissier|g": 12, "Endive|g": 3.5, "Farine de sarrasin|g": 4, "Fruits rouges surgelés|g": 8,
+  "Galettes de riz|pièce": 0.1, "Lardons|g": 12, "Levure chimique|càc": 0.1, "Mascarpone|g": 9, "Moules|g": 5,
+  "Navet|g": 2.5, "Paleron de bœuf|g": 16, "Pâte brisée|pièce": 1.5, "Sucre|g": 1.2
 };
 
 /* Formats vendus : taille dans l'unité de la recette + libellé */
@@ -94,11 +99,15 @@ const PACKS = {
   "Beurre de cacahuète": [350, "pot de 350 g"], "Miso blanc": [300, "pot de 300 g"], "Cèpes séchés": [30, "sachet de 30 g"],
   "Haricots verts": [500, "sachet de 500 g"], "Petits pois surgelés": [750, "sachet de 750 g"], "Mayonnaise": [235, "pot de 235 g"],
   "Ketchup": [500, "flacon de 500 g"], "Jambon de dinde": [4, "paquet de 4 tranches"], "Jambon blanc": [4, "paquet de 4 tranches"],
-  "Saucisse de volaille": [6, "paquet de 6"], "Saucisse de Toulouse": [4, "paquet de 4"], "Pilon de poulet": [6, "barquette de 6"], "Ail": [10, "tête d'ail"], "Gingembre frais": [100, "morceau"]
+  "Saucisse de volaille": [6, "paquet de 6"], "Saucisse de Toulouse": [4, "paquet de 4"], "Pilon de poulet": [6, "barquette de 6"], "Ail": [10, "tête d'ail"], "Gingembre frais": [100, "morceau"],
+  "Pâte brisée": [1, "rouleau"], "Lardons": [200, "barquette de 200 g"], "Mascarpone": [250, "pot de 250 g"],
+  "Biscuits cuillère": [24, "paquet de 24"], "Chocolat noir pâtissier": [200, "tablette de 200 g"], "Farine de sarrasin": [500, "paquet de 500 g"],
+  "Fruits rouges surgelés": [500, "sachet de 500 g"], "Galettes de riz": [25, "paquet de 25"], "Moules": [1000, "filet de 1 kg"],
+  "Agar-agar": [4, "sachet de 4 g"]
 };
 
 /* Placard : à vérifier, pas à racheter chaque semaine */
-const PANTRY_RE = /huile|vinaigre|sauce soja|tamari|nuoc|moutarde|ketchup|mayonnaise|miel|sucre|sirop|fond de|bouillon|concentré|câpres|harissa|cacao|ail en poudre|cumin|curcuma|curry|paprika|cannelle|muscade|girofle|garam|ras el hanout|sumac|origan|thym|romarin|laurier|piment d'espelette|poivre noir|safran|graines de (coriandre|cumin|moutarde)|coriandre moulue|mélasse|vanille/i;
+const PANTRY_RE = /huile|vinaigre|sauce soja|tamari|nuoc|moutarde|ketchup|mayonnaise|miel|sucre|sirop|fond de|bouillon|concentré|câpres|harissa|cacao|ail en poudre|cumin|curcuma|curry|paprika|cannelle|muscade|girofle|garam|ras el hanout|sumac|origan|thym|romarin|laurier|piment d'espelette|poivre noir|safran|graines de (coriandre|cumin|moutarde)|coriandre moulue|mélasse|vanille|levure chimique|agar|café soluble/i;
 
 const SEASONS = {
   "Asperges vertes": [4, 5, 6], "Girolles": [6, 7, 8, 9, 10], "Tomate": [6, 7, 8, 9], "Tomates cerises": [6, 7, 8, 9],
@@ -107,5 +116,6 @@ const SEASONS = {
   "Courge butternut": [9, 10, 11, 12, 1, 2], "Panais": [10, 11, 12, 1, 2, 3], "Céleri-rave": [10, 11, 12, 1, 2, 3],
   "Poireau": [9, 10, 11, 12, 1, 2, 3, 4], "Chou-fleur": [9, 10, 11, 12, 1, 2, 3, 4], "Chou blanc": [10, 11, 12, 1, 2, 3],
   "Chou rouge": [10, 11, 12, 1, 2, 3], "Betterave crue": [7, 8, 9, 10, 11, 12, 1, 2, 3], "Brocoli": [6, 7, 8, 9, 10, 11],
-  "Haricots verts": [6, 7, 8, 9], "Pois gourmands": [5, 6, 7], "Grenade": [10, 11, 12, 1], "Roquette": [4, 5, 6, 7, 8, 9, 10]
+  "Haricots verts": [6, 7, 8, 9], "Pois gourmands": [5, 6, 7], "Grenade": [10, 11, 12, 1], "Roquette": [4, 5, 6, 7, 8, 9, 10],
+  "Cerises": [5, 6, 7], "Endive": [10, 11, 12, 1, 2, 3, 4], "Navet": [10, 11, 12, 1, 2, 3], "Moules": [7, 8, 9, 10, 11, 12, 1]
 };

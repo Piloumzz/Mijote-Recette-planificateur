@@ -1,5 +1,5 @@
 /* Mijote : service worker (hors ligne). Changez VERSION à chaque mise à jour des fichiers. */
-const VERSION = "mijote-v3.0.0";
+const VERSION = "mijote-v3.1.0";
 const ASSETS = [
   "./", "index.html", "app.js", "engine.js", "data/recipes.js", "data/catalog.js", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png",
