@@ -47,6 +47,7 @@ Copier une recette existante du même type et changer l'`id` (unique). Champs à
 - Chaque ingrédient doit exister dans `PRICES` avec la même unité (`g`, `ml`, `pièce`, `càc`, `càs`, `gousse`, `tranche`, `feuille`, `pincée`), sinon il compte 0 € dans le coût.
 - Quantités pour 1 personne, dans les ingrédients comme dans le texte des étapes.
 - Dans le texte des étapes, écrire les quantités entre accolades : `Verser {250 ml} de bouillon`. Elles sont recalculées selon le nombre de portions (`1 L` pour 4). Unités : `g`, `kg`, `ml`, `cl`, `l`. Ne pas ajouter « par personne » derrière. Une taille ou un ratio qui ne dépend pas du nombre de convives (« boules de 75 g chacune ») reste sans accolades ; le test `tests/data.test.js` signale toute quantité oubliée.
+- Ajouter sa description visuelle dans `tools/image-prompts.mjs` (en anglais, ce qu'on voit dans l'assiette), sinon `npm test` échoue.
 - Lancer `npm test` : les tests vérifient les prix, les tags de régime (aucun ingrédient interdit) et les références.
 
 ## Images des recettes
@@ -60,7 +61,14 @@ cd tools && npm install
 OPENAI_API_KEY=sk-... node generate-images.mjs --ids p01,d03,e05   # essai sur 3 plats
 OPENAI_API_KEY=sk-... node generate-images.mjs                      # les 166 recettes
 node generate-images.mjs --dry-run                                  # affiche les prompts sans rien appeler
+node contact-sheet.mjs                                              # planche légendée de toutes les images -> img-src/_planche.jpg
+node contact-sheet.mjs --ids f04,d02 --src img-src                  # planche des originaux de quelques recettes
 ```
+
+- Les prompts viennent de `tools/image-prompts.mjs` : une description visuelle en anglais par recette (contenant, éléments visibles, couleurs) et un angle (`top` vue du dessus, `side` trois quarts pour ce qui a de la hauteur). Le nom français seul est un mauvais prompt : le modèle le comprend mal et invente le plat.
+- Sujet en premier, cadrage serré (le plat remplit l'image), pas de décor de cuisine. Pas de négation pour FLUX (« no tomato » fait souvent apparaître une tomate) ; elles ne sont ajoutées que pour OpenAI.
+- Derrière un proxy HTTPS (environnement d'entreprise, sessions cloud), Node 22.21+ n'utilise `HTTPS_PROXY` que si `NODE_USE_ENV_PROXY=1` est défini : sans lui, chaque appel échoue en « fetch failed ».
+- Cloudflare : `CF_STEPS` (défaut 8, le maximum de FLUX.1 schnell) règle la qualité.
 
 - Les originaux vont dans `img-src/` (ignoré par git) : une recette déjà générée n'est pas refacturée, et on peut changer les tailles de sortie sans rappeler l'API.
 - Vérifier le modèle (`IMAGE_MODEL`, défaut `gpt-image-2`), la qualité (`IMAGE_QUALITY`) et les tarifs sur developers.openai.com avant le lancement complet.

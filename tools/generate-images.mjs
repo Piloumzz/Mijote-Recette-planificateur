@@ -17,6 +17,8 @@
  *
  * Options : --ids a,b  --limit N  --force  --concurrency N (défaut 2)  --dry-run
  *
+ * Prompts : tools/image-prompts.mjs (une description visuelle par recette). Contrôle : node contact-sheet.mjs
+ *
  * Deux fournisseurs (IMAGE_PROVIDER = openai | cloudflare ; sans valeur : cloudflare si ses variables sont définies, sinon openai) :
  *   openai     (payant) OPENAI_API_KEY, IMAGE_MODEL (défaut gpt-image-2), IMAGE_QUALITY (low|medium|high, défaut medium),
  *              IMAGE_SIZE (défaut 1536x1024). Vérifiez modèle, tailles et tarifs sur developers.openai.com.
@@ -47,6 +49,7 @@ const KEY = process.env.OPENAI_API_KEY;
 const CF_ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID, CF_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 const CF_BASE = process.env.CLOUDFLARE_API_BASE || "https://api.cloudflare.com/client/v4";
 const PROVIDER = process.env.IMAGE_PROVIDER || (CF_ACCOUNT && CF_TOKEN && !KEY ? "cloudflare" : "openai");
+const CF_STEPS = Math.min(8, Math.max(1, Number(process.env.CF_STEPS) || 8)); /* flux-1-schnell : 8 étapes au plus sur Workers AI */
 let quotaHit = false;
 
 /* ---------- lecture de data/recipes.js (script classique, sans module) ---------- */
@@ -58,21 +61,22 @@ function loadRecipes() {
 }
 
 /* ---------- prompt ---------- */
-const STYLE = "Editorial food photography for a modern cookbook. Camera at a 40 degree angle, soft natural window light from the left, "
-  + "shallow depth of field, served on matte beige ceramic tableware (plate, bowl or ramekin as suits the dish) on a light oak table, "
-  + "blurred neutral kitchen background. Realistic, appetising, natural colours, a single serving. "
-  + "No text, no logo, no packaging, no hands, no people.";
-const COURSE_HINT = { entree: "a starter", dessert: "a dessert", "petit-dejeuner": "a breakfast dish", plat: "a main course" };
+/* Le prompt vient de image-prompts.mjs (description visuelle en anglais, écrite à la main pour chaque recette).
+   promptFor() n'est qu'un repli pour une recette pas encore décrite : il est nettement moins fiable. */
+import { visualPrompt } from "./image-prompts.mjs";
 const SKIP = /^(sel|poivre|eau|huile|beurre|farine)/i;
+const missingVisual = [];
 
 function promptFor(r) {
+  const p = visualPrompt(r.id, PROVIDER);
+  if (p) return p;
+  missingVisual.push(r.id);
   const main = [...r.ingredients]
     .filter(g => !SKIP.test(g.item) && g.unit !== "càc" && g.unit !== "càs")
     .sort((a, b) => (b.unit === "g" || b.unit === "ml" ? b.baseQty : 20) - (a.unit === "g" || a.unit === "ml" ? a.baseQty : 20))
     .slice(0, 6).map(g => g.item.replace(/\s*\(.*?\)\s*/g, " ").trim());
-  return `${STYLE}\nSubject: ${COURSE_HINT[r.course] || COURSE_HINT.plat} of French home cooking, named "${r.name}". `
-    + `Show the finished plated dish exactly as this name describes it, including every element it names. `
-    + `Main ingredients: ${main.join(", ")}. Do not add garnishes or side dishes that are not mentioned.`;
+  return `Overhead flat-lay food photograph of a plated dish of French home cooking called "${r.name}", with ${main.join(", ")}. `
+    + "The dish fills most of the frame, tightly cropped, on a light oak table. Soft natural daylight, realistic, appetising, editorial cookbook photography.";
 }
 
 /* ---------- API ---------- */
@@ -91,7 +95,7 @@ const generators = {
     { model: MODEL, prompt, size: SIZE, quality: QUALITY, n: 1 },
     j => { const b64 = j.data && j.data[0] && j.data[0].b64_json; if (!b64) throw new Error("réponse sans image (b64_json)"); return Buffer.from(b64, "base64"); }),
   cloudflare: prompt => post(`${CF_BASE}/accounts/${CF_ACCOUNT}/ai/run/@cf/black-forest-labs/flux-1-schnell`, { Authorization: `Bearer ${CF_TOKEN}` },
-    { prompt, steps: 6 },
+    { prompt, steps: CF_STEPS },
     j => { const b64 = j.result && j.result.image; if (!b64) throw new Error(`réponse sans image : ${JSON.stringify(j.errors || j).slice(0, 200)}`); return Buffer.from(b64, "base64"); })
 };
 const generate = prompt => generators[PROVIDER](prompt);
@@ -115,6 +119,7 @@ async function main() {
   if (DRY) {
     for (const r of recipes) console.log(`--- ${r.id} · ${r.name}\n${promptFor(r)}\n`);
     console.log(`${recipes.length} prompt(s). Rien n'a été envoyé.`);
+    if (missingVisual.length) console.warn(`Sans description dans image-prompts.mjs (prompt de repli) : ${missingVisual.join(", ")}`);
     return;
   }
 
@@ -125,7 +130,7 @@ async function main() {
   if (!generators[PROVIDER]) throw new Error(`IMAGE_PROVIDER inconnu : ${PROVIDER} (openai ou cloudflare)`);
   if (needApi && PROVIDER === "openai" && !KEY) throw new Error("OPENAI_API_KEY manquante (ou définissez CLOUDFLARE_ACCOUNT_ID et CLOUDFLARE_API_TOKEN pour l'option gratuite)");
   if (needApi && PROVIDER === "cloudflare" && !(CF_ACCOUNT && CF_TOKEN)) throw new Error("CLOUDFLARE_ACCOUNT_ID et CLOUDFLARE_API_TOKEN requis");
-  console.log(`${recipes.length} recette(s) : ${needApi} à générer (${PROVIDER === "openai" ? `openai ${MODEL}, ${QUALITY}, ${SIZE}` : "cloudflare flux-1-schnell"}), ${recipes.length - needApi} originaux déjà présents.`);
+  console.log(`${recipes.length} recette(s) : ${needApi} à générer (${PROVIDER === "openai" ? `openai ${MODEL}, ${QUALITY}, ${SIZE}` : `cloudflare flux-1-schnell, ${CF_STEPS} étapes`}), ${recipes.length - needApi} originaux déjà présents.`);
 
   let done = 0, failed = [];
   const queue = [...recipes];
@@ -145,6 +150,6 @@ async function main() {
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
   if (quotaHit) console.error("\nQuota du jour atteint : relancez demain (les recettes déjà générées ne sont pas refaites).");
   if (failed.length) { console.error(`\n${failed.length} échec(s) : relancez avec --ids ${failed.join(",")}`); process.exitCode = 1; }
-  else console.log("\nTerminé. Contrôlez la mosaïque, puis committez img/ (pas img-src/).");
+  else console.log("\nTerminé. Contrôlez la planche (node contact-sheet.mjs), puis committez img/ (pas img-src/).");
 }
 main().catch(e => { console.error(e.message); process.exit(1); });
