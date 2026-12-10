@@ -1,0 +1,2 @@
+/* Thème appliqué avant le premier rendu (évite le flash clair/sombre). Script bloquant volontaire, chargé dans <head>. */
+(function(){var t=null;try{t=localStorage.getItem("mijote-theme")}catch(e){}var d=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=d;var m=document.querySelector('meta[name="theme-color"]');if(m&&d==="dark")m.content="#0E0F11"})();
