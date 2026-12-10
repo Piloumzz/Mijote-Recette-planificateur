@@ -1,0 +1,12 @@
+{
+  "name": "mijote",
+  "private": true,
+  "description": "Planificateur de repas hors ligne. Aucune dépendance : ce fichier ne sert qu'aux scripts de développement.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "sw-version": "node tools/sw-version.mjs",
+    "check": "node tools/sw-version.mjs --check && node --test \"tests/*.test.js\""
+  },
+  "engines": { "node": ">=20" }
+}

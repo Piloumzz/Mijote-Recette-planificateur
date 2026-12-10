@@ -1,5 +1,7 @@
 # Mijote
 
+[![CI](https://github.com/Piloumzz/Mijote-Recette-planificateur/actions/workflows/ci.yml/badge.svg)](https://github.com/Piloumzz/Mijote-Recette-planificateur/actions/workflows/ci.yml)
+
 Planificateur de repas qui apprend à cuisiner : planning de la semaine, liste de courses, catalogue de 166 recettes (145 plats, 7 entrées, 5 petits-déjeuners, 9 desserts), progression et mode cuisine.
 
 ## Lancer l'application
@@ -25,11 +27,14 @@ Netlify ou Cloudflare Pages fonctionnent aussi (glisser-déposer du dossier).
 | --- | --- |
 | `data/recipes.js` | Les recettes, plus les temps de repos, préparations à l'avance et compatibilité restes (`RECIPE_META`, `NO_LEFTOVER`), variantes (`VARIANTS`) et plats adaptés au batch cooking (`BATCH`) |
 | `data/catalog.js` | Prix par ingrédient (`PRICES`), formats vendus (`PACKS`), placard (`PANTRY_RE`), saisons (`SEASONS`) |
-| `engine.js` | Filtres, génération du planning, coûts, liste de courses |
+| `engine.js` | Filtres, génération du planning, coûts, liste de courses, quantités des étapes, validation des sauvegardes importées |
 | `app.js` | Interface |
+| `css/app.css` | Styles (hors de `index.html` pour permettre une CSP stricte) |
+| `theme.js` | Thème clair/sombre appliqué avant le premier rendu |
 | `img/` | Images des recettes : `img/s/<id>.webp` (vignette 320 px) et `img/l/<id>.webp` (fiche 800 px). Générées par `tools/generate-images.mjs` |
-| `tools/` | Outils hors ligne (génération des images). Non utilisés par le site |
-| `sw.js` | Cache hors ligne : **change `VERSION` à chaque modification** pour que les téléphones récupèrent la mise à jour |
+| `tools/` | Outils hors ligne (génération des images, version du cache). Non utilisés par le site |
+| `tests/` | Tests du moteur, des données et garde-fous de sécurité (`node:test`, aucune dépendance) |
+| `sw.js` | Cache hors ligne. `VERSION` et `IMG_CACHE` sont des empreintes du contenu, calculées par `node tools/sw-version.mjs` : ne pas les modifier à la main |
 
 Le coût de chaque recette est calculé à partir de `PRICES` : modifier un prix met à jour toutes les recettes.
 
@@ -41,6 +46,8 @@ Copier une recette existante du même type et changer l'`id` (unique). Champs à
 - `diet` : ne mettre un tag que si la version principale le respecte réellement (une variante qui change le régime le dit dans `VARIANTS`).
 - Chaque ingrédient doit exister dans `PRICES` avec la même unité (`g`, `ml`, `pièce`, `càc`, `càs`, `gousse`, `tranche`, `feuille`, `pincée`), sinon il compte 0 € dans le coût.
 - Quantités pour 1 personne, dans les ingrédients comme dans le texte des étapes.
+- Dans le texte des étapes, écrire les quantités entre accolades : `Verser {250 ml} de bouillon`. Elles sont recalculées selon le nombre de portions (`1 L` pour 4). Unités : `g`, `kg`, `ml`, `cl`, `l`. Ne pas ajouter « par personne » derrière. Une taille ou un ratio qui ne dépend pas du nombre de convives (« boules de 75 g chacune ») reste sans accolades ; le test `tests/data.test.js` signale toute quantité oubliée.
+- Lancer `npm test` : les tests vérifient les prix, les tags de régime (aucun ingrédient interdit) et les références.
 
 ## Images des recettes
 
@@ -58,15 +65,41 @@ node generate-images.mjs --dry-run                                  # affiche le
 - Les originaux vont dans `img-src/` (ignoré par git) : une recette déjà générée n'est pas refacturée, et on peut changer les tailles de sortie sans rappeler l'API.
 - Vérifier le modèle (`IMAGE_MODEL`, défaut `gpt-image-2`), la qualité (`IMAGE_QUALITY`) et les tarifs sur developers.openai.com avant le lancement complet.
 - Les images IA montrent un plat idéalisé, pas toujours fidèle à la recette : contrôler la mosaïque et regénérer au besoin avec `--ids x --force`.
-- Les images ont leur propre cache hors ligne (`mijote-img-v1` dans `sw.js`), rempli à la demande et conservé lors des mises à jour du code. Après avoir regénéré des images, passe ce nom à `mijote-img-v2` pour forcer leur rechargement.
+- Les images ont leur propre cache hors ligne (`IMG_CACHE` dans `sw.js`), rempli à la demande et conservé lors des mises à jour du code. Son nom est une empreinte du dossier `img/` : après avoir regénéré des images, `node tools/sw-version.mjs` le change et force leur rechargement.
 - Dans la fiche, « Ma photo » remplace l'illustration par une photo prise par toi. Elle est réduite à 1000 px, stockée dans IndexedDB sur l'appareil et jamais envoyée sur Internet. Elle n'est pas synchronisée entre appareils.
 
 ## Données enregistrées
 
 Tout reste dans le navigateur (stockage local) : réglages, planning, cases cochées, placard, favoris, historique et notes. Rien n'est envoyé sur Internet, les polices sont hébergées dans le dossier `fonts/`. Vider les données du site efface tout.
 
+Onglet Progression, section « Mes données » : **Exporter mes données** télécharge un fichier JSON (réglages, planning, courses, favoris, historique, photos). **Importer une sauvegarde** le restaure, sur le même appareil ou un autre. Exporte régulièrement : Safari sur iPhone peut effacer le stockage d'une application peu utilisée.
+
+## Sécurité
+
+- **Content Security Policy** (balise `<meta>` dans `index.html`) : scripts, styles, polices et images du site uniquement, aucun script inline, pas d'`eval`, pas de requête vers un domaine tiers. Les attributs `style=""` restent autorisés : l'interface s'en sert pour les couleurs et les animations.
+- **Import traité comme une entrée non fiable** : `sanitizeBackup()` (`engine.js`) applique une liste blanche de champs, vérifie types et bornes, contrôle les identifiants de recettes, n'accepte que des images base64 (WebP, JPEG, PNG) de 4 Mo au plus, et ignore tout le reste. Fichier limité à 40 Mo. Rien n'est évalué.
+- **Échappement** de tout texte inséré dans le HTML (`esc()` dans `app.js`).
+- **Tests de sécurité** (`tests/security.test.js`) : CSP présente et stricte, aucun script inline, aucune URL externe dans le code livré, aucune API dangereuse (`eval`, `new Function`, `document.write`).
+- **CI** (`.github/workflows/ci.yml`) : tests, vérification de la version du cache et `npm audit` des outils à chaque push, jeton GitHub en lecture seule. Dependabot propose les mises à jour des actions et des dépendances.
+- Limite connue : `frame-ancestors` (anti-clickjacking) ne peut pas être posé par une balise `<meta>`, il faut un en-tête HTTP. GitHub Pages ne permet pas d'en ajouter ; Netlify ou Cloudflare Pages le permettent (fichier `_headers`).
+
+## Développement
+
+Node 20.9 ou plus, aucune dépendance pour le site et les tests.
+
+```
+npm test                       # tests du moteur, des données et de sécurité
+node tools/sw-version.mjs      # met à jour la version des caches dans sw.js
+git config core.hooksPath .githooks   # une fois par clone : met sw.js à jour à chaque commit
+```
+
+Travailler avec git en local (clone, commit, push) plutôt que par l'upload de l'interface GitHub : l'upload crée des copies du type `app (1).js` au lieu de remplacer les fichiers.
+
 ## Limites connues
 
 - Prix (estimations 2026, grande surface), calories et protéines sont des estimations, pas des mesures.
-- Les grammes et millilitres écrits dans le texte des étapes ne sont pas recalculés selon le nombre de portions : la fiche le rappelle quand on cuisine pour plusieurs.
 - Avec un seul appareil (seulement micro-ondes, air fryer ou cuiseur vapeur), le choix de recettes reste limité.
+
+## Licence
+
+[MIT](LICENSE).

@@ -1,0 +1,51 @@
+# Intégration continue : tests, validation des données, garde-fous de sécurité.
+# Lancée à chaque push et pull request ; un échec bloque la fusion si la règle
+# de protection de branche est activée (Settings > Branches).
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Moindre privilège : le jeton GITHUB_TOKEN ne peut que lire le dépôt.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests et données
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntaxe JavaScript
+        run: for f in theme.js app.js engine.js sw.js data/*.js tools/*.mjs tests/*.js; do node --check "$f" || exit 1; done
+      - name: Tests (moteur, données, sécurité)
+        run: npm test
+      - name: Version du cache du service worker à jour
+        run: node tools/sw-version.mjs --check
+
+  audit:
+    name: Audit des dépendances (tools/)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: npm audit (vulnérabilités high et critical)
+        working-directory: tools
+        run: npm audit --audit-level=high

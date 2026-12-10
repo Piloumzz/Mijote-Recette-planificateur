@@ -1,0 +1,114 @@
+/* Validation des données : chaque push vérifie que le catalogue reste cohérent. */
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { load, ROOT } = require("./load.js");
+const DIET_RULES = require("./diet-rules.js");
+
+const E = load();
+const UNITS = new Set(["g", "ml", "pièce", "càc", "càs", "gousse", "tranche", "feuille", "pincée"]);
+const ids = E.RECIPES.map(r => r.id);
+
+test("identifiants de recettes uniques et au bon format", () => {
+  assert.equal(new Set(ids).size, ids.length, "id en double");
+  for (const id of ids) assert.match(id, /^[a-z]\d{2}$/, `id inattendu : ${id}`);
+});
+
+test("champs obligatoires présents et typés", () => {
+  const styles = new Set(E.STYLES.map(s => s.id)), equip = new Set(E.EQUIP.map(e => e.id));
+  const courses = new Set(E.COURSES.map(c => c.id));
+  for (const r of E.RECIPES) {
+    const where = `recette ${r.id}`;
+    assert.ok(typeof r.name === "string" && r.name.length > 3, where);
+    assert.ok(styles.has(r.category), `${where} : catégorie ${r.category}`);
+    assert.ok(courses.has(r.course), `${where} : type ${r.course}`);
+    assert.ok([1, 2, 3].includes(r.difficulty), `${where} : difficulté`);
+    for (const k of ["prepTime", "cookTime", "calories", "protein"]) assert.ok(Number.isFinite(r[k]) && r[k] >= 0, `${where} : ${k}`);
+    assert.ok(r.equipments.every(e => equip.has(e)), `${where} : équipement inconnu`);
+    assert.ok(r.ingredients.length > 0 && r.instructions.length > 0, `${where} : vide`);
+  }
+});
+
+test("chaque ingrédient a une unité connue et un prix (sinon il compterait 0 €)", () => {
+  const missing = [];
+  for (const r of E.RECIPES) for (const g of r.ingredients) {
+    assert.ok(UNITS.has(g.unit), `${r.id} : unité inconnue « ${g.unit} » pour ${g.item}`);
+    assert.ok(g.baseQty > 0, `${r.id} : quantité nulle pour ${g.item}`);
+    if (E.PRICES[g.item + "|" + g.unit] === undefined) missing.push(`${r.id} : ${g.item}|${g.unit}`);
+  }
+  assert.deepEqual(missing, [], "prix manquants dans data/catalog.js");
+  assert.equal(E.MISSING_PRICES.length, 0, E.MISSING_PRICES.join("\n"));
+});
+
+test("le moteur signale un prix manquant au lieu de compter 0 € en silence", () => {
+  const vm = require("node:vm");
+  const warnings = [];
+  const ctx = vm.createContext({ console: { warn: m => warnings.push(m) } });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "data/catalog.js"), "utf8"), ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "data/recipes.js"), "utf8"), ctx);
+  vm.runInContext(`RECIPES[0].ingredients.push({ item: "Ingrédient fantôme", baseQty: 10, unit: "g" });`, ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "engine.js"), "utf8"), ctx);
+  assert.equal(vm.runInContext("MISSING_PRICES.length", ctx), 1);
+  assert.match(warnings.join("\n"), /Ingrédient fantôme/);
+});
+
+test("les tags de régime ne mentent pas : aucun ingrédient interdit", () => {
+  const known = new Set(E.DIETS.map(d => d.id).concat("vegan"));
+  const errors = [];
+  for (const r of E.RECIPES) {
+    for (const d of r.diet) {
+      assert.ok(known.has(d), `${r.id} : tag inconnu ${d}`);
+      const bad = r.ingredients.filter(g => DIET_RULES[d](g.item)).map(g => g.item);
+      if (bad.length) errors.push(`${r.id} (${d}) : ${bad.join(", ")}`);
+    }
+  }
+  assert.deepEqual(errors, []);
+});
+
+test("cohérence entre tags : vegan implique végétarien et sans lactose, halal implique sans porc", () => {
+  for (const r of E.RECIPES) {
+    if (r.diet.includes("vegan")) {
+      assert.ok(r.diet.includes("vegetarien"), `${r.id} vegan sans tag végétarien`);
+      assert.ok(r.diet.includes("sans-lactose"), `${r.id} vegan sans tag sans lactose`);
+    }
+    if (r.diet.includes("halal")) assert.ok(r.diet.includes("sans-porc"), `${r.id} halal sans tag sans porc`);
+  }
+});
+
+test("les tables annexes pointent vers des recettes existantes", () => {
+  const known = new Set(ids);
+  for (const id of Object.keys(E.RECIPE_META)) assert.ok(known.has(id), `RECIPE_META.${id}`);
+  for (const id of Object.keys(E.VARIANTS)) assert.ok(known.has(id), `VARIANTS.${id}`);
+  for (const id of E.NO_LEFTOVER) assert.ok(known.has(id), `NO_LEFTOVER ${id}`);
+  for (const id of E.BATCH) assert.ok(known.has(id), `BATCH ${id}`);
+});
+
+test("PACKS et SEASONS ne référencent que des ingrédients utilisés", () => {
+  const items = new Set(E.RECIPES.flatMap(r => r.ingredients.map(g => g.item)));
+  for (const k of Object.keys(E.PACKS)) assert.ok(items.has(k), `PACKS : ${k} n'est utilisé par aucune recette`);
+  for (const [k, months] of Object.entries(E.SEASONS)) {
+    assert.ok(items.has(k), `SEASONS : ${k} n'est utilisé par aucune recette`);
+    assert.ok(months.every(m => Number.isInteger(m) && m >= 1 && m <= 12), `SEASONS : mois invalide pour ${k}`);
+  }
+});
+
+test("chaque recette a ses deux images", () => {
+  for (const id of ids) for (const size of ["s", "l"]) {
+    assert.ok(fs.existsSync(path.join(ROOT, "img", size, id + ".webp")), `img/${size}/${id}.webp manquante`);
+  }
+});
+
+test("quantités des étapes : marquées {200 g} pour être recalculées selon les portions", () => {
+  /* Exceptions volontaires : tailles et ratios qui ne dépendent pas du nombre de personnes. */
+  const FIXED = [/\d+ g chacune/, /\d+ g pour \d+ ml/];
+  const unmarked = [];
+  for (const r of E.RECIPES) for (const s of r.instructions) {
+    const plain = FIXED.reduce((t, re) => t.replace(new RegExp(re.source, "g"), ""), s.replace(/\{[^}]*\}/g, ""));
+    const m = plain.match(/\d+(?:,\d+)?\s*(?:g|ml|cl|kg|l)\b/);
+    if (m) unmarked.push(`${r.id} : « ${m[0]} »`);
+    for (const mk of s.match(/\{[^}]*\}/g) || []) assert.match(mk, /^\{\d+(?:,\d+)? (?:g|ml|cl|kg|l)\}$/, `${r.id} : marqueur mal formé ${mk}`);
+  }
+  assert.deepEqual(unmarked, []);
+});
