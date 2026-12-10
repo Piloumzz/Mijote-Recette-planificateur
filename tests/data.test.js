@@ -38,7 +38,7 @@ test("chaque ingrédient a une unité connue et un prix (sinon il compterait 0 �
     assert.ok(g.baseQty > 0, `${r.id} : quantité nulle pour ${g.item}`);
     if (E.PRICES[g.item + "|" + g.unit] === undefined) missing.push(`${r.id} : ${g.item}|${g.unit}`);
   }
-  assert.deepEqual(missing, [], "prix manquants dans data/catalog.js");
+  assert.equal(missing.length, 0, "prix manquants dans data/catalog.js");
   assert.equal(E.MISSING_PRICES.length, 0, E.MISSING_PRICES.join("\n"));
 });
 
@@ -111,4 +111,17 @@ test("quantités des étapes : marquées {200 g} pour être recalculées selon l
     for (const mk of s.match(/\{[^}]*\}/g) || []) assert.match(mk, /^\{\d+(?:,\d+)? (?:g|ml|cl|kg|l)\}$/, `${r.id} : marqueur mal formé ${mk}`);
   }
   assert.deepEqual(unmarked, []);
+});
+
+test("chaque recette a une description visuelle pour la génération d'images", async () => {
+  const { pathToFileURL } = require("node:url");
+  const { VISUALS } = await import(pathToFileURL(path.join(ROOT, "tools", "image-prompts.mjs")).href);
+  const missing = ids.filter(id => !VISUALS[id]);
+  assert.equal(missing.length, 0, `à décrire dans tools/image-prompts.mjs : ${missing.join(", ")}`);
+  const extra = Object.keys(VISUALS).filter(id => !ids.includes(id));
+  assert.equal(extra.length, 0, `descriptions sans recette : ${extra.join(", ")}`);
+  for (const [id, [desc, angle = "top"]] of Object.entries(VISUALS)) {
+    assert.ok(typeof desc === "string" && desc.length > 20, `${id} : description trop courte`);
+    assert.ok(["top", "side"].includes(angle), `${id} : angle ${angle}`);
+  }
 });
