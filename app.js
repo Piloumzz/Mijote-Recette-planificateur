@@ -103,7 +103,6 @@ const AISLE_COLOR = { "Fruits & Légumes": "#2F9A63", "Boucherie / Poissonnerie"
 const DIFF_LABEL = ["", "Facile", "Intermédiaire", "Avancé"];
 const diffPill = d => `<span class="pill diff" data-d="${d}" title="Difficulté"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${DIFF_LABEL[d]}</span>`;
 const fmtDur = m => (m >= 90 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : `${m} min`);
-const stepQtyRe = /\d\s*(g|ml)\b/;
 function splitStep(s) { const k = s.indexOf("|"); return k < 0 ? [null, s] : [s.slice(0, k), s.slice(k + 1)]; }
 const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 
@@ -118,14 +117,15 @@ const state = {
   catalog: { q: "", course: [], styles: [], diff: [], time: "all", fav: false, compatible: false, season: false, batch: false },
   picker: null, busy: false, shop: null
 };
+const snapshot = () => ({
+  v: 1, tab: state.tab, view: state.view, cfg: state.cfg, plan: state.plan,
+  checked: [...state.checked], pantry: [...state.pantry], favorites: [...state.favorites], history: state.history,
+  catalog: state.catalog
+});
+let storeLocked = false; /* vrai pendant un import : empêche pagehide de réécrire l'ancien état */
 function save() {
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({
-      v: 1, tab: state.tab, view: state.view, cfg: state.cfg, plan: state.plan,
-      checked: [...state.checked], pantry: [...state.pantry], favorites: [...state.favorites], history: state.history,
-      catalog: state.catalog
-    }));
-  } catch (e) { /* stockage indisponible (navigation privée) */ }
+  if (storeLocked) return;
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(snapshot())); } catch (e) { /* stockage indisponible (navigation privée) */ }
 }
 let saveTimer;
 const persist = () => { clearTimeout(saveTimer); saveTimer = setTimeout(save, 250); };
@@ -956,6 +956,10 @@ function renderProgress({ intro = false } = {}) {
       <section class="history card"><h2>Historique</h2>
         ${recent.length ? `<ul class="hist-list">${recent.map(id => { const r = recipeById(id), h = state.history[id]; return `<li><button type="button" data-recipe="${id}"><span class="meal-art small" aria-hidden="true" style="--c:${STYLE_COLOR[r.category]}">${artFor(r)}</span><span class="hist-txt"><span class="meal-name">${esc(r.name)}</span><span class="small muted">${new Date(h.last).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} · cuisiné ${h.n} ${plur(h.n, "fois", "fois")}</span></span><span class="stars-ro" aria-label="${h.rating ? h.rating + " sur 5" : "Pas de note"}">${h.rating ? "★".repeat(h.rating) + "☆".repeat(5 - h.rating) : ""}</span></button></li>`; }).join("")}</ul>` : `<p class="muted">Votre historique apparaîtra ici.</p>`}
         ${recent.length ? `<button type="button" class="btn btn-ghost btn-sm" data-action="reset-history">Effacer la progression</button>` : ""}</section>
+      <section class="history card" aria-labelledby="data-h"><h2 id="data-h">Mes données</h2>
+        <p class="small muted">Tout est stocké sur cet appareil, rien n'est envoyé sur Internet. Exportez une sauvegarde (réglages, planning, courses, favoris, historique et photos) pour ne rien perdre si le navigateur efface ses données, ou pour passer à un autre appareil.</p>
+        <div class="data-actions"><button type="button" class="btn btn-primary btn-sm" data-action="export-data">Exporter mes données</button>
+          <label class="btn btn-ghost btn-sm"><input type="file" accept="application/json,.json" class="sr-only" data-import>Importer une sauvegarde</label></div></section>
     </div>`;
   tween($("#pg-n"), lvl.cooked, fmtInt, 900);
   tween($("#pg-s"), acquired.length, fmtInt, 900);
@@ -1045,7 +1049,6 @@ function openRecipe(rid, opener, slotIdx) {
   if (leftoverSlot) notes.push(`<p class="alert tone-info"><span><strong>Restes :</strong> réchauffez jusqu'à ce que le plat soit bien chaud à cœur, en ajoutant un trait d'eau aux plats en sauce ou aux féculents. Les quantités ci-dessous sont celles de la recette d'origine, déjà cuisinée hier soir.</span></p>`);
   if (portions >= 5) notes.push(`<p class="alert tone-warn"><span><strong>${portions} portions :</strong> faites saisir viandes, poissons et légumes en plusieurs fois, ou dans deux poêles. Une poêle surchargée fait bouillir au lieu de dorer. Les temps de cuisson au four peuvent s'allonger de 5 à 10 minutes pour un plat plus rempli.</span></p>`);
   if (r.ahead) notes.push(`<p class="alert tone-info"><span><strong>À anticiper :</strong> ${esc(r.ahead)}</span></p>`);
-  if (portions > 1 && stepQtyRe.test(r.instructions.join(" "))) notes.push(`<p class="alert tone-info"><span><strong>Quantités dans les étapes :</strong> les grammes et millilitres cités dans le texte sont pour 1 personne. Multipliez-les par ${portions} ; la liste d'ingrédients, elle, est déjà calculée.</span></p>`);
   if (state.cfg.seasonal && oos.length) notes.push(`<p class="alert tone-warn"><span><strong>Hors saison en ${MONTHS[currentMonth() - 1]} :</strong> ${esc(oos.join(", "))}. Plus cher et moins goûteux : remplacez si possible par un légume de saison.</span></p>`);
   const pickMode = state.picker !== null && opener && opener.closest && opener.closest("#rgrid");
   const footer = `${favBtn(r.id, " fav-lg")}
@@ -1064,7 +1067,7 @@ function openRecipe(rid, opener, slotIdx) {
     ${r.skills && r.skills.length ? `<section class="learn" aria-labelledby="learn-h"><h3 id="learn-h" class="eyebrow">Ce que vous allez apprendre</h3><ul>${r.skills.map(k => `<li>${esc(k)}</li>`).join("")}</ul></section>` : ""}
     <div class="rcp-cols">
       <section aria-labelledby="ing-h"><h3 id="ing-h">Ingrédients <span class="muted">· ${portions} ${plur(portions, "portion", "portions")}</span></h3><ul class="ing-list">${ing}</ul><p class="small muted">Sel et eau ne sont pas comptés. Le poivre n'apparaît que lorsqu'il est un ingrédient principal.</p></section>
-      <section aria-labelledby="prep-h"><h3 id="prep-h">Préparation</h3><ol class="steps-tl">${r.instructions.map(s => { const [t, d] = splitStep(s); return `<li><div>${t ? `<strong class="step-title">${esc(t)}</strong>` : ""}<p>${esc(d)}</p></div></li>`; }).join("")}</ol>
+      <section aria-labelledby="prep-h"><h3 id="prep-h">Préparation</h3><ol class="steps-tl">${r.instructions.map(s => { const [t, d] = splitStep(scaleStep(s, portions)); return `<li><div>${t ? `<strong class="step-title">${esc(t)}</strong>` : ""}<p>${esc(d)}</p></div></li>`; }).join("")}</ol>
         ${r.tips && r.tips.length ? `<aside class="tips" aria-label="Astuces de chef"><p class="eyebrow">Astuces de chef</p><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></aside>` : ""}
         ${r.variants && r.variants.length ? `<aside class="tips" aria-label="Variantes et substitutions"><p class="eyebrow">Variantes et substitutions</p><ul>${r.variants.map(t => `<li>${esc(t)}</li>`).join("")}</ul></aside>` : ""}
         <p class="small muted">Matériel : ${esc(equip)}</p>
@@ -1273,9 +1276,8 @@ function openCook(rid, portions) {
   if (modal) closeModal(true);
   const r = recipeById(rid);
   cook.rid = rid; cook.portions = portions; cook.step = 0;
-  const qtyNote = portions > 1 && stepQtyRe.test(r.instructions.join(" ")) ? ` Les grammes et millilitres cités dans les étapes sont pour 1 personne : multipliez-les par ${portions}.` : "";
-  cook.steps = [{ title: "Mise en place", text: "Sortez et préparez tous les ingrédients avant d'allumer le feu : c'est la règle d'or des cuisines professionnelles." + qtyNote, ing: true }]
-    .concat(r.instructions.map(s => { const [t, d] = splitStep(s); return { title: t || "Étape", text: d }; }))
+  cook.steps = [{ title: "Mise en place", text: "Sortez et préparez tous les ingrédients avant d'allumer le feu : c'est la règle d'or des cuisines professionnelles.", ing: true }]
+    .concat(r.instructions.map(s => { const [t, d] = splitStep(scaleStep(s, portions)); return { title: t || "Étape", text: d }; }))
     .concat([{ title: "Bon appétit", text: r.tips && r.tips.length ? r.tips[0] : "Prenez le temps de goûter et d'ajuster l'assaisonnement.", end: true }]);
   const root = $("#cook-root");
   root.innerHTML = `<div class="cook" role="dialog" aria-modal="true" aria-labelledby="cook-title" style="--c:${STYLE_COLOR[r.category]}">
@@ -1449,6 +1451,7 @@ view.addEventListener("click", e => {
   if (d.ctime) { state.catalog.time = d.ctime; $$("[data-ctime]").forEach(b => { b.classList.toggle("is-active", b === t); b.setAttribute("aria-pressed", b === t); }); return fillCatalog(); }
   if (d.ctoggle) { const k = d.ctoggle; state.catalog[k] = !state.catalog[k]; t.classList.toggle("is-active", state.catalog[k]); t.setAttribute("aria-pressed", state.catalog[k]); return fillCatalog(); }
   if (d.action === "reset-filters") { state.catalog = { q: "", course: [], styles: [], diff: [], time: "all", fav: false, compatible: false, season: false, batch: false }; return renderCatalog(); }
+  if (d.action === "export-data") return exportData();
   if (d.action === "reset-history") {
     if (confirm("Effacer toute la progression (recettes cuisinées et notes) ? Cette action est définitive.")) { state.history = {}; persist(); renderProgress(); toast("Progression effacée"); }
     return;
@@ -1456,6 +1459,58 @@ view.addEventListener("click", e => {
   if (t.id === "btn-shop") return openShopping(t);
   if (t.id === "btn-regen") return regenerate(t);
   if (t.id === "btn-edit") return editChoices();
+});
+/* ---------- export / import des données (portabilité, sauvegarde) ---------- */
+const blobToDataURL = b => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsDataURL(b); });
+function dataURLToBlob(url) {
+  const [head, b64] = url.split(","), bin = atob(b64), buf = new Uint8Array(bin.length);
+  for (let k = 0; k < bin.length; k++) buf[k] = bin.charCodeAt(k);
+  return new Blob([buf], { type: head.slice(5, head.indexOf(";")) });
+}
+async function exportData() {
+  save();
+  const photos = {};
+  try {
+    const rows = await photoDB().then(db => new Promise(res => {
+      const out = [], q = db.transaction(PHOTO_STORE).objectStore(PHOTO_STORE).openCursor();
+      q.onsuccess = () => { const c = q.result; if (c) { out.push([c.key, c.value]); c.continue(); } else { db.close(); res(out); } };
+      q.onerror = () => { db.close(); res(out); };
+    }));
+    for (const [id, blob] of rows) photos[id] = await blobToDataURL(blob);
+  } catch (e) { /* pas d'IndexedDB : export sans photos */ }
+  let theme = null;
+  try { theme = localStorage.getItem(THEME_KEY); } catch (e) { /* ignore */ }
+  const backup = { app: BACKUP_APP, format: BACKUP_FORMAT, exportedAt: new Date().toISOString(), data: snapshot(), theme, photos };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = `mijote-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("Sauvegarde exportée");
+}
+const IMPORT_MAX_BYTES = 40 * 1024 * 1024;
+async function importData(file) {
+  if (file.size > IMPORT_MAX_BYTES) { toast("Fichier trop volumineux pour une sauvegarde Mijote"); return; }
+  let clean;
+  try { clean = sanitizeBackup(JSON.parse(await file.text())); }
+  catch (e) { toast(e instanceof SyntaxError ? "Fichier illisible : ce n'est pas du JSON valide" : e.message, 4200); return; }
+  const nPhotos = Object.keys(clean.photos).length, nCooked = Object.keys(clean.data.history).length;
+  if (!confirm(`Remplacer les données de cet appareil par cette sauvegarde ? (${nCooked} ${plur(nCooked, "recette cuisinée", "recettes cuisinées")}, ${clean.data.favorites.length} ${plur(clean.data.favorites.length, "favori", "favoris")}, ${nPhotos} ${plur(nPhotos, "photo", "photos")})`)) return;
+  clearTimeout(saveTimer); storeLocked = true;
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(clean.data));
+    if (clean.theme) localStorage.setItem(THEME_KEY, clean.theme);
+  } catch (e) { storeLocked = false; toast("Impossible d'écrire dans le stockage du navigateur"); return; }
+  try {
+    await photoTx("readwrite", st => { st.clear(); Object.entries(clean.photos).forEach(([id, url]) => st.put(dataURLToBlob(url), id)); });
+  } catch (e) { /* photos non restaurées, le reste l'est */ }
+  location.reload();
+}
+document.addEventListener("change", e => {
+  const inp = e.target.closest && e.target.closest("[data-import]");
+  if (!inp || !inp.files || !inp.files[0]) return;
+  const f = inp.files[0]; inp.value = "";
+  importData(f);
 });
 function addExclude(raw) {
   const v = String(raw).trim().replace(/\s+/g, " ").slice(0, 40);

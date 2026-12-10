@@ -1,10 +1,12 @@
-/* Mijote : service worker (hors ligne). Changez VERSION à chaque mise à jour des fichiers. */
-const VERSION = "mijote-v3.2.0";
+/* Mijote : service worker (hors ligne).
+   VERSION et IMG_CACHE sont calculés à partir du contenu des fichiers : ne pas les modifier
+   à la main, lancer `node tools/sw-version.mjs` (la CI échoue s'ils ne sont pas à jour). */
+const VERSION = "mijote-a55f1560666f";
 /* Les images de recettes ont leur propre cache : elles survivent aux mises à jour du code
    et ne sont pas préchargées (environ 10 à 15 Mo au total), seulement gardées à la demande. */
-const IMG_CACHE = "mijote-img-v1", IMG_MAX = 400;
+const IMG_CACHE = "mijote-img-0370ce064be8", IMG_MAX = 400;
 const ASSETS = [
-  "./", "index.html", "app.js", "engine.js", "data/recipes.js", "data/catalog.js", "manifest.webmanifest",
+  "./", "index.html", "css/app.css", "theme.js", "app.js", "engine.js", "data/recipes.js", "data/catalog.js", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png",
   "fonts/fraunces-latin-wght-normal.woff2", "fonts/fraunces-latin-wght-italic.woff2", "fonts/manrope-latin-wght-normal.woff2"
 ];

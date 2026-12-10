@@ -1,0 +1,5 @@
+#!/bin/sh
+# Met à jour la version des caches du service worker avant chaque commit.
+# Activation (une fois par clone) : git config core.hooksPath .githooks
+node tools/sw-version.mjs >/dev/null || exit 1
+git add sw.js

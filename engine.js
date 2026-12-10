@@ -58,6 +58,10 @@ function ingredientCost(g) {
   return g.unit === "g" || g.unit === "ml" ? g.baseQty * p / 1000 : g.baseQty * p;
 }
 RECIPES.forEach(r => { r.costPerPerson = Math.round(r.ingredients.reduce((s, g) => s + ingredientCost(g), 0) * 100) / 100; });
+/* Un ingrédient absent de PRICES compterait 0 € sans prévenir : on le signale en console
+   (et tests/data.test.js fait échouer la CI). */
+const MISSING_PRICES = RECIPES.flatMap(r => r.ingredients.filter(g => PRICES[g.item + "|" + g.unit] === undefined).map(g => `${r.id} : ${g.item} (${g.unit})`));
+if (MISSING_PRICES.length && typeof console !== "undefined") console.warn("Mijote : prix manquant dans data/catalog.js (compté 0 €) :\n" + MISSING_PRICES.join("\n"));
 const MIN_COST = Math.min(...RECIPES.filter(r => isMain(r) && r.category !== "gastronomique").map(r => r.costPerPerson));
 
 /* ---------- utilitaires ---------- */
@@ -290,6 +294,16 @@ function fmtRecipeQty(q, unit) {
   const lab = UNIT_LABEL[unit] || unit;
   return f + " " + (PLURAL_UNITS.has(unit) && n > 1 ? lab + "s" : lab);
 }
+/* Quantités dans le texte des étapes : écrites {200 g} pour 1 personne dans data/recipes.js,
+   recalculées ici selon le nombre de portions (cl, kg et l convertis en ml et g). */
+const STEP_QTY_RE = /\{(\d+(?:,\d+)?) (g|ml|cl|kg|l)\}/g;
+const STEP_UNIT = { g: ["g", 1], kg: ["g", 1000], ml: ["ml", 1], cl: ["ml", 10], l: ["ml", 1000] };
+function scaleStep(text, P = 1) {
+  return String(text).replace(STEP_QTY_RE, (_, q, u) => {
+    const [base, k] = STEP_UNIT[u];
+    return fmtRecipeQty(parseFloat(q.replace(",", ".")) * k * P, base);
+  });
+}
 function recipeIngredientLine(ing, P) {
   const q = ing.baseQty * P, n = Math.round(q * 4) / 4;
   return { qty: fmtRecipeQty(q, ing.unit), name: ing.unit === "pièce" ? plural(ing.item, n) : ing.item };
@@ -414,4 +428,71 @@ function iconFor(r) {
   const head = r.name.split(/[,:]/)[0];
   const hit = rules.find(([re]) => re.test(head)) || rules.find(([re]) => re.test(r.name));
   return hit ? hit[1] : "🍽️";
+}
+
+/* ---------- sauvegarde : validation d'un fichier importé ----------
+   Le fichier vient de l'extérieur : il est traité comme une entrée non fiable.
+   Liste blanche de champs, types et bornes vérifiés, identifiants de recettes
+   contrôlés, chaînes tronquées. Tout ce qui ne passe pas est ignoré, rien n'est
+   évalué. Renvoie { data, photos, theme } prêt à enregistrer, ou lève une Error. */
+const BACKUP_APP = "mijote", BACKUP_FORMAT = 1;
+const BACKUP_LIMITS = { strings: 2000, exclude: 30, excludeLen: 40, keyLen: 160, photoBytes: 4 * 1024 * 1024 };
+const LEVEL_VALUES = ["adaptive", "1", "2", "all"];
+function sanitizeBackup(raw) {
+  const isObj = v => v !== null && typeof v === "object" && !Array.isArray(v);
+  const int = (v, lo, hi, def) => (Number.isInteger(v) && v >= lo && v <= hi ? v : def);
+  const strs = (a, max, len, ok = () => true) => (Array.isArray(a) ? [...new Set(a.filter(x => typeof x === "string" && x.length <= len && ok(x)))].slice(0, max) : []);
+  const known = list => x => list.some(e => e.id === x);
+  if (!isObj(raw) || raw.app !== BACKUP_APP) throw new Error("Ce fichier n'est pas une sauvegarde Mijote.");
+  if (raw.format !== BACKUP_FORMAT) throw new Error("Format de sauvegarde non pris en charge (" + String(raw.format).slice(0, 10) + ").");
+  const d = isObj(raw.data) ? raw.data : {}, c = isObj(d.cfg) ? d.cfg : {};
+  const days = {};
+  if (isObj(c.days)) Object.entries(c.days).forEach(([k, v]) => { if (/^[0-6]$/.test(k) && ["lunch", "dinner", "both"].includes(v)) days[k] = v; });
+  const cfg = {
+    days, people: int(c.people, 1, 8, 2),
+    budget: int(typeof c.budget === "number" ? Math.round(c.budget) : null, 20, 400, 80),
+    styles: strs(c.styles, STYLES.length, 30, known(STYLES)),
+    diets: strs(c.diets, DIETS.length, 30, known(DIETS)),
+    equip: strs(c.equip, EQUIP.length, 30, known(EQUIP)),
+    exclude: strs(c.exclude, BACKUP_LIMITS.exclude, BACKUP_LIMITS.excludeLen, x => x.trim() !== ""),
+    leftovers: c.leftovers === true, seasonal: c.seasonal !== false,
+    level: LEVEL_VALUES.includes(c.level) ? c.level : "adaptive"
+  };
+  if (!cfg.equip.length) cfg.equip = ["base"];
+  const history = {};
+  if (isObj(d.history)) Object.entries(d.history).forEach(([id, h]) => {
+    if (!recipeById(id) || !isObj(h)) return;
+    const e = { n: int(h.n, 0, 10000, 0), last: int(h.last, 0, 8.64e15, 0) };
+    if (Number.isInteger(h.rating) && h.rating >= 1 && h.rating <= 5) e.rating = h.rating;
+    history[id] = e;
+  });
+  let plan = null;
+  if (isObj(d.plan) && Array.isArray(d.plan.slots) && d.plan.slots.length <= 14) {
+    const n = d.plan.slots.length, idx = v => (Number.isInteger(v) && v >= 0 && v < n ? v : undefined);
+    const slots = d.plan.slots.map(s => {
+      if (!isObj(s) || !Number.isInteger(s.day) || s.day < 0 || s.day > 6 || !["lunch", "dinner"].includes(s.meal)) return null;
+      const o = { day: s.day, meal: s.meal, rid: typeof s.rid === "string" && recipeById(s.rid) ? s.rid : null };
+      if (idx(s.leftoverOf) !== undefined) o.leftoverOf = s.leftoverOf;
+      if (idx(s.feeds) !== undefined) o.feeds = s.feeds;
+      return o;
+    });
+    if (slots.every(Boolean)) plan = { slots, createdAt: int(d.plan.createdAt, 0, 8.64e15, Date.now()) };
+  }
+  const data = {
+    v: 1, tab: ["plan", "catalog", "progress"].includes(d.tab) ? d.tab : "plan",
+    view: plan && d.view === "plan" ? "plan" : "wizard", cfg, plan,
+    checked: strs(d.checked, BACKUP_LIMITS.strings, BACKUP_LIMITS.keyLen),
+    pantry: strs(d.pantry, BACKUP_LIMITS.strings, BACKUP_LIMITS.keyLen),
+    favorites: strs(d.favorites, RECIPES.length, 10, x => !!recipeById(x)),
+    history
+  };
+  const photos = {};
+  if (isObj(raw.photos)) Object.entries(raw.photos).forEach(([id, url]) => {
+    if (!recipeById(id) || typeof url !== "string") return;
+    if (!/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/]+=*$/.test(url)) return;
+    if (url.length * 0.75 > BACKUP_LIMITS.photoBytes) return;
+    photos[id] = url;
+  });
+  const theme = raw.theme === "dark" || raw.theme === "light" ? raw.theme : null;
+  return { data, photos, theme };
 }

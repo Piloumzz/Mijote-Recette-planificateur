@@ -8,7 +8,9 @@
     "images:dry": "node generate-images.mjs --dry-run"
   },
   "dependencies": {
-    "sharp": "^0.33.5"
+    "sharp": "^0.35.6"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

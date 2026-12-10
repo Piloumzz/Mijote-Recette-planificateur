@@ -1,0 +1,11 @@
+# Mises à jour automatiques proposées en pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /tools
+    schedule:
+      interval: weekly
