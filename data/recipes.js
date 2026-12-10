@@ -139,7 +139,7 @@ RECIPES.push(
     "Saisir le bœuf|Chauffer l'huile dans une cocotte à feu vif. Étaler la viande et la laisser colorer 3 minutes sans remuer avant de l'émietter : la croûte brune (réaction de Maillard) donne la profondeur du chili. Réserver.",
     "Base aromatique|Dans la même cocotte, faire revenir l'oignon et le poivron en dés 6 minutes, puis l'ail 1 minute.",
     "Épices et concentré|Ajouter cumin, paprika, origan et concentré de tomate. Remuer 1 minute jusqu'à ce que le concentré fonce : il perd son goût de métal et devient sucré.",
-    "Mijoter|Remettre la viande, les tomates et 100 ml d'eau par personne. Couvrir à moitié et laisser frémir 30 minutes, puis ajouter les haricots rincés et poursuivre 10 minutes. Goûter : un trait de citron vert et une pincée de sucre équilibrent l'acidité si besoin.",
+    "Mijoter|Remettre la viande, les tomates et {100 ml} d'eau. Couvrir à moitié et laisser frémir 30 minutes, puis ajouter les haricots rincés et poursuivre 10 minutes. Goûter : un trait de citron vert et une pincée de sucre équilibrent l'acidité si besoin.",
     "Riz|Cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes à feu très doux, puis 5 minutes de repos hors du feu sans soulever le couvercle.",
     "Crème au citron vert|Mélanger le yaourt avec le zeste et un peu de jus de citron vert. Servir le chili sur le riz, avec une cuillère de crème et la coriandre."
   ],
@@ -231,7 +231,7 @@ RECIPES.push(
   skills: ["Fariner pour saisir", "Sauce au beurre et citron", "Lier des pâtes à l'eau de cuisson"],
   ingredients: [i("Escalope de dinde", 150), i("Farine de blé", 10), i("Tagliatelles", 80), i("Citron", 0.5, "pièce"), i("Câpres", 1, "càs"), i("Ail", 1, "gousse"), i("Bouillon de volaille (cube)", 0.25, "pièce"), i("Beurre", 15), i("Huile d'olive", 10, "ml"), i("Persil plat", 10)],
   instructions: [
-    "Préparer|Aplatir l'escalope à 7 mm entre deux feuilles de papier cuisson. Saler, poivrer, la fariner légèrement et tapoter pour retirer l'excès : la farine aide à dorer et épaissira la sauce. Dissoudre le bouillon dans 100 ml d'eau chaude.",
+    "Préparer|Aplatir l'escalope à 7 mm entre deux feuilles de papier cuisson. Saler, poivrer, la fariner légèrement et tapoter pour retirer l'excès : la farine aide à dorer et épaissira la sauce. Dissoudre le bouillon dans {100 ml} d'eau chaude.",
     "Pâtes|Cuire les tagliatelles dans une grande eau bien salée. Garder une louche d'eau de cuisson.",
     "Saisir|Chauffer l'huile et un tiers du beurre à feu moyen-vif. Cuire l'escalope 2 à 3 minutes par face jusqu'à une belle couleur blonde. Réserver.",
     "Sauce piccata|Faire revenir l'ail émincé 30 secondes, verser le bouillon et le jus du citron, gratter le fond. Réduire de moitié, ajouter les câpres, puis hors du feu le reste du beurre froid en remuant : la sauce devient brillante et onctueuse.",
@@ -492,7 +492,7 @@ RECIPES.push(
   ingredients: [i("Blanc de poulet", 150), i("Farine de blé", 25), i("Œuf", 0.5, "pièce"), i("Panko", 35), i("Oignon", 0.5, "pièce"), i("Carotte", 60), i("Pomme", 0.25, "pièce"), i("Curry en poudre", 2, "càc"), i("Garam masala", 0.5, "càc"), i("Sauce soja", 10, "ml"), i("Miel", 1, "càc"), i("Bouillon de volaille (cube)", 0.5, "pièce"), i("Riz rond", 75), i("Huile neutre", 40, "ml")],
   instructions: [
     "Base de sauce|Faire revenir l'oignon émincé et la carotte en dés dans 1 cuillère d'huile 8 minutes. Ajouter la pomme râpée 2 minutes : elle apporte la douceur fruitée typique du curry japonais.",
-    "Roux au curry|Ajouter 10 g de farine par personne (le reste sert à la panure) et les épices, remuer 1 minute, puis verser 250 ml de bouillon chaud par personne en fouettant. Ajouter sauce soja et miel, mijoter 15 minutes. Mixer ou laisser rustique.",
+    "Roux au curry|Ajouter {10 g} de farine (le reste sert à la panure) et les épices, remuer 1 minute, puis verser {250 ml} de bouillon chaud en fouettant. Ajouter sauce soja et miel, mijoter 15 minutes. Mixer ou laisser rustique.",
     "Riz|Rincer le riz rond jusqu'à eau claire, cuire avec 1,2 fois son volume d'eau, couvert, 12 minutes puis 10 minutes de repos.",
     "Paner|Ouvrir le blanc en portefeuille pour obtenir 1,5 cm d'épaisseur. Sel, farine restante, œuf, panko bien pressé.",
     "Frire|Chauffer le reste d'huile (1 cm de hauteur) à feu moyen : un grain de panko doit grésiller sans brunir instantanément. Cuire 3 à 4 minutes par face jusqu'à une panure dorée. Égoutter sur une grille pour que le dessous reste croustillant.",
@@ -525,7 +525,7 @@ RECIPES.push(
   ingredients: [i("Bœuf haché 15 % MG", 120), i("Oignon", 0.25, "pièce"), i("Carotte", 40), i("Céleri branche", 30), i("Ail", 1, "gousse"), i("Concentré de tomate", 1, "càs"), i("Tomates concassées", 150), i("Lait", 180, "ml"), i("Feuilles de lasagne", 70), i("Beurre", 15), i("Farine de blé", 15), i("Parmesan", 25), i("Muscade", 0.25, "càc"), i("Huile d'olive", 10, "ml"), i("Laurier", 0.5, "feuille")],
   instructions: [
     "Soffritto|Hacher très finement oignon, carotte et céleri (le trio de base italien) et les faire suer 10 minutes dans l'huile à feu doux.",
-    "Bolognaise|Monter le feu, ajouter la viande et la colorer en l'émiettant. Ajouter l'ail et le concentré 1 minute, puis 40 ml de lait par personne : il attendrit la viande, c'est le geste de Bologne. Laisser réduire, puis ajouter les tomates, le laurier et un verre d'eau. Mijoter 45 minutes à feu très doux, couvercle entrouvert.",
+    "Bolognaise|Monter le feu, ajouter la viande et la colorer en l'émiettant. Ajouter l'ail et le concentré 1 minute, puis {40 ml} de lait : il attendrit la viande, c'est le geste de Bologne. Laisser réduire, puis ajouter les tomates, le laurier et un verre d'eau. Mijoter 45 minutes à feu très doux, couvercle entrouvert.",
     "Béchamel|Roux de beurre et farine 1 minute, le reste du lait froid en fouettant, cuire 4 minutes. Sel, poivre, muscade. Elle doit être plus fluide que pour un croque : les feuilles de lasagne vont l'absorber.",
     "Monter|Dans un plat : un peu de sauce au fond, puis alterner feuilles, bolognaise, béchamel, parmesan, sur 3 ou 4 couches. Terminer par béchamel et parmesan.",
     "Cuire|Couvrir d'aluminium 20 minutes à 190 °C, puis découvrir 15 à 20 minutes pour gratiner.",
@@ -640,7 +640,7 @@ RECIPES.push(
   ingredients: [i("Courge butternut", 350), i("Oignon", 0.5, "pièce"), i("Ail", 1, "gousse"), i("Cumin moulu", 1, "càc"), i("Bouillon de légumes (cube)", 0.5, "pièce"), i("Lait de coco", 40, "ml"), i("Graines de courge", 10), i("Pain de campagne", 1, "tranche"), i("Fromage de chèvre", 30), i("Huile d'olive", 15, "ml")],
   instructions: [
     "Rôtir|Préchauffer le four à 210 °C. Couper la courge épluchée et épépinée en cubes, l'oignon en quartiers, ajouter l'ail en chemise. Huile, cumin, sel. Rôtir 30 minutes : la caramélisation donne au velouté un goût bien plus profond qu'une simple courge bouillie.",
-    "Bouillon|Dissoudre le cube dans 300 ml d'eau chaude par personne.",
+    "Bouillon|Dissoudre le cube dans {300 ml} d'eau chaude.",
     "Mixer|Mixer les légumes rôtis (ail épluché) avec les deux tiers du bouillon et le lait de coco. Ajouter le reste du bouillon petit à petit jusqu'à la texture voulue : il doit napper la cuillère.",
     "Graines|Torréfier les graines à sec 2 minutes avec une pincée de sel.",
     "Tartines|Griller le pain, tartiner de chèvre, passer 2 minutes sous le gril.",
@@ -688,7 +688,7 @@ RECIPES.push(
     "Riz basmati|Rincer jusqu'à eau claire, faire tremper 20 minutes si possible (grains plus longs), cuire dans 1,5 fois son volume d'eau salée, couvert, 10 minutes à feu très doux, puis 5 minutes de repos.",
     "Pâte d'aromates|Mixer ou hacher très finement oignon, ail et gingembre. Les faire revenir dans l'huile 8 minutes à feu moyen jusqu'à ce qu'ils dorent et que l'huile se sépare : c'est la base de tout curry indien.",
     "Épices|Ajouter curry et garam masala, remuer 30 secondes, puis les tomates, cuire 5 minutes.",
-    "Poulet|Ajouter le poulet en cubes, enrober, verser le lait de coco et 50 ml d'eau. Mijoter 12 minutes à feu doux sans bouillir fort : le poulet reste tendre.",
+    "Poulet|Ajouter le poulet en cubes, enrober, verser le lait de coco et {50 ml} d'eau. Mijoter 12 minutes à feu doux sans bouillir fort : le poulet reste tendre.",
     "Épinards|Les ajouter pour les 2 dernières minutes, puis le jus de citron vert. Rectifier le sel.",
     "Servir|Sur le riz, avec la coriandre."
   ],
@@ -746,7 +746,7 @@ RECIPES.push(
   skills: ["Infuser un bouillon", "Équilibre thaï : salé, acide, sucré, piquant", "Pocher dans un bouillon"],
   ingredients: [i("Blanc de poulet", 120), i("Lait de coco", 120, "ml"), i("Citronnelle", 1, "pièce"), i("Gingembre frais", 15), i("Champignons de Paris", 80), i("Tomates cerises", 60), i("Sauce nuoc-mâm", 2, "càc"), i("Sucre", 0.5, "càc"), i("Citron vert", 1, "pièce"), i("Piment d'Espelette", 0.25, "càc"), i("Nouilles de riz", 50), i("Coriandre fraîche", 10)],
   instructions: [
-    "Infuser|Écraser la citronnelle avec le dos d'un couteau et la couper en tronçons, trancher le gingembre. Les mettre dans 250 ml d'eau par personne et frémir 10 minutes : les fibres libèrent leurs huiles parfumées.",
+    "Infuser|Écraser la citronnelle avec le dos d'un couteau et la couper en tronçons, trancher le gingembre. Les mettre dans {250 ml} d'eau et frémir 10 minutes : les fibres libèrent leurs huiles parfumées.",
     "Bouillon|Ajouter le lait de coco, les champignons émincés et les tomates. Garder à frémissement, sans bouillir, pour que le coco ne tranche pas.",
     "Pocher le poulet|Ajouter le poulet en fines tranches, 5 minutes : il reste tendre.",
     "Nouilles|Les tremper dans l'eau très chaude 6 minutes, égoutter, répartir dans les bols.",
@@ -801,7 +801,7 @@ RECIPES.push(
     "Pickles d'oignon|Émincer un quart de l'oignon en fines lamelles, le mélanger avec le jus du demi-citron et une pincée de sel. Il devient rose et doux en 20 minutes.",
     "Épices entières|Chauffer l'huile, ajouter les graines de cumin : quand elles crépitent et brunissent (20 secondes), le reste de l'oignon haché finement.",
     "Base|Faire dorer l'oignon 10 minutes : il doit être brun doré, c'est la couleur et la douceur de la sauce. Ajouter ail et gingembre râpés 1 minute, puis les épices moulues 30 secondes.",
-    "Mijoter|Ajouter les tomates, cuire 5 minutes jusqu'à ce que l'huile perle sur les bords. Ajouter les pois chiches rincés et 100 ml d'eau, mijoter 15 minutes.",
+    "Mijoter|Ajouter les tomates, cuire 5 minutes jusqu'à ce que l'huile perle sur les bords. Ajouter les pois chiches rincés et {100 ml} d'eau, mijoter 15 minutes.",
     "Lier|Écraser une cuillère de pois chiches contre la paroi : leur purée épaissit naturellement la sauce. Ajouter les épinards 2 minutes.",
     "Riz et service|Cuire le riz basmati rincé (1,5 fois son volume d'eau, 10 minutes couvert, 5 minutes de repos). Servir avec la coriandre et les oignons pickles."
   ],
@@ -832,7 +832,7 @@ RECIPES.push(
   instructions: [
     "Presser|Envelopper le tofu dans un torchon et poser un poids dessus 15 minutes : moins il y a d'eau, plus il croustille et mieux il absorbe la sauce. Couper en cubes de 2 cm.",
     "Riz|Cuire le riz rincé avec 1,3 fois son volume d'eau, couvert, 12 minutes puis 5 minutes de repos.",
-    "Sauce|Mélanger tamari, sucre, vinaigre, concentré, 1 cuillère de fécule et 80 ml d'eau.",
+    "Sauce|Mélanger tamari, sucre, vinaigre, concentré, 1 cuillère de fécule et {80 ml} d'eau.",
     "Enrober et frire|Enrober le tofu du reste de fécule avec une pincée de sel. Chauffer l'huile à feu moyen-vif et dorer les cubes 8 minutes en les retournant, jusqu'à ce qu'ils soient croustillants sur toutes les faces. Égoutter.",
     "Brocoli|Dans la même poêle, sauter le brocoli 2 minutes, ajouter 3 cuillères d'eau, couvrir 2 minutes. Réserver.",
     "Laquer|Faire revenir ail, gingembre et piment 30 secondes, verser la sauce : elle épaissit et devient brillante en 1 minute. Remettre le tofu, enrober rapidement et servir aussitôt sur le riz avec le brocoli, oignon vert et sésame."
@@ -848,7 +848,7 @@ RECIPES.push(
   instructions: [
     "Base|Faire revenir oignon et poivron en dés 8 minutes jusqu'à coloration, ajouter l'ail 1 minute.",
     "Épices et umami|Ajouter cumin, paprika, cacao et concentré de tomate, cuire 1 minute en remuant. Le cacao non sucré apporte une profondeur qui remplace le goût de la viande, sans se reconnaître.",
-    "Mijoter|Ajouter les tomates, la patate douce en dés de 1,5 cm et 150 ml d'eau. Mijoter 20 minutes, puis les haricots rincés 10 minutes. La patate douce se défait en partie et épaissit.",
+    "Mijoter|Ajouter les tomates, la patate douce en dés de 1,5 cm et {150 ml} d'eau. Mijoter 20 minutes, puis les haricots rincés 10 minutes. La patate douce se défait en partie et épaissit.",
     "Riz|Cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes à feu très doux, puis 5 minutes de repos hors du feu sans soulever le couvercle.",
     "Guacamole|Écraser l'avocat avec jus de citron vert, coriandre et sel.",
     "Servir|Chili sur le riz, guacamole, un trait de citron vert."
@@ -878,7 +878,7 @@ RECIPES.push(
   skills: ["Bouillon aromatique express", "Délayer le miso hors ébullition", "Garnitures de ramen"],
   ingredients: [i("Nouilles ramen", 80), i("Tofu ferme", 100), i("Miso blanc", 25), i("Tahini", 15), i("Sauce soja", 15, "ml"), i("Gingembre frais", 10), i("Ail", 2, "gousse"), i("Champignons de Paris", 80), i("Maïs (boîte)", 40), i("Épinards frais", 40), i("Oignon vert", 1, "pièce"), i("Huile de sésame", 5, "ml"), i("Graines de sésame", 5), i("Huile neutre", 10, "ml")],
   instructions: [
-    "Bouillon|Dorer l'ail et le gingembre émincés dans l'huile neutre 2 minutes, ajouter les queues de champignons et 400 ml d'eau par personne. Frémir 15 minutes, puis filtrer.",
+    "Bouillon|Dorer l'ail et le gingembre émincés dans l'huile neutre 2 minutes, ajouter les queues de champignons et {400 ml} d'eau. Frémir 15 minutes, puis filtrer.",
     "Tofu|Couper le tofu pressé en tranches, le dorer à la poêle 3 minutes par face avec une goutte de sauce soja en fin de cuisson.",
     "Champignons|Émincer les chapeaux et les saisir 4 minutes dans la même poêle.",
     "Miso|Hors du feu, délayer le miso et le tahini dans une louche de bouillon chaud, puis reverser dans la casserole avec le reste de sauce soja. Ne plus faire bouillir : l'ébullition détruit les arômes du miso.",
@@ -895,7 +895,7 @@ RECIPES.push(
   ingredients: [i("Carotte", 100), i("Courgette", 100), i("Patate douce", 80), i("Oignon", 0.5, "pièce"), i("Pois chiches (boîte)", 80), i("Abricots secs", 25), i("Ras el hanout", 1, "càc"), i("Cannelle", 0.25, "càc"), i("Gingembre frais", 5), i("Ail", 1, "gousse"), i("Citron", 0.25, "pièce"), i("Semoule", 65), i("Amandes", 15), i("Coriandre fraîche", 5), i("Huile d'olive", 20, "ml")],
   instructions: [
     "Base|Faire fondre l'oignon émincé 6 minutes dans la moitié de l'huile, ajouter ail, gingembre râpé, ras el hanout et cannelle 1 minute.",
-    "Étouffée|Ajouter carottes et patate douce en gros morceaux, pois chiches, abricots coupés en deux et 150 ml d'eau. Couvrir et cuire 20 minutes à feu doux : les légumes cuisent dans leur vapeur et la sauce reste concentrée.",
+    "Étouffée|Ajouter carottes et patate douce en gros morceaux, pois chiches, abricots coupés en deux et {150 ml} d'eau. Couvrir et cuire 20 minutes à feu doux : les légumes cuisent dans leur vapeur et la sauce reste concentrée.",
     "Courgette|Ajouter la courgette en gros tronçons et poursuivre 10 minutes. Elle doit rester entière.",
     "Semoule|Verser la semoule dans un saladier avec le reste d'huile et le sel, l'humidifier d'autant d'eau bouillante, couvrir 5 minutes puis égrainer longuement à la fourchette, en frottant entre les mains si besoin.",
     "Amandes|Les dorer à sec 3 minutes et les mélanger à la semoule.",
@@ -910,8 +910,8 @@ RECIPES.push(
   skills: ["Nacrer et mouiller un risotto", "Mantecatura sans beurre", "Huile d'herbes"],
   ingredients: [i("Riz arborio", 80), i("Champignons de Paris", 150), i("Petits pois (boîte)", 60), i("Échalote", 1, "pièce"), i("Ail", 1, "gousse"), i("Bouillon de légumes (cube)", 0.5, "pièce"), i("Vinaigre de cidre", 1, "càc"), i("Persil plat", 15), i("Huile d'olive", 35, "ml"), i("Citron", 0.25, "pièce")],
   instructions: [
-    "Bouillon chaud|Dissoudre le cube dans 350 ml d'eau par personne et le garder frémissant : un bouillon froid casse la cuisson du riz.",
-    "Huile de persil|Hacher le persil le plus finement possible au couteau et le mélanger avec 20 ml d'huile par personne et une pincée de sel. Avec un mixeur, l'huile devient plus verte et plus lisse. Réserver.",
+    "Bouillon chaud|Dissoudre le cube dans {350 ml} d'eau et le garder frémissant : un bouillon froid casse la cuisson du riz.",
+    "Huile de persil|Hacher le persil le plus finement possible au couteau et le mélanger avec {20 ml} d'huile et une pincée de sel. Avec un mixeur, l'huile devient plus verte et plus lisse. Réserver.",
     "Champignons|Saisir les champignons émincés à feu vif dans une cuillère d'huile 6 minutes, saler, réserver.",
     "Nacrer|Faire suer l'échalote ciselée et l'ail 3 minutes, ajouter le riz non rincé et remuer 2 minutes jusqu'à ce que les grains soient brillants et translucides sur les bords. Déglacer au vinaigre.",
     "Mouiller|Ajouter le bouillon louche par louche, en remuant régulièrement, et en attendant que chaque louche soit presque absorbée. Le frottement des grains libère l'amidon qui crée l'onctuosité. 17 à 18 minutes.",
@@ -988,7 +988,7 @@ RECIPES.push(
   skills: ["Cuisson des légumes au micro-ondes", "Équilibrer un velouté"],
   ingredients: [i("Carotte", 250), i("Oignon", 0.25, "pièce"), i("Gingembre frais", 10), i("Lait de coco", 80, "ml"), i("Curry en poudre", 0.5, "càc"), i("Citron vert", 0.25, "pièce"), i("Pain complet", 1, "tranche"), i("Huile d'olive", 10, "ml"), i("Coriandre fraîche", 5)],
   instructions: [
-    "Cuire|Couper les carottes en fines rondelles (plus elles sont fines, plus elles cuisent vite), l'oignon en morceaux. Les mettre dans un grand bol avec le gingembre émincé, le curry, 200 ml d'eau et du sel. Couvrir et cuire 12 minutes à 800 W en remuant à mi-cuisson.",
+    "Cuire|Couper les carottes en fines rondelles (plus elles sont fines, plus elles cuisent vite), l'oignon en morceaux. Les mettre dans un grand bol avec le gingembre émincé, le curry, {200 ml} d'eau et du sel. Couvrir et cuire 12 minutes à 800 W en remuant à mi-cuisson.",
     "Mixer|Ajouter le lait de coco et mixer longuement. Ajuster l'épaisseur avec de l'eau chaude.",
     "Équilibrer|Goûter : un trait de citron vert réveille le sucré de la carotte et le gras du coco.",
     "Croûtons|Couper le pain en dés, les mélanger avec l'huile et une pincée de curry, étaler sur une assiette et cuire 1 minute 30 au micro-ondes, remuer, puis 1 minute : ils sèchent et croustillent en refroidissant.",
@@ -1051,7 +1051,7 @@ RECIPES.push(
   skills: ["Pâte à socca", "Cuisson en plaque brûlante", "Légumes grillés au four"],
   ingredients: [i("Farine de pois chiches", 70), i("Huile d'olive", 30, "ml"), i("Cumin moulu", 0.5, "càc"), i("Poivron rouge", 0.5, "pièce"), i("Courgette", 100), i("Oignon rouge", 0.25, "pièce"), i("Roquette", 30), i("Tahini", 15), i("Citron", 0.5, "pièce"), i("Romarin", 0.5, "càc")],
   instructions: [
-    "Pâte|Fouetter la farine de pois chiches avec 120 ml d'eau, 1 cuillère d'huile, le cumin, le romarin et du sel jusqu'à une pâte lisse et fluide. Repos 20 minutes : la farine s'hydrate.",
+    "Pâte|Fouetter la farine de pois chiches avec {120 ml} d'eau, 1 cuillère d'huile, le cumin, le romarin et du sel jusqu'à une pâte lisse et fluide. Repos 20 minutes : la farine s'hydrate.",
     "Légumes|Couper poivron, courgette et oignon en lanières, huile, sel, et rôtir 20 minutes à 230 °C.",
     "Plaque brûlante|Mettre un plat à gratin ou une poêle allant au four avec 1 cuillère d'huile dans le four 5 minutes pour qu'elle soit très chaude.",
     "Cuire|Verser la pâte sur 5 mm d'épaisseur, elle grésille. Cuire 10 à 12 minutes à 230 °C puis passer 2 minutes sous le gril : bords croustillants, centre moelleux.",
@@ -1197,7 +1197,7 @@ RECIPES.push(
   instructions: [
     "Base|Faire suer l'échalote et l'ail 3 minutes, ajouter les tomates coupées en deux et le concentré, cuire 3 minutes jusqu'à ce qu'elles éclatent.",
     "Nacrer|Ajouter l'orzo, remuer 1 minute pour l'enrober.",
-    "Absorption|Verser 250 ml de bouillon chaud par personne en deux fois et cuire 10 à 12 minutes en remuant souvent, comme un risotto : l'amidon de l'orzo épaissit le bouillon.",
+    "Absorption|Verser {250 ml} de bouillon chaud en deux fois et cuire 10 à 12 minutes en remuant souvent, comme un risotto : l'amidon de l'orzo épaissit le bouillon.",
     "Épinards|Ajouter les épinards 1 minute.",
     "Finir|Hors du feu, la moitié de la feta émiettée, zeste et jus de citron : elle fond et rend le tout crémeux. Servir avec le reste de feta et le basilic."
   ],
@@ -1271,7 +1271,7 @@ RECIPES.push(
   ingredients: [i("Pois chiches (boîte)", 130), i("Ditalini", 70), i("Oignon", 0.25, "pièce"), i("Ail", 2, "gousse"), i("Romarin", 0.5, "càc"), i("Concentré de tomate", 1, "càc"), i("Bouillon de légumes (cube)", 0.5, "pièce"), i("Parmesan", 15), i("Piment d'Espelette", 0.25, "càc"), i("Huile d'olive", 30, "ml")],
   instructions: [
     "Base|Faire suer oignon et ail hachés dans la moitié de l'huile avec le romarin 5 minutes, ajouter le concentré 1 minute.",
-    "Pois chiches|Ajouter les pois chiches rincés et 350 ml de bouillon par personne, frémir 10 minutes. Mixer ou écraser un tiers des pois chiches : la soupe devient veloutée.",
+    "Pois chiches|Ajouter les pois chiches rincés et {350 ml} de bouillon, frémir 10 minutes. Mixer ou écraser un tiers des pois chiches : la soupe devient veloutée.",
     "Pâtes|Cuire les ditalini directement dans la soupe 10 minutes en remuant souvent : leur amidon épaissit encore. Ajouter de l'eau si besoin, la texture doit être entre soupe et risotto.",
     "Huile pimentée|Chauffer doucement le reste d'huile avec le piment 1 minute.",
     "Servir|Parmesan, huile pimentée en filet, poivre."
@@ -1317,7 +1317,7 @@ RECIPES.push(
   skills: ["Plat unique en plaque", "Cuire des pâtes au four", "Synchroniser les cuissons"],
   ingredients: [i("Pavé de saumon", 130), i("Orzo", 70), i("Tomates cerises", 120), i("Olives noires", 20), i("Oignon rouge", 0.25, "pièce"), i("Feta", 35), i("Citron", 0.5, "pièce"), i("Origan", 1, "càc"), i("Bouillon de légumes (cube)", 0.5, "pièce"), i("Épinards frais", 50), i("Huile d'olive", 20, "ml"), i("Aneth", 3)],
   instructions: [
-    "Base|Préchauffer le four à 200 °C. Dans un plat, mélanger orzo cru, tomates, olives, oignon émincé, origan, huile et 200 ml de bouillon chaud par personne.",
+    "Base|Préchauffer le four à 200 °C. Dans un plat, mélanger orzo cru, tomates, olives, oignon émincé, origan, huile et {200 ml} de bouillon chaud.",
     "Première cuisson|Enfourner 12 minutes : l'orzo commence à absorber le bouillon.",
     "Poisson|Remuer, ajouter les épinards, poser le saumon salé et des rondelles de citron, émietter la feta autour. Poursuivre 12 à 14 minutes.",
     "Vérifier|L'orzo doit être tendre et le liquide absorbé, le saumon nacré au centre. Ajouter une goutte d'eau chaude si l'orzo est sec.",
@@ -1589,7 +1589,7 @@ RECIPES.push(
     "Émincer|Couper les oignons en fines demi-lunes régulières.",
     "Caraméliser|Beurre et huile à feu moyen, oignons et une pincée de sel, couvrir 10 minutes pour qu'ils rendent leur eau. Puis découvrir, feu moyen-doux, et remuer toutes les 3 à 4 minutes pendant 30 minutes. Quand ça accroche, ajouter 2 cuillères d'eau et gratter : le fond brun rejoint les oignons. Ils doivent devenir brun acajou et confits.",
     "Lier|Saupoudrer de farine, remuer 1 minute.",
-    "Mouiller|Ajouter 350 ml de bouillon chaud par personne, thym, laurier, mijoter 15 minutes. Finir avec le vinaigre, qui apporte l'acidité habituellement donnée par le vin.",
+    "Mouiller|Ajouter {350 ml} de bouillon chaud, thym, laurier, mijoter 15 minutes. Finir avec le vinaigre, qui apporte l'acidité habituellement donnée par le vin.",
     "Gratiner|Verser dans des bols allant au four, poser le pain grillé, couvrir de comté râpé et passer sous le gril 5 minutes jusqu'à ce que le fromage bulle et brunisse."
   ],
   tips: ["La couleur de la soupe vient uniquement des oignons : pas de raccourci, 40 minutes minimum.", "Un bon tiers de comté vieux donne plus de goût que le double de fromage râpé standard."]
@@ -1646,7 +1646,7 @@ RECIPES.push(
   ingredients: [i("Poireau", 200), i("Pomme de terre", 150), i("Beurre", 15), i("Bouillon de légumes (cube)", 0.5, "pièce"), i("Crème fraîche épaisse", 15), i("Œuf", 1, "pièce"), i("Vinaigre de cidre", 1, "càs"), i("Pain de campagne", 1, "tranche"), i("Ail", 0.5, "gousse"), i("Ciboulette", 5)],
   instructions: [
     "Poireaux|Fendre en quatre, laver soigneusement entre les feuilles (la terre s'y cache), émincer. Les faire suer dans le beurre 8 minutes à feu doux, à couvert : ils deviennent tendres sans colorer, le velouté reste vert pâle.",
-    "Cuire|Ajouter les pommes de terre en dés et 350 ml de bouillon par personne, 20 minutes.",
+    "Cuire|Ajouter les pommes de terre en dés et {350 ml} de bouillon, 20 minutes.",
     "Mixer|Mixer longuement avec la crème, ajuster sel et épaisseur.",
     "Œuf poché|Eau frémissante (petites bulles, jamais de gros bouillons) avec le vinaigre. Casser l'œuf dans un ramequin, créer un léger tourbillon et faire glisser l'œuf au centre. 3 minutes, puis sortir à l'écumoire.",
     "Croûtons|Pain en dés dorés à la poêle, frottés d'ail.",
@@ -1678,7 +1678,7 @@ RECIPES.push(
   ingredients: [i("Coquillettes", 100), i("Jambon blanc", 1, "tranche"), i("Comté", 35), i("Échalote", 0.5, "pièce"), i("Bouillon de volaille (cube)", 0.25, "pièce"), i("Beurre", 10), i("Ciboulette", 5)],
   instructions: [
     "Base|Faire suer l'échalote ciselée dans le beurre 2 minutes, ajouter les coquillettes et remuer 1 minute.",
-    "Absorption|Verser le bouillon chaud louche par louche (250 ml par personne au total), en remuant, comme pour un risotto : 10 à 12 minutes. L'amidon reste dans la casserole et crée une sauce.",
+    "Absorption|Verser le bouillon chaud louche par louche ({250 ml} au total), en remuant, comme pour un risotto : 10 à 12 minutes. L'amidon reste dans la casserole et crée une sauce.",
     "Lier|Hors du feu, jambon en lanières et comté râpé, remuer vivement : c'est crémeux sans une goutte de crème.",
     "Servir|Ciboulette et poivre."
   ],
@@ -1842,11 +1842,11 @@ RECIPES.push(
   ingredients: [i("Magret de canard", 200), i("Céleri-rave", 200), i("Lait", 100, "ml"), i("Beurre", 30), i("Panais", 120), i("Miel", 2, "càc"), i("Vinaigre de cidre", 2, "càs"), i("Fond de volaille (déshydraté)", 1, "càc"), i("Échalote", 1, "pièce"), i("Thym", 0.5, "càc"), i("Sucre", 0.5, "càc"), i("Poivre noir", 0.5, "càc")],
   instructions: [
     "Quadriller la peau|Sortir le magret 30 minutes avant. Inciser la peau en croisillons serrés tous les 5 mm, sans toucher la chair : la graisse s'écoulera par ces entailles. Saler généreusement côté peau.",
-    "Purée de céleri|Éplucher le céleri, le couper en cubes et le cuire dans le lait et autant d'eau salée 20 minutes. Égoutter (garder un peu de liquide), mixer longuement avec 15 g de beurre jusqu'à une texture de velours. Ajuster avec le liquide de cuisson.",
-    "Panais glacés|Couper les panais en bâtonnets, les mettre en une couche dans une poêle, couvrir d'eau à mi-hauteur avec 10 g de beurre, le sucre et une pincée de sel. Cuire à feu vif jusqu'à évaporation complète, puis rouler les panais dans le beurre restant : ils deviennent brillants et légèrement caramélisés.",
+    "Purée de céleri|Éplucher le céleri, le couper en cubes et le cuire dans le lait et autant d'eau salée 20 minutes. Égoutter (garder un peu de liquide), mixer longuement avec {15 g} de beurre jusqu'à une texture de velours. Ajuster avec le liquide de cuisson.",
+    "Panais glacés|Couper les panais en bâtonnets, les mettre en une couche dans une poêle, couvrir d'eau à mi-hauteur avec {10 g} de beurre, le sucre et une pincée de sel. Cuire à feu vif jusqu'à évaporation complète, puis rouler les panais dans le beurre restant : ils deviennent brillants et légèrement caramélisés.",
     "Rendre la graisse|Poser le magret côté peau dans une poêle FROIDE, puis allumer à feu moyen. Cuire 10 à 12 minutes en vidant régulièrement la graisse fondue dans un bol. La peau doit devenir fine, dorée et croustillante.",
     "Finir au four|Retourner 1 minute côté chair, puis 5 à 7 minutes au four à 180 °C. Cœur rosé : 55 °C au thermomètre. Laisser reposer 8 minutes sur une grille, peau vers le haut, couvert lâchement : les jus se répartissent, la tranche ne saignera pas.",
-    "Gastrique|Dans la poêle vidée de sa graisse (en garder une cuillère), faire suer l'échalote ciselée 1 minute. Ajouter le miel, laisser caraméliser 30 secondes, puis déglacer au vinaigre : ça fume, c'est normal. Ajouter le fond dissous dans 80 ml d'eau et le thym, réduire jusqu'à ce que la sauce nappe la cuillère. Monter avec le reste de beurre hors du feu, poivrer.",
+    "Gastrique|Dans la poêle vidée de sa graisse (en garder une cuillère), faire suer l'échalote ciselée 1 minute. Ajouter le miel, laisser caraméliser 30 secondes, puis déglacer au vinaigre : ça fume, c'est normal. Ajouter le fond dissous dans {80 ml} d'eau et le thym, réduire jusqu'à ce que la sauce nappe la cuillère. Monter avec le reste de beurre hors du feu, poivrer.",
     "Trancher et dresser|Trancher le magret en biais en tranches de 7 mm. Purée en virgule tirée à la cuillère, panais, tranches en éventail, sauce autour, jamais sur la peau pour qu'elle reste croustillante."
   ],
   tips: ["La graisse de canard récupérée fait les meilleures pommes de terre sautées du monde : gardez-la au réfrigérateur.", "Le repos est aussi important que la cuisson : coupé trop tôt, le magret perd son jus sur la planche.", "Une gastrique équilibre le gras du canard par le sucre et l'acide : goûtez et corrigez avec miel ou vinaigre."]
@@ -1858,13 +1858,13 @@ RECIPES.push(
   skills: ["Arroser au beurre (arroser à la cuillère)", "Sauce au poivre sur fond", "Gratin dauphinois cuit dans la crème"],
   ingredients: [i("Filet de bœuf", 180), i("Pomme de terre", 220), i("Crème liquide 30 %", 140, "ml"), i("Lait", 70, "ml"), i("Ail", 2, "gousse"), i("Muscade", 0.25, "càc"), i("Beurre", 35), i("Thym", 0.5, "càc"), i("Poivre noir", 1.5, "càc"), i("Échalote", 1, "pièce"), i("Fond de veau (déshydraté)", 1, "càc"), i("Huile neutre", 10, "ml"), i("Haricots verts", 100)],
   instructions: [
-    "Gratin|Éplucher les pommes de terre sans les laver ensuite (l'amidon liera le gratin), les trancher à 3 mm à la mandoline. Les cuire 10 minutes à frémissement dans 100 ml de crème et le lait avec l'ail écrasé, la muscade et du sel. Verser dans un plat frotté d'ail et beurré, enfourner 50 minutes à 160 °C : la surface dore lentement, la crème réduit et devient nappante.",
+    "Gratin|Éplucher les pommes de terre sans les laver ensuite (l'amidon liera le gratin), les trancher à 3 mm à la mandoline. Les cuire 10 minutes à frémissement dans {100 ml} de crème et le lait avec l'ail écrasé, la muscade et du sel. Verser dans un plat frotté d'ail et beurré, enfourner 50 minutes à 160 °C : la surface dore lentement, la crème réduit et devient nappante.",
     "Préparer le filet|Sortir la viande 45 minutes avant. La ficeler si elle est irrégulière pour garder une forme ronde. L'éponger et saler juste avant la cuisson.",
     "Concasser le poivre|Écraser les grains au fond d'une casserole ou au mortier : on veut des éclats, pas de la poudre, qui serait âcre.",
     "Saisir|Poêle épaisse très chaude, huile, filet 2 minutes par face sur toutes ses faces, bords compris : une croûte brune uniforme.",
-    "Arroser au beurre|Baisser à feu moyen, ajouter 15 g de beurre, l'ail et le thym. Incliner la poêle et arroser le filet sans arrêt à la cuillère avec le beurre mousseux pendant 3 à 4 minutes. Cuisson saignante : 50 °C à cœur, à point : 56 °C.",
+    "Arroser au beurre|Baisser à feu moyen, ajouter {15 g} de beurre, l'ail et le thym. Incliner la poêle et arroser le filet sans arrêt à la cuillère avec le beurre mousseux pendant 3 à 4 minutes. Cuisson saignante : 50 °C à cœur, à point : 56 °C.",
     "Repos|10 minutes sur une grille couvert d'aluminium : la température monte encore de 3 à 4 °C.",
-    "Sauce au poivre|Jeter le gras, faire suer l'échalote ciselée 1 minute, ajouter le poivre concassé 30 secondes, déglacer avec le fond dissous dans 80 ml d'eau, réduire de moitié, ajouter le reste de crème et réduire jusqu'à ce qu'elle nappe. Hors du feu, monter avec 10 g de beurre et ajouter le jus de repos de la viande.",
+    "Sauce au poivre|Jeter le gras, faire suer l'échalote ciselée 1 minute, ajouter le poivre concassé 30 secondes, déglacer avec le fond dissous dans {80 ml} d'eau, réduire de moitié, ajouter le reste de crème et réduire jusqu'à ce qu'elle nappe. Hors du feu, monter avec {10 g} de beurre et ajouter le jus de repos de la viande.",
     "Haricots|Les cuire 5 minutes à l'eau très salée, rafraîchir à l'eau glacée, réchauffer au beurre restant.",
     "Dresser|Trancher le filet en deux médaillons épais, fleur de sel sur la tranche, sauce à côté."
   ],
@@ -1877,10 +1877,10 @@ RECIPES.push(
   skills: ["Snacker des Saint-Jacques", "Beurre noisette", "Purée de légume lisse comme une crème"],
   ingredients: [i("Noix de Saint-Jacques", 150), i("Chou-fleur", 250), i("Lait", 100, "ml"), i("Gousse de vanille", 0.25, "pièce"), i("Beurre", 40), i("Noisettes", 15), i("Citron", 0.25, "pièce"), i("Huile neutre", 10, "ml"), i("Roquette", 15), i("Ciboulette", 3)],
   instructions: [
-    "Purée de chou-fleur|Couper le chou-fleur en petits bouquets, les cuire 15 minutes dans le lait et autant d'eau salée avec la gousse de vanille fendue et grattée. Égoutter en gardant le liquide, retirer la gousse, mixer 3 minutes avec 10 g de beurre en ajoutant du liquide jusqu'à une texture lisse et brillante. Passer au tamis pour un résultat parfait.",
+    "Purée de chou-fleur|Couper le chou-fleur en petits bouquets, les cuire 15 minutes dans le lait et autant d'eau salée avec la gousse de vanille fendue et grattée. Égoutter en gardant le liquide, retirer la gousse, mixer 3 minutes avec {10 g} de beurre en ajoutant du liquide jusqu'à une texture lisse et brillante. Passer au tamis pour un résultat parfait.",
     "Préparer les noix|Retirer le petit muscle blanc sur le côté (il durcit à la cuisson). Les éponger soigneusement sur du papier absorbant et les laisser 10 minutes au réfrigérateur à découvert : une surface sèche est indispensable pour colorer.",
     "Noisettes|Les torréfier 5 minutes à sec, les frotter dans un torchon pour retirer les peaux, les concasser.",
-    "Beurre noisette|Faire fondre 25 g de beurre à feu moyen dans une petite casserole claire. Il mousse, puis les particules au fond brunissent et ça sent la noisette (3 à 4 minutes). Couper le feu immédiatement, ajouter quelques gouttes de citron : ça stoppe la cuisson.",
+    "Beurre noisette|Faire fondre {25 g} de beurre à feu moyen dans une petite casserole claire. Il mousse, puis les particules au fond brunissent et ça sent la noisette (3 à 4 minutes). Couper le feu immédiatement, ajouter quelques gouttes de citron : ça stoppe la cuisson.",
     "Snacker|Poêle en acier ou fonte très chaude, filet d'huile qui fume à peine. Saler les noix, les poser dans le sens des aiguilles d'une montre pour savoir laquelle retourner en premier. 90 secondes sans toucher : une croûte dorée profonde. Retourner, ajouter le reste de beurre, 45 secondes en arrosant.",
     "Vérifier|Le cœur doit rester translucide et tiède : une Saint-Jacques trop cuite devient caoutchouteuse et rend de l'eau.",
     "Dresser|Purée en larme au fond d'une assiette chaude, noix posées dessus, beurre noisette en filet, noisettes, quelques feuilles de roquette et ciboulette."
@@ -1894,9 +1894,9 @@ RECIPES.push(
   skills: ["Bouillon d'infusion de cèpes", "Risotto mouillé au vin blanc", "Mantecatura au beurre froid"],
   ingredients: [i("Riz carnaroli", 85), i("Cèpes séchés", 10), i("Girolles", 100), i("Champignons de Paris", 60), i("Échalote", 1, "pièce"), i("Ail", 1, "gousse"), i("Vin blanc", 50, "ml"), i("Beurre", 30), i("Parmesan", 30), i("Thym", 0.5, "càc"), i("Persil plat", 5), i("Huile d'olive", 10, "ml")],
   instructions: [
-    "Bouillon de cèpes|Réhydrater les cèpes 20 minutes dans 400 ml d'eau chaude par personne. Les sortir, les hacher. Filtrer l'eau à travers un filtre à café (le sable reste au fond) et la garder frémissante avec les pieds des champignons de Paris et le thym. C'est un bouillon plus parfumé que n'importe quel cube.",
-    "Champignons|Nettoyer les girolles au pinceau (jamais sous l'eau, elles se gorgent). Les saisir à feu vif dans l'huile, sans sel, 3 minutes, puis ajouter 5 g de beurre, l'ail haché et le sel. Réserver.",
-    "Base|Faire suer l'échalote très finement ciselée dans 5 g de beurre 3 minutes, sans couleur. Ajouter le riz et les cèpes hachés, nacrer 2 minutes : les grains crépitent et deviennent translucides sur les bords.",
+    "Bouillon de cèpes|Réhydrater les cèpes 20 minutes dans {400 ml} d'eau chaude. Les sortir, les hacher. Filtrer l'eau à travers un filtre à café (le sable reste au fond) et la garder frémissante avec les pieds des champignons de Paris et le thym. C'est un bouillon plus parfumé que n'importe quel cube.",
+    "Champignons|Nettoyer les girolles au pinceau (jamais sous l'eau, elles se gorgent). Les saisir à feu vif dans l'huile, sans sel, 3 minutes, puis ajouter {5 g} de beurre, l'ail haché et le sel. Réserver.",
+    "Base|Faire suer l'échalote très finement ciselée dans {5 g} de beurre 3 minutes, sans couleur. Ajouter le riz et les cèpes hachés, nacrer 2 minutes : les grains crépitent et deviennent translucides sur les bords.",
     "Vin blanc|Verser le vin et remuer jusqu'à complète évaporation : l'acidité donne de la tension au risotto. Plus d'odeur d'alcool : c'est prêt.",
     "Mouiller|Louche par louche de bouillon filtré, en remuant souvent et en attendant l'absorption. 16 à 18 minutes selon le riz : le grain doit rester al dente au cœur.",
     "Mantecatura|Hors du feu, ajouter le reste de beurre bien froid en dés et le parmesan, et remuer énergiquement 1 minute en secouant la casserole. Le risotto devient brillant et coule en vague lente quand on incline l'assiette (all'onda).",
@@ -1912,9 +1912,9 @@ RECIPES.push(
   ingredients: [i("Filet de bar", 170), i("Poireau", 180), i("Pomme de terre grenaille", 180), i("Beurre", 60), i("Échalote", 1, "pièce"), i("Vin blanc", 50, "ml"), i("Vinaigre de vin blanc", 1, "càs"), i("Crème liquide 30 %", 10, "ml"), i("Ciboulette", 5), i("Huile neutre", 10, "ml")],
   instructions: [
     "Pommes de terre|Les cuire à la vapeur ou à l'eau salée 20 minutes. Les garder au chaud.",
-    "Fondue de poireaux|Émincer finement le blanc des poireaux, bien laver. Les cuire très doucement à couvert avec 10 g de beurre, une pincée de sel et 2 cuillères d'eau 15 minutes : ils fondent sans aucune coloration.",
+    "Fondue de poireaux|Émincer finement le blanc des poireaux, bien laver. Les cuire très doucement à couvert avec {10 g} de beurre, une pincée de sel et 2 cuillères d'eau 15 minutes : ils fondent sans aucune coloration.",
     "Réduction|Dans une petite casserole, échalote très finement ciselée, vin blanc et vinaigre. Réduire à feu moyen jusqu'à ce qu'il ne reste que 1 cuillère à soupe de liquide (presque à sec).",
-    "Monter le beurre blanc|Ajouter la crème (elle stabilise l'émulsion), puis à feu très doux, incorporer 40 g de beurre très froid en dés, 2 ou 3 à la fois, en fouettant sans arrêt. Chaque ajout doit fondre avant le suivant. La sauce doit rester tiède, jamais bouillir : au-delà de 60 °C, elle tranche. Saler, garder au chaud au bain-marie tiède.",
+    "Monter le beurre blanc|Ajouter la crème (elle stabilise l'émulsion), puis à feu très doux, incorporer {40 g} de beurre très froid en dés, 2 ou 3 à la fois, en fouettant sans arrêt. Chaque ajout doit fondre avant le suivant. La sauce doit rester tiède, jamais bouillir : au-delà de 60 °C, elle tranche. Saler, garder au chaud au bain-marie tiède.",
     "Bar|Entailler légèrement la peau, l'éponger, saler. Poêle chaude, huile, filet côté peau en appuyant avec une spatule 20 secondes. Cuire 4 minutes jusqu'à ce que la chair blanchisse presque jusqu'en haut. Ajouter le reste du beurre, retourner 30 secondes.",
     "Dresser|Fondue de poireaux en lit, bar peau croustillante dessus, pommes de terre coupées en deux, beurre blanc autour, ciboulette ciselée finement."
   ],
@@ -1927,11 +1927,11 @@ RECIPES.push(
   skills: ["Rôtir un suprême sur peau", "Jus réduit à partir des sucs", "Mousseline de légume"],
   ingredients: [i("Suprême de volaille fermière", 220), i("Carotte", 220), i("Cumin moulu", 0.5, "càc"), i("Orange", 0.5, "pièce"), i("Beurre", 40), i("Asperges vertes", 120), i("Échalote", 1, "pièce"), i("Ail", 2, "gousse"), i("Thym", 0.5, "càc"), i("Fond de volaille (déshydraté)", 1.5, "càc"), i("Huile neutre", 10, "ml")],
   instructions: [
-    "Mousseline|Couper les carottes en rondelles, les cuire à couvert avec 10 g de beurre, le jus de l'orange, le cumin, sel et un fond d'eau 20 minutes jusqu'à ce qu'elles soient très tendres. Mixer longuement avec 10 g de beurre : la texture doit être aussi lisse qu'une crème.",
+    "Mousseline|Couper les carottes en rondelles, les cuire à couvert avec {10 g} de beurre, le jus de l'orange, le cumin, sel et un fond d'eau 20 minutes jusqu'à ce qu'elles soient très tendres. Mixer longuement avec {10 g} de beurre : la texture doit être aussi lisse qu'une crème.",
     "Asperges|Casser l'extrémité dure (elle se rompt naturellement où commence la partie tendre), éplucher le bas des tiges. Les cuire 3 à 4 minutes à l'eau bouillante très salée, rafraîchir dans l'eau glacée.",
     "Saisir côté peau|Sécher le suprême, saler. Poêle allant au four à feu moyen, huile, côté peau 6 minutes sans toucher jusqu'à une peau dorée et tendue.",
-    "Rôtir et arroser|Retourner, ajouter ail en chemise, thym et 10 g de beurre, arroser 1 minute, puis 10 à 12 minutes au four à 180 °C. 68 °C à cœur pour une chair juteuse. Repos 8 minutes.",
-    "Jus corsé|Dans la poêle, faire suer l'échalote dans les sucs 1 minute, déglacer avec le fond dissous dans 120 ml d'eau en grattant, réduire de moitié jusqu'à un jus sirupeux qui nappe la cuillère. Passer au tamis, ajouter le jus de repos et monter avec 5 g de beurre froid.",
+    "Rôtir et arroser|Retourner, ajouter ail en chemise, thym et {10 g} de beurre, arroser 1 minute, puis 10 à 12 minutes au four à 180 °C. 68 °C à cœur pour une chair juteuse. Repos 8 minutes.",
+    "Jus corsé|Dans la poêle, faire suer l'échalote dans les sucs 1 minute, déglacer avec le fond dissous dans {120 ml} d'eau en grattant, réduire de moitié jusqu'à un jus sirupeux qui nappe la cuillère. Passer au tamis, ajouter le jus de repos et monter avec {5 g} de beurre froid.",
     "Finir les asperges|Les rouler 1 minute dans le reste de beurre mousseux.",
     "Dresser|Mousseline en trait à la cuillère, suprême tranché en deux en biais, asperges, jus en points et en cordon autour."
   ],
@@ -1950,7 +1950,7 @@ RECIPES.push(
     "Saisir le carré|Saler, saisir côté gras dans une poêle chaude 4 minutes pour rendre le gras, puis 1 minute sur les autres faces. Laisser tiédir 5 minutes.",
     "Croûter|Badigeonner le dessus de moutarde, découper la plaque d'herbes durcie à la taille et la poser : elle épouse la viande proprement.",
     "Rôtir|Monter le four à 200 °C, 10 à 14 minutes : 55 °C à cœur pour un agneau rosé. Repos 10 minutes.",
-    "Jus|Déglacer la poêle avec le fond dissous dans 100 ml d'eau, ajouter les gousses d'ail confit écrasées, réduire jusqu'à ce qu'il nappe.",
+    "Jus|Déglacer la poêle avec le fond dissous dans {100 ml} d'eau, ajouter les gousses d'ail confit écrasées, réduire jusqu'à ce qu'il nappe.",
     "Dresser|Couper le carré entre les os en côtes doubles, poser sur une part de tian, jus à côté."
   ],
   tips: ["La plaque d'herbes congelée est une technique de restaurant : la croûte est nette, régulière et ne glisse pas.", "L'huile de l'ail confit est un trésor : gardez-la pour vos vinaigrettes et vos poêlées."]
@@ -1965,10 +1965,10 @@ RECIPES.push(
     "Parer et saisir|Retirer la membrane argentée et l'excès de gras des joues, les couper en deux morceaux, saler. Les saisir sur toutes les faces dans une cocotte très chaude avec l'huile, jusqu'à une croûte brun foncé. Réserver.",
     "Garniture aromatique|Dans la même cocotte, oignon et une carotte en gros morceaux 5 minutes, ail, concentré 1 minute, puis saupoudrer de farine et remuer 1 minute.",
     "Réduire le vin|Verser le vin, gratter le fond, porter à ébullition 5 minutes pour évaporer l'alcool et concentrer le goût.",
-    "Braiser|Remettre les joues, le fond dissous dans 200 ml d'eau, thym et laurier. Le liquide doit arriver aux trois quarts de la viande. Couvrir et enfourner 3 heures à 150 °C. La joue est prête quand une fourchette s'y enfonce sans aucune résistance : le collagène s'est transformé en gélatine fondante.",
+    "Braiser|Remettre les joues, le fond dissous dans {200 ml} d'eau, thym et laurier. Le liquide doit arriver aux trois quarts de la viande. Couvrir et enfourner 3 heures à 150 °C. La joue est prête quand une fourchette s'y enfonce sans aucune résistance : le collagène s'est transformé en gélatine fondante.",
     "Sauce|Sortir les joues délicatement, passer la sauce au tamis, la réduire à feu vif jusqu'à ce qu'elle soit brillante et nappante. Remettre les joues et les arroser.",
-    "Purée|Cuire les pommes de terre entières avec la peau départ eau froide salée, les éplucher chaudes, les passer au presse-purée ou au tamis. Sur feu doux, incorporer 40 g de beurre froid en dés au fouet, puis le lait chaud. Elle doit être lisse, brillante et presque coulante.",
-    "Carottes glacées|Carottes en tronçons biseautés, à demi couvertes d'eau, 10 g de beurre, sucre, sel : cuire à découvert jusqu'à évaporation et les rouler dans le glaçage.",
+    "Purée|Cuire les pommes de terre entières avec la peau départ eau froide salée, les éplucher chaudes, les passer au presse-purée ou au tamis. Sur feu doux, incorporer {40 g} de beurre froid en dés au fouet, puis le lait chaud. Elle doit être lisse, brillante et presque coulante.",
+    "Carottes glacées|Carottes en tronçons biseautés, à demi couvertes d'eau, {10 g} de beurre, sucre, sel : cuire à découvert jusqu'à évaporation et les rouler dans le glaçage.",
     "Dresser|Purée, joue nappée de sauce, carottes, persil."
   ],
   tips: ["Les morceaux riches en collagène (joue, paleron, jarret) doivent cuire longtemps à basse température : c'est l'inverse d'un filet.", "Le braisé est meilleur le lendemain : refroidi, la graisse fige en surface et s'enlève facilement."]
@@ -1982,7 +1982,7 @@ RECIPES.push(
   instructions: [
     "Œufs mollets|Plonger 2 œufs à température ambiante dans l'eau bouillante exactement 5 minutes 45, puis 10 minutes dans l'eau glacée. Les écaler sous un filet d'eau avec délicatesse : le jaune est liquide.",
     "Paner|Rouler chaque œuf dans la farine, puis dans le demi-œuf restant battu, puis dans le panko. Recommencer œuf battu et panko : une double panure solide. Réserver au frais.",
-    "Crème de petits pois|Faire suer l'échalote dans le beurre, ajouter les petits pois et 100 ml d'eau salée, 4 minutes. Mixer immédiatement avec la crème et la menthe, passer au tamis. Couleur vert vif : ne pas la cuire plus longtemps, sinon elle vire au kaki.",
+    "Crème de petits pois|Faire suer l'échalote dans le beurre, ajouter les petits pois et {100 ml} d'eau salée, 4 minutes. Mixer immédiatement avec la crème et la menthe, passer au tamis. Couleur vert vif : ne pas la cuire plus longtemps, sinon elle vire au kaki.",
     "Asperges|Les rôtir dans une poêle chaude avec un filet d'huile 5 à 6 minutes en les roulant, sel, zeste de citron.",
     "Frire|Chauffer l'huile dans une petite casserole à 180 °C (un cube de pain dore en 30 secondes). Frire les œufs 60 à 90 secondes jusqu'à ce qu'ils soient dorés, égoutter.",
     "Dresser|Crème de petits pois au fond, asperges, œuf pané, copeaux de parmesan. On ouvre l'œuf à table : le jaune coule dans la crème."
@@ -2014,7 +2014,7 @@ RECIPES.push(
   ingredients: [i("Farine T00", 100), i("Œuf", 1, "pièce"), i("Ricotta", 80), i("Épinards frais", 100), i("Parmesan", 30), i("Muscade", 0.25, "càc"), i("Citron", 0.25, "pièce"), i("Beurre", 30), i("Sauge", 3), i("Noisettes", 10)],
   instructions: [
     "Pâte|Farine en fontaine, œuf au centre, une pincée de sel. Mélanger à la fourchette en ramenant la farine, puis pétrir 8 à 10 minutes : la pâte devient lisse, élastique et satinée. Envelopper et laisser reposer 30 minutes : le gluten se détend et la pâte s'étale sans se rétracter.",
-    "Farce|Faire tomber les épinards à la poêle 2 minutes, les presser très fortement pour retirer toute l'eau, hacher. Mélanger avec ricotta, 20 g de parmesan, muscade, zeste de citron, sel. Une farce humide ferait éclater les ravioles.",
+    "Farce|Faire tomber les épinards à la poêle 2 minutes, les presser très fortement pour retirer toute l'eau, hacher. Mélanger avec ricotta, {20 g} de parmesan, muscade, zeste de citron, sel. Une farce humide ferait éclater les ravioles.",
     "Abaisser|Au laminoir ou au rouleau, étaler la pâte très finement : on doit presque voir sa main au travers. Fariner peu, garder les bandes couvertes d'un torchon pour qu'elles ne sèchent pas.",
     "Façonner|Déposer des noisettes de farce tous les 5 cm sur une bande, humidifier la pâte autour au pinceau, couvrir d'une seconde bande. Chasser l'air autour de chaque farce avec les doigts (l'air fait éclater à la cuisson), puis découper à l'emporte-pièce ou au couteau.",
     "Beurre de sauge|Faire mousser le beurre avec les feuilles de sauge jusqu'à ce qu'elles soient croustillantes et le beurre noisette. Ajouter les noisettes concassées.",
@@ -2032,9 +2032,9 @@ RECIPES.push(
   instructions: [
     "Blanchir|Couper le veau en cubes de 4 cm, couvrir d'eau froide, porter à ébullition, écumer, égoutter et rincer la viande. Ce blanchiment retire les impuretés : la sauce sera blanche et limpide, c'est l'essence d'une blanquette.",
     "Cuire la viande|Recouvrir d'eau froide avec carotte en tronçons, oignon piqué du clou de girofle, poireau, thym et laurier. Frémir très doucement 1 h 30, à découvert, en écumant : la viande doit être fondante.",
-    "Garniture|Cuire champignons en quartiers et petits oignons dans 10 g de beurre, un fond d'eau, sel et un trait de citron, à couvert, jusqu'à ce qu'ils soient tendres et glacés.",
-    "Riz pilaf|Nacrer le riz dans 5 g de beurre, mouiller avec 1,5 fois son volume de bouillon de cuisson du veau, couvrir 12 minutes.",
-    "Velouté|Filtrer le bouillon. Roux blanc avec 15 g de beurre et la farine 2 minutes sans coloration, puis 300 ml de bouillon par personne en fouettant. Cuire 15 minutes en écumant : il devient lisse et nappant.",
+    "Garniture|Cuire champignons en quartiers et petits oignons dans {10 g} de beurre, un fond d'eau, sel et un trait de citron, à couvert, jusqu'à ce qu'ils soient tendres et glacés.",
+    "Riz pilaf|Nacrer le riz dans {5 g} de beurre, mouiller avec 1,5 fois son volume de bouillon de cuisson du veau, couvrir 12 minutes.",
+    "Velouté|Filtrer le bouillon. Roux blanc avec {15 g} de beurre et la farine 2 minutes sans coloration, puis {300 ml} de bouillon en fouettant. Cuire 15 minutes en écumant : il devient lisse et nappant.",
     "Liaison|Mélanger crème et jaune d'œuf, y verser une louche de velouté chaud en fouettant (pour tempérer), puis reverser dans la sauce hors du feu. Ne plus faire bouillir. Citron, sel, poivre blanc.",
     "Assembler|Viande et garniture dans la sauce, réchauffer à feu très doux. Servir avec le riz pilaf."
   ],
@@ -2049,7 +2049,7 @@ RECIPES.push(
   instructions: [
     "Décortiquer|Retirer têtes et carapaces des gambas en gardant tout. Inciser le dos et retirer le boyau noir.",
     "Torréfier les carapaces|Dans une casserole, faire rôtir têtes et carapaces dans 2 cuillères d'huile à feu vif 4 minutes en les écrasant au pilon ou au fond d'une louche : elles rougissent et libèrent leur corail. C'est là qu'est tout le goût.",
-    "Bisque|Ajouter l'échalote, une gousse d'ail, le concentré 1 minute, déglacer au vin blanc, réduire. Couvrir d'eau à hauteur et frémir 20 minutes. Filtrer en pressant fort les carapaces, puis réduire jusqu'à environ 120 ml par personne : un jus intense et orangé.",
+    "Bisque|Ajouter l'échalote, une gousse d'ail, le concentré 1 minute, déglacer au vin blanc, réduire. Couvrir d'eau à hauteur et frémir 20 minutes. Filtrer en pressant fort les carapaces, puis réduire jusqu'à environ {120 ml} : un jus intense et orangé.",
     "Pâtes|Cuire les linguine 2 minutes de moins que le paquet.",
     "Gambas|Poêle très chaude, huile, gambas 1 minute par face. Réserver.",
     "Assembler|Même poêle, reste de l'ail et piment, tomates coupées 2 minutes, bisque, puis linguine : finir la cuisson 2 minutes dans la bisque en remuant, elles absorbent le jus et deviennent orange et brillantes.",
@@ -2098,7 +2098,7 @@ RECIPES.push(
   ingredients: [i("Filet de rouget", 80), i("Filet de lotte", 100), i("Crevettes décortiquées", 60), i("Fenouil", 100), i("Oignon", 0.5, "pièce"), i("Poireau", 60), i("Tomate", 150), i("Ail", 3, "gousse"), i("Safran", 1, "pincée"), i("Zeste d'orange", 1, "pièce"), i("Concentré de tomate", 1, "càs"), i("Pomme de terre", 120), i("Jaune d'œuf", 0.5, "pièce"), i("Piment d'Espelette", 0.25, "càc"), i("Pain de campagne", 2, "tranche"), i("Huile d'olive", 70, "ml")],
   instructions: [
     "Base|Faire suer oignon, poireau, fenouil émincés et deux gousses d'ail dans 2 cuillères d'huile 10 minutes. Ajouter le concentré, les tomates concassées, le zeste d'orange et la moitié du safran.",
-    "Bouillir vivement|Mouiller de 400 ml d'eau par personne et faire bouillir à gros bouillons 20 minutes. « Bouille-abaisse » : l'ébullition forte émulsionne l'huile dans le bouillon et lui donne son corps.",
+    "Bouillir vivement|Mouiller de {400 ml} d'eau et faire bouillir à gros bouillons 20 minutes. « Bouille-abaisse » : l'ébullition forte émulsionne l'huile dans le bouillon et lui donne son corps.",
     "Pommes de terre|Ajouter les pommes de terre en rondelles épaisses, 15 minutes.",
     "Rouille|Écraser la dernière gousse d'ail, ajouter le jaune, le reste du safran infusé dans une cuillère de bouillon chaud, le piment, sel. Monter au fouet avec l'huile versée en mince filet comme une mayonnaise, en ajoutant une cuillère de pomme de terre cuite écrasée pour la tenue.",
     "Pocher les poissons|Baisser à frémissement. Ajouter la lotte (ferme) 5 minutes, puis les rougets et les crevettes 2 minutes. Les poissons doivent rester entiers.",
@@ -2130,11 +2130,11 @@ RECIPES.push(
   skills: ["Saisir une pièce persillée", "Beurre composé", "Pommes Anna (gâteau de pommes de terre)"],
   ingredients: [i("Entrecôte", 250), i("Beurre", 55), i("Persil plat", 10), i("Échalote", 0.5, "pièce"), i("Citron", 0.25, "pièce"), i("Pomme de terre", 250), i("Thym", 0.5, "càc"), i("Ail", 2, "gousse"), i("Huile neutre", 10, "ml"), i("Roquette", 30)],
   instructions: [
-    "Beurre maître d'hôtel|Écraser 25 g de beurre mou avec le persil et l'échalote hachés très finement, quelques gouttes de citron, sel et poivre. Rouler en boudin dans du film et le mettre au frais : il se taillera en rondelles.",
+    "Beurre maître d'hôtel|Écraser {25 g} de beurre mou avec le persil et l'échalote hachés très finement, quelques gouttes de citron, sel et poivre. Rouler en boudin dans du film et le mettre au frais : il se taillera en rondelles.",
     "Pommes Anna|Trancher les pommes de terre à 2 mm sans les rincer (l'amidon colle les couches). Beurrer généreusement un petit moule ou une poêle allant au four, disposer les tranches en rosace qui se chevauchent, en badigeonnant chaque couche de beurre fondu, sel et thym. Presser. Cuire 10 minutes sur le feu pour dorer le fond, puis 35 minutes à 200 °C. Démouler à l'envers : un gâteau doré et croustillant.",
     "Préparer la viande|Sortir l'entrecôte 45 minutes avant. L'éponger. Entailler le gras sur le bord tous les 2 cm pour qu'elle ne se courbe pas. Saler généreusement.",
     "Saisir|Poêle en fonte fumante, filet d'huile, entrecôte 2 à 3 minutes par face, puis la tenir à la pince sur la tranche de gras 1 minute pour le faire fondre et griller.",
-    "Arroser|Ajouter 10 g de beurre et l'ail écrasé, arroser 1 minute. Saignant : 50 °C, à point : 56 °C.",
+    "Arroser|Ajouter {10 g} de beurre et l'ail écrasé, arroser 1 minute. Saignant : 50 °C, à point : 56 °C.",
     "Repos|8 minutes sur une grille. Poivrer seulement maintenant : le poivre brûle et devient amer dans la poêle.",
     "Dresser|Trancher contre les fibres en lamelles épaisses, rondelle de beurre maître d'hôtel qui fond dessus, part de pommes Anna, roquette."
   ],
@@ -2156,7 +2156,7 @@ RECIPES.push(
     "Lardons|Dans une cocotte froide, faire rendre les lardons à feu moyen 5 minutes jusqu'à ce qu'ils soient dorés. Les réserver en gardant leur graisse.",
     "Saisir|Monter le feu, ajouter l'huile et saisir la viande en plusieurs fois, en une seule couche, 2 minutes par face, jusqu'à une croûte brun foncé. Une cocotte trop pleine fait bouillir la viande au lieu de la dorer. Réserver.",
     "Singer|Faire revenir l'oignon émincé et la carotte en rondelles épaisses 5 minutes, ajouter l'ail et le concentré 1 minute. Remettre la viande, saupoudrer de farine et remuer 2 minutes à feu moyen : la farine grille légèrement et liera la sauce sans goût de cru.",
-    "Mouiller|Verser le vin en grattant bien les sucs du fond, porter à ébullition 3 minutes pour chasser l'alcool, puis ajouter le fond dissous dans 100 ml d'eau chaude par personne, le thym et le laurier. Le liquide doit presque couvrir la viande.",
+    "Mouiller|Verser le vin en grattant bien les sucs du fond, porter à ébullition 3 minutes pour chasser l'alcool, puis ajouter le fond dissous dans {100 ml} d'eau chaude, le thym et le laurier. Le liquide doit presque couvrir la viande.",
     "Mijoter|Couvrir et laisser frémir 2 h 30 à 3 heures à feu très doux (ou au four à 150 °C), en remuant de temps en temps. La viande est prête quand elle se coupe à la cuillère.",
     "Garniture|30 minutes avant la fin, faire dorer à la poêle les petits oignons épluchés 8 minutes avec un filet d'huile, ajouter les champignons en quartiers 5 minutes, saler. Les ajouter à la cocotte avec les lardons pour les 15 dernières minutes.",
     "Servir|Retirer le laurier, rectifier le sel et le poivre, parsemer de persil. Servir avec des pommes de terre vapeur, une purée ou des pâtes fraîches."
@@ -2173,7 +2173,7 @@ RECIPES.push(
     "Mariner|Couper le poulet en gros morceaux. Le mélanger avec le yaourt, la moitié du garam masala, la moitié du paprika, la moitié du gingembre et de l'ail râpés, le jus du citron et du sel. Laisser au moins 30 minutes au frais, idéalement plusieurs heures.",
     "Griller|Préchauffer le four en position gril, au maximum. Étaler le poulet égoutté de l'excès de marinade sur une plaque huilée et le passer 10 à 12 minutes sous le gril en le retournant une fois : les bords doivent noircir par endroits. Il finira de cuire dans la sauce.",
     "Base de sauce|Faire fondre la moitié du beurre avec l'huile à feu moyen, ajouter l'oignon finement haché 6 minutes, puis le reste de gingembre et d'ail 1 minute, le reste des épices et le piment 30 secondes.",
-    "Mijoter|Ajouter les tomates et 50 ml d'eau par personne, cuire 12 minutes. Mixer la sauce si vous voulez la texture lisse du restaurant, ou l'écraser simplement.",
+    "Mijoter|Ajouter les tomates et {50 ml} d'eau, cuire 12 minutes. Mixer la sauce si vous voulez la texture lisse du restaurant, ou l'écraser simplement.",
     "Riz|Pendant ce temps, cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes à feu très doux, puis 5 minutes de repos.",
     "Finir|Ajouter le poulet grillé, la crème et le miel à la sauce, mijoter 8 minutes à feu doux. Hors du feu, incorporer le reste du beurre froid : la sauce devient brillante et veloutée. Goûter, saler. Servir avec le riz et la coriandre."
   ],
@@ -2202,7 +2202,7 @@ RECIPES.push(
   ingredients: [i("Haricots blancs (boîte)", 100), i("Haricots verts", 70), i("Courgette", 100), i("Pomme de terre", 80), i("Carotte", 60), i("Tomate", 80), i("Oignon", 0.25, "pièce"), i("Ditalini", 30), i("Basilic frais", 15), i("Ail", 2, "gousse"), i("Parmesan", 20), i("Huile d'olive", 30, "ml")],
   instructions: [
     "Tailler|Couper carotte, pomme de terre et courgette en dés de 1 cm, les haricots verts en tronçons de 2 cm, l'oignon en petits dés, la tomate en morceaux.",
-    "Base|Faire suer l'oignon dans un filet d'huile 5 minutes, ajouter carotte, pomme de terre et tomate, puis 400 ml d'eau par personne et du sel. Frémir 15 minutes.",
+    "Base|Faire suer l'oignon dans un filet d'huile 5 minutes, ajouter carotte, pomme de terre et tomate, puis {400 ml} d'eau et du sel. Frémir 15 minutes.",
     "Légumes tendres|Ajouter les haricots verts et la courgette, cuire 10 minutes, puis les pâtes et les haricots blancs rincés, encore 10 minutes. Les pâtes doivent être tendres et la soupe épaisse : ajouter de l'eau si besoin.",
     "Pistou|Écraser l'ail avec une pincée de gros sel au mortier (ou le hacher très finement), ajouter le basilic et piler, puis le parmesan râpé et le reste de l'huile en filet jusqu'à une pommade verte.",
     "Servir|Couper le feu, laisser tiédir 2 minutes, puis servir avec une cuillère de pistou par bol, à mélanger à table. Cuit, le basilic perdrait son parfum."
@@ -2216,7 +2216,7 @@ RECIPES.push(
   skills: ["Bouillon épicé maghrébin", "Ajout des légumes par temps de cuisson", "Rouler et aérer une semoule"],
   ingredients: [i("Cuisse de poulet", 1, "pièce"), i("Oignon", 0.5, "pièce"), i("Carotte", 80), i("Navet", 80), i("Courgette", 100), i("Pois chiches (boîte)", 60), i("Tomates concassées", 80), i("Concentré de tomate", 1, "càc"), i("Ras el hanout", 1, "càc"), i("Curcuma", 0.25, "càc"), i("Cannelle", 0.25, "càc"), i("Coriandre fraîche", 5), i("Persil plat", 5), i("Semoule", 75), i("Beurre", 10), i("Huile d'olive", 15, "ml"), i("Harissa", 0.5, "càc")],
   instructions: [
-    "Bouillon|Dans une grande marmite, faire revenir le poulet salé et l'oignon émincé dans l'huile 6 minutes. Ajouter le concentré, le ras el hanout, le curcuma et la cannelle 1 minute, puis les tomates et 500 ml d'eau par personne. Ajouter les tiges de coriandre et de persil ficelées. Frémir 20 minutes.",
+    "Bouillon|Dans une grande marmite, faire revenir le poulet salé et l'oignon émincé dans l'huile 6 minutes. Ajouter le concentré, le ras el hanout, le curcuma et la cannelle 1 minute, puis les tomates et {500 ml} d'eau. Ajouter les tiges de coriandre et de persil ficelées. Frémir 20 minutes.",
     "Légumes durs|Ajouter les carottes et les navets coupés en gros tronçons, cuire 20 minutes.",
     "Légumes tendres|Ajouter la courgette en gros tronçons et les pois chiches rincés, cuire 12 à 15 minutes : les légumes doivent être fondants mais entiers. Saler, retirer le bouquet d'herbes.",
     "Semoule|Verser la semoule dans un saladier, l'arroser d'un filet d'huile et du sel, frotter entre les mains pour enrober chaque grain. Ajouter le même volume d'eau bouillante (ou de bouillon), couvrir 5 minutes, puis égrainer à la fourchette avec le beurre en dés.",
@@ -2278,7 +2278,7 @@ RECIPES.push(
   skills: ["Braiser des endives pour retirer leur eau", "Béchamel", "Gratiner"],
   ingredients: [i("Endive", 300), i("Jambon blanc", 2, "tranche"), i("Citron", 0.25, "pièce"), i("Sucre", 0.5, "càc"), i("Beurre", 20), i("Fécule de maïs", 10), i("Lait", 200, "ml"), i("Muscade", 0.25, "càc"), i("Comté", 30)],
   instructions: [
-    "Braiser les endives|Retirer les feuilles abîmées et creuser un petit cône à la base pour enlever une partie de l'amertume. Les cuire entières à feu moyen dans une sauteuse avec 10 g de beurre par personne, le jus du citron, le sucre et une pincée de sel, à couvert 15 minutes, puis à découvert 5 minutes pour les dorer légèrement.",
+    "Braiser les endives|Retirer les feuilles abîmées et creuser un petit cône à la base pour enlever une partie de l'amertume. Les cuire entières à feu moyen dans une sauteuse avec {10 g} de beurre, le jus du citron, le sucre et une pincée de sel, à couvert 15 minutes, puis à découvert 5 minutes pour les dorer légèrement.",
     "Égoutter|Les laisser égoutter dans une passoire 10 minutes en les pressant doucement : une endive pleine d'eau donne un gratin noyé.",
     "Béchamel sans gluten|Délayer la fécule dans un peu de lait froid. Chauffer le reste du lait avec le reste du beurre, verser la fécule délayée en fouettant et cuire 2 minutes jusqu'à épaississement. Saler, poivrer, muscade, la moitié du comté râpé.",
     "Rouler|Préchauffer le four à 200 °C. Enrouler chaque endive dans une tranche de jambon et les serrer dans un plat beurré.",
@@ -2309,7 +2309,7 @@ RECIPES.push(
   skills: ["Pâte à galette de sarrasin", "Étaler une galette à la poêle", "Plier une complète"],
   ingredients: [i("Farine de sarrasin", 70), i("Œuf", 2, "pièce"), i("Jambon blanc", 2, "tranche"), i("Emmental râpé", 50), i("Beurre", 15), i("Salade verte", 40), i("Vinaigre de cidre", 1, "càc"), i("Huile d'olive", 10, "ml")],
   instructions: [
-    "Pâte|Mélanger la farine de sarrasin avec une bonne pincée de sel, verser 160 ml d'eau froide par personne petit à petit en fouettant, jusqu'à une pâte lisse et fluide comme une crème liquide. Laisser reposer au moins 1 heure au frais (idéalement une nuit) : la pâte s'épaissit, la ramener à la bonne consistance avec un peu d'eau.",
+    "Pâte|Mélanger la farine de sarrasin avec une bonne pincée de sel, verser {160 ml} d'eau froide petit à petit en fouettant, jusqu'à une pâte lisse et fluide comme une crème liquide. Laisser reposer au moins 1 heure au frais (idéalement une nuit) : la pâte s'épaissit, la ramener à la bonne consistance avec un peu d'eau.",
     "Poêle|Chauffer une grande poêle antiadhésive à feu moyen-vif et la graisser au papier absorbant imbibé de beurre fondu. Elle doit être chaude : une goutte d'eau y danse.",
     "Cuire la galette|Verser une petite louche de pâte en inclinant la poêle pour couvrir tout le fond d'une couche fine. Cuire 2 minutes jusqu'à ce que les bords dorent et se décollent.",
     "Garnir|Retourner la galette, baisser le feu, parsemer d'emmental, poser le jambon et casser un œuf au centre. Couvrir 2 à 3 minutes, le temps que le blanc prenne.",
@@ -2545,7 +2545,7 @@ RECIPES.push(
   skills: ["Crème au mascarpone", "Imbiber des biscuits juste ce qu'il faut", "Montage en couches"],
   ingredients: [i("Mascarpone", 42), i("Œuf", 0.5, "pièce"), i("Sucre", 12), i("Biscuits cuillère", 4, "pièce"), i("Café soluble", 1, "càc"), i("Cacao en poudre", 0.5, "càc")],
   instructions: [
-    "Café|Dissoudre le café dans 50 ml d'eau chaude par personne et le laisser refroidir complètement : chaud, il ferait fondre la crème.",
+    "Café|Dissoudre le café dans {50 ml} d'eau chaude et le laisser refroidir complètement : chaud, il ferait fondre la crème.",
     "Crème|Séparer les œufs. Fouetter les jaunes avec le sucre 2 à 3 minutes jusqu'à ce que le mélange blanchisse et épaississe, puis incorporer le mascarpone au fouet jusqu'à une crème lisse.",
     "Blancs|Monter les blancs en neige ferme avec une pincée de sel et les incorporer délicatement à la crème à la spatule, en soulevant.",
     "Biscuits|Tremper chaque biscuit 1 seconde par face dans le café : il doit être imbibé en surface et rester ferme au centre. Trop trempé, il se transforme en bouillie au fond du plat.",
