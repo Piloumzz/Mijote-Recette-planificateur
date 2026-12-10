@@ -67,6 +67,7 @@ node contact-sheet.mjs --ids f04,d02 --src img-src                  # planche de
 
 - Les prompts viennent de `tools/image-prompts.mjs` : une description visuelle en anglais par recette (contenant, éléments visibles, couleurs) et un angle (`top` vue du dessus, `side` trois quarts pour ce qui a de la hauteur). Le nom français seul est un mauvais prompt : le modèle le comprend mal et invente le plat.
 - Sujet en premier, cadrage serré (le plat remplit l'image), pas de décor de cuisine. Pas de négation pour FLUX (« no tomato » fait souvent apparaître une tomate) ; elles ne sont ajoutées que pour OpenAI.
+- Derrière un proxy HTTPS (environnement d'entreprise, sessions cloud), Node 22.21+ n'utilise `HTTPS_PROXY` que si `NODE_USE_ENV_PROXY=1` est défini : sans lui, chaque appel échoue en « fetch failed ».
 - Cloudflare : `CF_STEPS` (défaut 8, le maximum de FLUX.1 schnell) règle la qualité.
 
 - Les originaux vont dans `img-src/` (ignoré par git) : une recette déjà générée n'est pas refacturée, et on peut changer les tailles de sortie sans rappeler l'API.

@@ -130,7 +130,7 @@ async function main() {
   if (!generators[PROVIDER]) throw new Error(`IMAGE_PROVIDER inconnu : ${PROVIDER} (openai ou cloudflare)`);
   if (needApi && PROVIDER === "openai" && !KEY) throw new Error("OPENAI_API_KEY manquante (ou définissez CLOUDFLARE_ACCOUNT_ID et CLOUDFLARE_API_TOKEN pour l'option gratuite)");
   if (needApi && PROVIDER === "cloudflare" && !(CF_ACCOUNT && CF_TOKEN)) throw new Error("CLOUDFLARE_ACCOUNT_ID et CLOUDFLARE_API_TOKEN requis");
-  console.log(`${recipes.length} recette(s) : ${needApi} à générer (${PROVIDER === "openai" ? `openai ${MODEL}, ${QUALITY}, ${SIZE}` : "cloudflare flux-1-schnell, ${CF_STEPS} étapes"}), ${recipes.length - needApi} originaux déjà présents.`);
+  console.log(`${recipes.length} recette(s) : ${needApi} à générer (${PROVIDER === "openai" ? `openai ${MODEL}, ${QUALITY}, ${SIZE}` : `cloudflare flux-1-schnell, ${CF_STEPS} étapes`}), ${recipes.length - needApi} originaux déjà présents.`);
 
   let done = 0, failed = [];
   const queue = [...recipes];

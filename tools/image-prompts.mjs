@@ -47,7 +47,7 @@ export const VISUALS = {
   f09: ["a baking dish of macaroni and cheese with a golden crunchy breadcrumb crust, one spoonful scooped out showing creamy orange cheese sauce"],
   f10: ["golden toasted quesadilla wedges filled with chicken, black beans and melted cheese, a bowl of green guacamole and a bowl of sour cream"],
   f11: ["a black bean veggie burger in a toasted bun with a dark patty, melted cheddar and grilled onions, on a plate", "side"],
-  f12: ["a bowl of spaghetti carbonara: glossy pale yellow egg yolk and pecorino sauce coating the pasta, crispy diced pancetta, lots of cracked black pepper, a plain creamy pale dish with only yellow and white tones"],
+  f12: ["a bowl of spaghetti carbonara: every strand of spaghetti evenly coated in a silky creamy pale yellow cheese sauce, small crispy browned bacon bits, pale pink and golden brown, mixed in, grated pecorino and lots of cracked black pepper on top, an all yellow and cream coloured dish"],
   f13: ["a hot dog in a soft long bun with a grilled sausage, golden caramelised onions and sliced cucumber pickles, mustard zigzag, on a plate", "side"],
   f14: ["Japanese chicken katsu curry: sliced golden panko-fried chicken cutlet leaning on white rice, thick brown curry sauce poured beside it, on a plate"],
   f15: ["a wrap cut in half showing crispy green-centred falafels, shredded purple cabbage and white tahini sauce, on a plate", "side"],
@@ -159,7 +159,7 @@ export const VISUALS = {
   /* ---------- Gastronomique ---------- */
   g01: ["fanned slices of pink duck breast with crispy skin, a glossy honey cider sauce, a smooth celeriac purée and glazed parsnips, on a fine plate"],
   g02: ["a thick beef fillet steak with a creamy peppercorn sauce, a square of layered golden gratin dauphinois, on a fine plate"],
-  g03: ["three seared scallops with a deep golden crust on a smooth white cauliflower purée, spoonfuls of brown butter, on a fine plate"],
+  g03: ["three thick round sea scallops, cylindrical ivory-white flesh with a seared golden-brown top, sitting on a swoosh of smooth white cauliflower purée, drizzled with nutty brown butter, on a fine white plate", "side"],
   g04: ["a porcini and wild mushroom risotto with sliced cèpes on top and parmesan shavings, in a shallow bowl"],
   g05: ["a sea bass fillet with crisp skin on a bed of soft leek fondue, a pale beurre blanc sauce and steamed small potatoes, on a fine plate"],
   g06: ["a roasted chicken supreme with golden skin, a dark glossy jus, a smooth orange carrot mousseline and green asparagus, on a fine plate"],
