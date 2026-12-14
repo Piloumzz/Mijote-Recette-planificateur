@@ -2320,6 +2320,274 @@ RECIPES.push(
 }
 );
 
+/* ---------- NOUVEAUTÉS : PLATS DU MONDE ET CLASSIQUES QU'ON NE FAIT PAS ASSEZ ---------- */
+RECIPES.push(
+{
+  id: "e23", name: "Okonomiyaki au chou et aux crevettes, sauce okonomi maison et mayonnaise", category: "economique", course: "plat",
+  diet: [T.SP, T.SL], equipments: ["base"], prepTime: 15, cookTime: 15, difficulty: 1,
+  costPerPerson: 2.82, calories: 560, protein: 26,
+  skills: ["Pâte liée au chou émincé", "Cuire une galette épaisse à la poêle", "Sauce sucrée-salée express"],
+  ingredients: [i("Chou blanc", 150), i("Farine de blé", 45), i("Œuf", 1, "pièce"), i("Crevettes décortiquées", 60), i("Oignon vert", 1, "pièce"), i("Gingembre frais", 3), i("Ketchup", 15), i("Sauce soja", 10, "ml"), i("Miel", 0.5, "càc"), i("Mayonnaise", 15), i("Graines de sésame", 3), i("Huile neutre", 15, "ml")],
+  instructions: [
+    "Émincer|Retirer le trognon du chou et l'émincer très finement, en lanières de 2 à 3 mm : plus il est fin, mieux la galette se tient. Émincer l'oignon vert en gardant un peu de vert pour la fin, râper le gingembre, couper les crevettes en morceaux.",
+    "Pâte|Fouetter la farine avec l'œuf, {60 ml} d'eau froide et une pincée de sel jusqu'à une pâte lisse et épaisse. Ajouter le chou, l'oignon vert, le gingembre et les crevettes, mélanger : la pâte doit juste enrober le chou, pas le noyer.",
+    "Première face|Chauffer la moitié de l'huile dans une poêle à feu moyen. Verser la préparation et former une galette de 2 cm d'épaisseur. Couvrir et cuire 6 à 7 minutes sans y toucher, jusqu'à ce que le dessous soit bien doré.",
+    "Retourner|Faire glisser la galette sur une assiette, ajouter le reste d'huile dans la poêle, puis retourner la galette dedans. Cuire encore 6 minutes à couvert : le chou finit de cuire à la vapeur et devient fondant.",
+    "Sauce|Mélanger le ketchup, la sauce soja et le miel : c'est une version maison de la sauce okonomi, épaisse et sucrée-salée.",
+    "Servir|Badigeonner le dessus de sauce, tracer des zigzags de mayonnaise, parsemer de sésame et du vert d'oignon. Couper en parts comme une pizza."
+  ],
+  tips: ["Okonomi signifie « ce que vous aimez » : la base chou, œuf et farine accepte des restes de poulet, des champignons ou du fromage.", "Une galette par personne : une galette géante se retourne mal. Pour 4, cuisez-les deux par deux dans deux poêles ou l'une après l'autre."]
+},
+{
+  id: "e24", name: "Croziflette au reblochon, oignons fondants et dés de dinde fumée, salade verte", category: "economique", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 15, cookTime: 35, difficulty: 1,
+  costPerPerson: 3.21, calories: 850, protein: 37,
+  skills: ["Cuire des crozets", "Faire fondre des oignons", "Gratiner un fromage à croûte"],
+  ingredients: [i("Crozets", 90), i("Reblochon", 80), i("Dés de dinde fumée", 50), i("Oignon", 0.5, "pièce"), i("Crème fraîche épaisse", 30), i("Beurre", 5), i("Salade verte", 40), i("Vinaigre de cidre", 1, "càc"), i("Moutarde", 0.5, "càc"), i("Huile d'olive", 10, "ml")],
+  instructions: [
+    "Crozets|Cuire les crozets 15 à 20 minutes dans une grande casserole d'eau bouillante salée : ces petits carrés de pâte savoyarde cuisent plus longtemps que des pâtes classiques. Les égoutter en gardant un peu d'eau de cuisson.",
+    "Oignons|Pendant ce temps, faire fondre l'oignon émincé dans le beurre 8 minutes à feu moyen, puis ajouter les dés de dinde fumée et les dorer 3 minutes.",
+    "Mélanger|Préchauffer le four à 200 °C. Mélanger les crozets avec les oignons, la dinde et la crème fraîche, poivrer et saler très peu : le reblochon et la dinde fumée le sont déjà. Détendre avec une cuillère d'eau de cuisson si le mélange est compact.",
+    "Reblochon|Verser dans un plat à gratin. Couper le reblochon en deux dans l'épaisseur, sans retirer la croûte, et poser les morceaux croûte vers le haut sur les crozets.",
+    "Gratiner|Enfourner 15 minutes, jusqu'à ce que le fromage ait coulé et que le dessus soit doré et bouillonnant.",
+    "Salade|Vinaigrette moutarde, vinaigre, huile, sel. Assaisonner la salade au dernier moment et la servir à côté : son acidité équilibre la richesse du plat."
+  ],
+  tips: ["On garde la croûte du reblochon : elle fond, dore et porte une bonne partie du goût.", "Les crozets au sarrasin sont les plus courants ; ils contiennent aussi du blé, ce plat n'est donc pas sans gluten."]
+},
+{
+  id: "f17", name: "Lahmacun : galettes fines au bœuf épicé, salade d'oignon au sumac et citron", category: "fastfood", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base", "four"], prepTime: 30, cookTime: 15, difficulty: 2,
+  costPerPerson: 2.98, calories: 690, protein: 33,
+  skills: ["Pâte sans levure étalée très fine", "Garniture crue cuite sur la pâte", "Cuisson sur plaque très chaude"],
+  ingredients: [i("Farine de blé", 90), i("Huile d'olive", 20, "ml"), i("Bœuf haché 15 % MG", 100), i("Oignon", 0.25, "pièce"), i("Poivron rouge", 0.25, "pièce"), i("Tomate", 60), i("Concentré de tomate", 1, "càc"), i("Ail", 1, "gousse"), i("Paprika doux", 0.5, "càc"), i("Cumin moulu", 0.25, "càc"), i("Piment d'Espelette", 0.25, "càc"), i("Persil plat", 10), i("Oignon rouge", 0.25, "pièce"), i("Sumac", 0.5, "càc"), i("Citron", 0.5, "pièce")],
+  instructions: [
+    "Pâte|Mélanger la farine, une pincée de sel, la moitié de l'huile et {50 ml} d'eau tiède, pétrir 5 minutes jusqu'à une pâte souple et lisse. Couvrir et laisser reposer 15 minutes : le gluten se détend et la pâte s'étalera sans se rétracter.",
+    "Garniture|Hacher très finement l'oignon, le poivron, l'ail et la moitié du persil (ou les mixer quelques secondes), ajouter la tomate en petits dés, le concentré, les épices et du sel, puis la viande. Malaxer à la main jusqu'à une farce fine et homogène : elle cuira en même temps que la pâte.",
+    "Four|Préchauffer le four à 250 °C, ou au maximum, avec la plaque à l'intérieur : la plaque brûlante saisit le dessous de la pâte comme la sole d'un four à pain.",
+    "Étaler|Diviser la pâte en deux boules par personne et les étaler en disques très fins, d'à peine 2 mm, sur du papier cuisson. Répartir la farce en couche fine jusqu'aux bords, en appuyant avec le dos d'une cuillère.",
+    "Cuire|Glisser les galettes avec leur papier sur la plaque chaude et cuire 7 à 9 minutes : les bords dorent, la viande est cuite, mais la pâte doit rester souple.",
+    "Salade et service|Émincer l'oignon rouge très finement, le mélanger avec le sumac, le reste du persil et un peu de jus de citron. Garnir chaque lahmacun de salade, arroser de citron, rouler et manger avec les mains."
+  ],
+  tips: ["La viande se pose crue et en couche fine : trop épaisse, elle rend son eau et détrempe la pâte.", "Le lahmacun doit pouvoir se rouler : sorti trop tard, il devient un biscuit cassant."]
+},
+{
+  id: "m19", name: "Bricks au thon, œuf coulant, câpres et persil, salade citronnée", category: "mediterraneen", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 20, cookTime: 20, difficulty: 2,
+  costPerPerson: 3.05, calories: 620, protein: 30,
+  skills: ["Plier une feuille de brick", "Friture plate à la poêle", "Garder un jaune coulant"],
+  ingredients: [i("Feuilles de brick", 2, "pièce"), i("Thon au naturel (boîte)", 60), i("Œuf", 2, "pièce"), i("Pomme de terre", 80), i("Persil plat", 8), i("Câpres", 1, "càc"), i("Oignon", 0.1, "pièce"), i("Harissa", 0.25, "càc"), i("Citron", 0.5, "pièce"), i("Huile neutre", 40, "ml"), i("Salade verte", 50), i("Huile d'olive", 10, "ml")],
+  instructions: [
+    "Pomme de terre|Cuire la pomme de terre épluchée et coupée en morceaux 12 minutes à l'eau salée, l'égoutter et l'écraser à la fourchette.",
+    "Farce|Mélanger la purée avec le thon émietté, le persil ciselé, les câpres hachées, l'oignon très finement haché et la harissa. Poivrer, saler peu.",
+    "Garnir|Pour chaque brick : poser une feuille à plat et déposer la moitié de la farce sur une moitié de la feuille, en formant un nid. Casser un œuf au centre du nid.",
+    "Plier|Rabattre aussitôt l'autre moitié de la feuille pour former un demi-cercle, sans appuyer sur l'œuf, et glisser la brick dans la poêle sans attendre : au contact de l'œuf, la feuille ramollit vite.",
+    "Frire|Chauffer l'huile neutre à feu moyen-vif (un morceau de feuille doit grésiller). Cuire chaque brick 1 min 30 à 2 minutes par face en arrosant le dessus d'huile, jusqu'à ce qu'elle soit dorée : le blanc prend, le jaune reste coulant. Égoutter sur du papier absorbant.",
+    "Servir|Assaisonner la salade avec l'huile d'olive, une partie du jus de citron et du sel. Servir les bricks bien chaudes avec la salade et le reste du citron en quartiers."
+  ],
+  tips: ["Garnissez chaque brick juste avant de la cuire : une brick qui attend se détrempe et se déchire.", "Pour un jaune cuit, prolongez la cuisson à feu plus doux ; mais c'est le jaune coulant qui fait la brick tunisienne."]
+},
+{
+  id: "x19", name: "Gratin de ravioles du Dauphiné à la crème et au comté, salade verte", category: "express", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 5, cookTime: 15, difficulty: 1,
+  costPerPerson: 3.75, calories: 640, protein: 24,
+  skills: ["Cuire des pâtes fraîches directement au four", "Gratiner"],
+  ingredients: [i("Ravioles du Dauphiné", 140), i("Crème liquide 30 %", 60, "ml"), i("Comté", 25), i("Muscade", 0.1, "càc"), i("Ail", 0.5, "gousse"), i("Ciboulette", 3), i("Salade verte", 50), i("Vinaigre de cidre", 1, "càc"), i("Moutarde", 0.5, "càc"), i("Huile d'olive", 10, "ml")],
+  instructions: [
+    "Préchauffer|Préchauffer le four à 220 °C, en chaleur tournante ou grill ventilé. Frotter un plat à gratin avec la demi-gousse d'ail coupée.",
+    "Monter|Détacher les ravioles des plaques en petits groupes et les répartir en couches dans le plat. Elles se mettent crues : elles cuisent en quelques minutes dans la crème.",
+    "Crème|Assaisonner la crème de poivre, d'une pincée de sel et de muscade, la verser sur les ravioles et parsemer de comté râpé.",
+    "Gratiner|Enfourner 12 à 15 minutes, jusqu'à ce que la crème bouillonne et que le dessus soit doré par endroits.",
+    "Servir|Parsemer de ciboulette ciselée. Servir avec la salade assaisonnée d'une vinaigrette moutarde, vinaigre, huile."
+  ],
+  tips: ["Les ravioles du Dauphiné sont farcies au comté, au fromage blanc et au persil : salez à peine.", "Surgelées, elles se mettent dans le plat sans décongélation, avec 3 minutes de cuisson en plus."]
+},
+{
+  id: "e25", name: "Poulet yassa : poulet mariné au citron et à la moutarde, oignons fondants, riz blanc", category: "economique", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 20, cookTime: 50, difficulty: 1,
+  costPerPerson: 3.88, calories: 690, protein: 40,
+  skills: ["Marinade acide aux oignons", "Faire confire des oignons", "Dorer puis mijoter une volaille"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Oignon", 1.5, "pièce"), i("Citron", 1, "pièce"), i("Moutarde", 2, "càc"), i("Ail", 2, "gousse"), i("Bouillon de volaille (cube)", 0.25, "pièce"), i("Piment d'Espelette", 0.25, "càc"), i("Laurier", 1, "feuille"), i("Olives vertes", 20), i("Huile neutre", 20, "ml"), i("Riz basmati", 70)],
+  instructions: [
+    "Mariner|Émincer les oignons en demi-rondelles. Dans un saladier, mélanger le jus du citron, la moutarde, l'ail écrasé, le piment, la moitié de l'huile, du sel et du poivre. Ajouter le poulet et les oignons, bien enrober et laisser mariner au moins 1 heure au frais, idéalement une nuit.",
+    "Dorer le poulet|Sortir le poulet de la marinade et l'égoutter. Le faire dorer côté peau 8 minutes dans une cocotte avec le reste d'huile, puis 3 minutes de l'autre côté. Réserver.",
+    "Oignons|Égoutter les oignons en gardant le jus de marinade et les faire fondre dans la cocotte 15 minutes à feu moyen en remuant : ils doivent devenir dorés et confits. C'est le cœur du yassa.",
+    "Mijoter|Verser le jus de marinade, le bouillon émietté dans {100 ml} d'eau et le laurier. Remettre le poulet, couvrir et laisser mijoter 25 minutes à feu doux. Ajouter les olives les 5 dernières minutes.",
+    "Riz|Pendant ce temps, cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes à feu très doux, puis 5 minutes de repos.",
+    "Servir|Goûter la sauce : elle doit être acidulée et légèrement piquante. Rectifier avec un trait de citron ou une pointe de moutarde. Servir le poulet et les oignons sur le riz."
+  ],
+  tips: ["La quantité d'oignons surprend : ils réduisent de moitié et forment la sauce. N'en mettez pas moins.", "Une nuit de marinade change le plat : le citron attendrit le poulet et les oignons s'imprègnent de moutarde."]
+},
+{
+  id: "s18", name: "Moqueca : poisson blanc mijoté au lait de coco, poivron, tomate et citron vert, riz blanc", category: "sain", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 15, cookTime: 25, difficulty: 1,
+  costPerPerson: 5.28, calories: 600, protein: 33,
+  skills: ["Mariner un poisson au citron vert", "Pocher un poisson dans sa sauce", "Équilibrer acidité et lait de coco"],
+  ingredients: [i("Filet de colin", 150), i("Citron vert", 1, "pièce"), i("Ail", 1, "gousse"), i("Oignon", 0.5, "pièce"), i("Poivron rouge", 0.5, "pièce"), i("Tomate", 100), i("Lait de coco", 100, "ml"), i("Paprika doux", 1, "càc"), i("Piment d'Espelette", 0.25, "càc"), i("Coriandre fraîche", 5), i("Huile d'olive", 15, "ml"), i("Riz basmati", 65)],
+  instructions: [
+    "Mariner|Couper le poisson en gros morceaux de 4 cm, les mélanger avec le jus d'un demi-citron vert, l'ail écrasé, du sel et du poivre. Laisser 15 minutes au frais, pas plus : l'acidité commence à « cuire » la chair.",
+    "Riz|Cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes à feu très doux, puis 5 minutes de repos.",
+    "Base|Dans une sauteuse, faire revenir l'oignon et le poivron émincés dans l'huile 6 minutes à feu moyen. Ajouter le paprika et le piment 30 secondes, puis la tomate en dés, et cuire 5 minutes.",
+    "Mijoter|Verser le lait de coco, saler et porter à frémissement. Poser les morceaux de poisson dans la sauce avec leur marinade, couvrir et cuire 6 à 8 minutes à feu doux sans remuer : le poisson est cuit quand il se détache en lamelles.",
+    "Finir|Arroser du reste de jus de citron vert et parsemer de coriandre. Servir avec le riz."
+  ],
+  tips: ["La moqueca de Bahia se cuisine à l'huile de palme rouge (dendê), qui lui donne sa couleur ; le paprika la remplace ici.", "Une fois le poisson ajouté, ne remuez plus : secouez simplement la sauteuse pour que les morceaux restent entiers."]
+},
+{
+  id: "s19", name: "Khao man gai : poulet poché, riz cuit dans son bouillon, sauce gingembre-soja", category: "sain", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 15, cookTime: 50, difficulty: 2,
+  costPerPerson: 3.78, calories: 680, protein: 40,
+  skills: ["Pocher une volaille à petits frémissements", "Riz cuit au bouillon", "Sauce crue gingembre-ail"],
+  ingredients: [i("Cuisse de poulet", 1, "pièce"), i("Riz jasmin", 75), i("Gingembre frais", 20), i("Ail", 3, "gousse"), i("Oignon vert", 1, "pièce"), i("Sauce soja", 15, "ml"), i("Vinaigre de riz", 1, "càc"), i("Miel", 0.5, "càc"), i("Piment d'Espelette", 0.25, "càc"), i("Concombre", 80), i("Coriandre fraîche", 5), i("Huile neutre", 10, "ml")],
+  instructions: [
+    "Pocher le poulet|Mettre la cuisse dans une casserole avec la moitié du gingembre en tranches, 1 gousse d'ail écrasée, le vert de l'oignon et une cuillère à café de sel. Couvrir d'eau froide (environ {500 ml}), porter à frémissement, écumer, puis cuire 30 à 35 minutes à tout petits frémissements : un bouillon qui bout durcit la viande.",
+    "Raffermir|Sortir le poulet et le plonger 2 minutes dans de l'eau glacée : la peau se raffermit et devient soyeuse. Garder le bouillon.",
+    "Riz au bouillon|Rincer le riz. Faire revenir 1 gousse d'ail hachée et la moitié du gingembre restant, râpé, dans l'huile 1 minute, ajouter le riz 1 minute, puis 1,3 fois son volume de bouillon. Couvrir et cuire 12 minutes à feu très doux, puis 5 minutes hors du feu.",
+    "Sauce|Mélanger la sauce soja, le vinaigre de riz, le miel, le reste du gingembre râpé, la dernière gousse d'ail râpée, le piment et le blanc d'oignon ciselé.",
+    "Servir|Désosser la cuisse et la trancher. Servir sur le riz avec le concombre en rondelles et la coriandre, la sauce à part et un bol de bouillon chaud salé."
+  ],
+  tips: ["Le riz cuit dans le bouillon de poulet est le cœur du plat : il prend tout le goût sans ajout de matière grasse.", "Le bouillon restant se garde 3 jours au frais et sert de base à une soupe."]
+},
+{
+  id: "p19", name: "Bibimbap au bœuf, légumes sautés, œuf au plat et sauce gochujang", category: "proteine", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 25, cookTime: 25, difficulty: 2,
+  costPerPerson: 4.45, calories: 780, protein: 41,
+  skills: ["Cuire chaque légume séparément", "Riz croustillant au fond de la poêle", "Assaisonnement coréen"],
+  ingredients: [i("Riz rond", 75), i("Bœuf haché 15 % MG", 130), i("Épinards frais", 60), i("Carotte", 60), i("Courgette", 80), i("Pousses de soja", 50), i("Œuf", 1, "pièce"), i("Gochujang", 1, "càs"), i("Sauce soja", 15, "ml"), i("Miel", 1, "càc"), i("Vinaigre de riz", 1, "càc"), i("Ail", 2, "gousse"), i("Huile de sésame", 10, "ml"), i("Graines de sésame", 5), i("Huile neutre", 20, "ml")],
+  instructions: [
+    "Riz|Rincer le riz jusqu'à ce que l'eau soit presque claire et le cuire avec 1,2 fois son volume d'eau, couvert, 15 minutes à feu très doux, puis 10 minutes de repos.",
+    "Légumes|Couper la carotte et la courgette en fins bâtonnets. Dans une poêle avec un filet d'huile neutre, sauter séparément la carotte 3 minutes, la courgette 2 minutes, les pousses de soja 1 minute, puis les épinards jusqu'à ce qu'ils tombent. Saler chaque légume, ajouter une goutte d'huile de sésame et les garder à part.",
+    "Bœuf|Dans la même poêle bien chaude, saisir le bœuf haché en l'émiettant 4 minutes. Ajouter 1 gousse d'ail hachée, la sauce soja et la moitié du miel, et cuire 1 minute jusqu'à ce que la viande soit laquée.",
+    "Sauce|Mélanger le gochujang, le reste du miel, le vinaigre de riz, le reste d'huile de sésame, l'autre gousse d'ail râpée et une cuillère à soupe d'eau.",
+    "Riz croustillant|Chauffer un filet d'huile neutre dans une poêle, tasser le riz cuit en une couche et le laisser 5 à 6 minutes à feu moyen sans y toucher : une croûte dorée se forme au fond. Le répartir dans les bols, croûte vers le haut.",
+    "Œuf et montage|Cuire l'œuf au plat, jaune coulant. Disposer légumes et bœuf en secteurs sur le riz, l'œuf au centre, et parsemer de sésame. Servir avec la sauce : chacun mélange tout dans son bol."
+  ],
+  tips: ["Le gochujang est une pâte de piment fermentée. La plupart contiennent du blé, et certaines un peu d'alcool comme conservateur : pour un repas halal, choisissez un pot certifié ou lisez l'étiquette.", "Cuire chaque légume à part paraît long, mais c'est ce qui garde couleurs et textures distinctes dans le bol."]
+},
+{
+  id: "p20", name: "Bœuf Stroganoff aux champignons, crème et paprika, tagliatelles au beurre", category: "proteine", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 10, cookTime: 15, difficulty: 1,
+  costPerPerson: 5.1, calories: 760, protein: 46,
+  skills: ["Saisir une viande en lanières", "Sauce crème déglacée", "Cuisson flash pour une viande rosée"],
+  ingredients: [i("Bœuf à sauter", 150), i("Champignons de Paris", 120), i("Oignon", 0.5, "pièce"), i("Crème fraîche épaisse", 50), i("Moutarde", 1, "càc"), i("Paprika doux", 1, "càc"), i("Fond de veau (déshydraté)", 0.5, "càc"), i("Beurre", 15), i("Huile neutre", 10, "ml"), i("Tagliatelles", 90), i("Persil plat", 5)],
+  instructions: [
+    "Tailler|Couper le bœuf en lanières de 1 cm d'épaisseur contre les fibres, les éponger et les saler. Émincer l'oignon, couper les champignons en lamelles. Dissoudre le fond de veau dans {80 ml} d'eau chaude.",
+    "Pâtes|Cuire les tagliatelles dans une grande eau salée selon le temps du paquet, les égoutter et les mélanger avec un tiers du beurre.",
+    "Saisir le bœuf|Chauffer l'huile dans une grande poêle à feu vif et saisir la viande en une seule couche, 1 minute par face : elle doit dorer dehors et rester rosée. Réserver sur une assiette.",
+    "Champignons|Baisser à feu moyen, ajouter le reste du beurre et l'oignon 4 minutes, puis les champignons 5 minutes, jusqu'à ce qu'ils aient rendu leur eau et doré. Ajouter le paprika 30 secondes.",
+    "Sauce|Verser le fond en grattant les sucs, réduire 2 minutes, puis incorporer la crème et la moutarde. Laisser frémir 1 minute.",
+    "Finir|Remettre le bœuf et son jus 1 minute seulement, juste pour le réchauffer. Parsemer de persil et servir sur les tagliatelles."
+  ],
+  tips: ["Le bœuf ne cuit presque pas dans la sauce : remis trop tôt, il devient caoutchouteux. Tout se joue dans la saisie.", "La crème fraîche épaisse supporte l'ébullition sans trancher, contrairement à la crème légère."]
+},
+{
+  id: "p21", name: "Carbonade flamande : bœuf mijoté à la bière et au pain d'épices, pommes de terre vapeur", category: "proteine", course: "plat",
+  diet: [T.SP], equipments: ["base"], prepTime: 25, cookTime: 150, difficulty: 1,
+  costPerPerson: 5.15, calories: 780, protein: 46,
+  skills: ["Saisir une viande à braiser", "Caraméliser des oignons", "Lier une sauce au pain d'épices"],
+  ingredients: [i("Paleron de bœuf", 200), i("Oignon", 1, "pièce"), i("Bière brune", 150, "ml"), i("Pain d'épices", 1, "tranche"), i("Moutarde", 1, "càc"), i("Sucre", 1, "càc"), i("Vinaigre de cidre", 1, "càc"), i("Farine de blé", 8), i("Fond de veau (déshydraté)", 0.5, "càc"), i("Thym", 0.5, "càc"), i("Laurier", 1, "feuille"), i("Beurre", 15), i("Huile neutre", 10, "ml"), i("Pomme de terre", 250), i("Persil plat", 5)],
+  instructions: [
+    "Saisir|Couper le paleron en cubes de 5 cm, les éponger et les saler. Dans une cocotte, les faire dorer en plusieurs fois dans l'huile et la moitié du beurre, 2 minutes par face, sans surcharger. Réserver.",
+    "Oignons|Baisser le feu, ajouter le reste du beurre et les oignons émincés, cuire 10 minutes en grattant le fond. Ajouter le sucre et cuire encore 5 minutes : les oignons doivent être bruns et caramélisés.",
+    "Singer et mouiller|Remettre la viande, saupoudrer de farine et remuer 1 minute. Verser la bière et porter à ébullition en grattant les sucs, puis ajouter le fond dissous dans {100 ml} d'eau, le thym, le laurier et le vinaigre.",
+    "Pain d'épices|Tartiner le pain d'épices de moutarde et le poser sur la viande, moutarde vers le bas. Il fond pendant la cuisson et lie la sauce.",
+    "Mijoter|Couvrir et laisser frémir 2 h 30 à feu très doux (ou au four à 150 °C), en remuant de temps en temps. La viande doit se couper à la cuillère et la sauce être épaisse et brillante.",
+    "Pommes de terre|30 minutes avant la fin, cuire les pommes de terre épluchées 20 minutes à la vapeur ou à l'eau salée. Servir avec la carbonade et le persil ciselé."
+  ],
+  tips: ["Une bière brune ou d'abbaye donne le goût caramélisé typique ; une blonde rend la sauce amère.", "Le sucre et le vinaigre équilibrent l'amertume de la bière : goûtez en fin de cuisson et ajustez."]
+},
+{
+  id: "f18", name: "Gyozas au poulet et au chou, cuits poêle puis vapeur, sauce vinaigre-soja", category: "fastfood", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 35, cookTime: 10, difficulty: 2,
+  costPerPerson: 3.28, calories: 560, protein: 30,
+  skills: ["Farce de raviolis", "Plier en plis", "Cuisson poêle puis vapeur"],
+  ingredients: [i("Feuilles à gyoza", 10, "pièce"), i("Haut de cuisse de poulet désossé", 110), i("Chou blanc", 70), i("Oignon vert", 1, "pièce"), i("Gingembre frais", 5), i("Ail", 1, "gousse"), i("Sauce soja", 25, "ml"), i("Huile de sésame", 5, "ml"), i("Fécule de maïs", 3), i("Vinaigre de riz", 1, "càs"), i("Huile neutre", 10, "ml"), i("Concombre", 80), i("Graines de sésame", 3)],
+  instructions: [
+    "Chou|Hacher le chou très finement, le mélanger avec une pincée de sel et le laisser 10 minutes, puis le presser à pleines mains pour retirer son eau : une farce humide détrempe la pâte.",
+    "Farce|Hacher le poulet au couteau (ou le mixer brièvement). Le mélanger avec le chou pressé, l'oignon vert ciselé, le gingembre et l'ail râpés, la moitié de la sauce soja, l'huile de sésame et la fécule. Malaxer 1 minute : la farce devient collante et se tiendra à la cuisson.",
+    "Plier|Poser une cuillère à café de farce au centre d'une feuille, mouiller le bord au doigt, plier en deux et pincer en formant 4 ou 5 plis sur un seul côté. Poser les gyozas debout sur une assiette farinée, base bien à plat.",
+    "Cuire|Chauffer l'huile neutre dans une poêle antiadhésive avec couvercle. Poser les gyozas sur leur base et les dorer 2 minutes. Verser {50 ml} d'eau, couvrir aussitôt et cuire 5 à 6 minutes à la vapeur. Retirer le couvercle et laisser l'eau s'évaporer : le dessous redevient croustillant.",
+    "Sauce et service|Mélanger le reste de sauce soja avec le vinaigre de riz. Servir les gyozas côté doré vers le haut, avec le concombre en fines rondelles parsemé de sésame."
+  ],
+  tips: ["Les plis ne sont pas que décoratifs : ils donnent au gyoza une base plate qui dore et une forme qui tient debout.", "Crus, les gyozas se congèlent à plat sur une plaque, puis en sachet ; ils se cuisent sans décongélation, avec 2 minutes de vapeur en plus."]
+},
+{
+  id: "s20", name: "Palak paneer : épinards épicés et paneer doré, riz basmati", category: "sain", course: "plat",
+  diet: [T.SP, T.H, T.SG, T.VG], equipments: ["base", "mixeur"], prepTime: 15, cookTime: 25, difficulty: 1,
+  costPerPerson: 4.46, calories: 620, protein: 26,
+  skills: ["Blanchir et rafraîchir des épinards", "Tempérer des épices entières", "Dorer un fromage qui ne fond pas"],
+  ingredients: [i("Paneer", 100), i("Épinards frais", 200), i("Oignon", 0.5, "pièce"), i("Tomate", 80), i("Ail", 2, "gousse"), i("Gingembre frais", 8), i("Graines de cumin", 0.5, "càc"), i("Garam masala", 1, "càc"), i("Curcuma", 0.25, "càc"), i("Piment d'Espelette", 0.25, "càc"), i("Crème liquide 30 %", 20, "ml"), i("Huile neutre", 15, "ml"), i("Riz basmati", 65)],
+  instructions: [
+    "Blanchir les épinards|Plonger les épinards 1 minute dans l'eau bouillante, puis aussitôt dans de l'eau glacée : ce choc fixe la chlorophylle et garde la sauce bien verte. Égoutter et presser légèrement.",
+    "Riz|Cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes à feu très doux, puis 5 minutes de repos.",
+    "Paneer|Couper le paneer en cubes de 2 cm et les dorer 4 minutes sur toutes les faces dans la moitié de l'huile. Réserver. Le paneer ne fond pas : il dore comme du tofu.",
+    "Base|Dans la même poêle, chauffer le reste d'huile avec les graines de cumin 30 secondes, ajouter l'oignon haché 6 minutes, puis l'ail et le gingembre râpés 1 minute, la tomate en dés, le curcuma, le garam masala et le piment. Cuire 5 minutes.",
+    "Mixer|Mixer les épinards avec la base et {50 ml} d'eau jusqu'à une purée lisse, la remettre dans la poêle et chauffer 3 minutes. Saler.",
+    "Finir|Ajouter la crème et le paneer, mijoter 2 minutes à feu doux. Servir avec le riz."
+  ],
+  tips: ["Les épinards ne doivent pas cuire longtemps dans la sauce : au-delà de quelques minutes, ils virent au kaki.", "Le paneer se trouve au rayon frais des épiceries indiennes et de certaines grandes surfaces ; l'halloumi le remplace bien, en salant moins."]
+},
+{
+  id: "m20", name: "Gözleme épinards-feta : galettes turques farcies à la poêle, yaourt à la menthe", category: "mediterraneen", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 30, cookTime: 15, difficulty: 2,
+  costPerPerson: 2.64, calories: 710, protein: 27,
+  skills: ["Pâte sans levure étalée très fine", "Farce de légumes bien pressée", "Cuisson à sec à la poêle"],
+  ingredients: [i("Farine de blé", 100), i("Huile d'olive", 15, "ml"), i("Épinards frais", 100), i("Feta", 60), i("Oignon", 0.25, "pièce"), i("Piment d'Espelette", 0.25, "càc"), i("Beurre", 10), i("Yaourt grec", 60), i("Menthe fraîche", 3), i("Ail", 0.5, "gousse")],
+  instructions: [
+    "Pâte|Mélanger la farine, une pincée de sel, la moitié de l'huile et {55 ml} d'eau tiède, pétrir 5 minutes jusqu'à une pâte souple qui ne colle plus. Couvrir et laisser reposer 20 minutes.",
+    "Farce|Faire tomber les épinards 2 minutes dans une poêle avec le reste d'huile et l'oignon finement haché, laisser tiédir puis presser pour retirer l'eau. Mélanger avec la feta émiettée et le piment.",
+    "Étaler|Étaler la pâte en un grand rectangle très fin, presque transparent, sur un plan fariné. Répartir la farce sur le tiers central, rabattre les côtés pour former un rectangle fermé et souder les bords en appuyant.",
+    "Cuire|Cuire à sec dans une grande poêle à feu moyen, 3 à 4 minutes par face, en badigeonnant de beurre fondu après chaque retournement : la pâte gonfle par endroits et se tache de doré.",
+    "Sauce et service|Mélanger le yaourt avec la menthe ciselée, l'ail râpé et une pincée de sel. Couper la gözleme en parts et servir chaud avec la sauce."
+  ],
+  tips: ["La pâte doit être très fine : c'est le contraste entre l'extérieur croustillant et la farce fondante qui fait la gözleme.", "Sans levure, la pâte se prépare au dernier moment ; elle se garde aussi 24 heures au frais, filmée."]
+},
+{
+  id: "m21", name: "Mücver : galettes de courgette à la feta et à l'aneth, sauce yaourt à l'ail, pita", category: "mediterraneen", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 20, cookTime: 15, difficulty: 1,
+  costPerPerson: 3.61, calories: 590, protein: 24,
+  skills: ["Dégorger et presser un légume râpé", "Galettes poêlées qui se tiennent", "Sauce yaourt à l'ail"],
+  ingredients: [i("Courgette", 250), i("Feta", 50), i("Œuf", 1, "pièce"), i("Farine de blé", 30), i("Oignon vert", 1, "pièce"), i("Aneth", 5), i("Menthe fraîche", 3), i("Huile d'olive", 25, "ml"), i("Yaourt grec", 80), i("Ail", 0.5, "gousse"), i("Citron", 0.25, "pièce"), i("Pita", 1, "pièce")],
+  instructions: [
+    "Dégorger|Râper les courgettes à gros trous, les mélanger avec une demi-cuillère à café de sel et les laisser 10 minutes dans une passoire. Les presser ensuite très fort dans un torchon propre : il doit sortir un grand verre d'eau. C'est cette étape qui décide si les galettes tiennent.",
+    "Appareil|Mélanger les courgettes pressées avec l'œuf battu, la farine, la feta émiettée, l'oignon vert ciselé, l'aneth et la menthe hachés. Poivrer sans resaler : la feta l'est assez.",
+    "Cuire|Chauffer l'huile dans une poêle à feu moyen. Déposer des cuillerées à soupe bombées d'appareil et les aplatir en galettes de 1 cm. Cuire 3 à 4 minutes par face sans les bouger, jusqu'à ce qu'elles soient bien dorées. Égoutter sur du papier absorbant.",
+    "Sauce|Mélanger le yaourt avec l'ail râpé, le jus de citron et une pincée de sel.",
+    "Servir|Servir les galettes chaudes avec la sauce et la pita réchauffée."
+  ],
+  tips: ["Trop humide, l'appareil s'étale et les galettes cassent au retournement : pressez encore les courgettes plutôt que d'ajouter de la farine.", "Une recette d'été, quand les courgettes sont fermes et bon marché."]
+},
+{
+  id: "x20", name: "Çılbır : œufs pochés sur yaourt à l'ail, beurre au paprika et pain grillé", category: "express", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 5, cookTime: 10, difficulty: 2,
+  costPerPerson: 2.27, calories: 520, protein: 27,
+  skills: ["Pocher un œuf", "Beurre aux épices hors du feu", "Contraste chaud-froid"],
+  ingredients: [i("Œuf", 2, "pièce"), i("Yaourt grec", 120), i("Ail", 0.5, "gousse"), i("Beurre", 15), i("Paprika doux", 0.5, "càc"), i("Piment d'Espelette", 0.25, "càc"), i("Aneth", 3), i("Vinaigre de vin blanc", 1, "càs"), i("Pain de campagne", 2, "tranche")],
+  instructions: [
+    "Yaourt|Sortir le yaourt du réfrigérateur dès le début : il doit être à température ambiante. Le mélanger avec l'ail râpé et une pincée de sel, puis l'étaler dans une assiette creuse.",
+    "Pocher|Porter une casserole d'eau à frémissement avec le vinaigre, sans sel. Casser chaque œuf dans une petite tasse, créer un léger tourbillon dans l'eau et y glisser l'œuf. Cuire 3 minutes : le blanc est pris, le jaune coulant. Égoutter à l'écumoire sur du papier absorbant.",
+    "Beurre pimenté|Faire fondre le beurre à feu doux jusqu'à ce qu'il mousse, couper le feu et ajouter le paprika et le piment : il devient rouge orangé. Hors du feu, les épices ne brûlent pas.",
+    "Griller|Faire griller le pain.",
+    "Servir|Poser les œufs sur le yaourt, arroser de beurre pimenté et parsemer d'aneth. Saucer avec le pain."
+  ],
+  tips: ["Des œufs très frais se pochent bien mieux : le blanc reste groupé autour du jaune au lieu de s'effilocher.", "Le piment d'Alep (pul biber) est l'épice d'origine ; paprika et piment d'Espelette en donnent une version proche."]
+},
+{
+  id: "x21", name: "Huevos rancheros : œufs au plat sur tortillas, sauce tomate pimentée, haricots noirs et avocat", category: "express", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG, T.VG], equipments: ["base"], prepTime: 5, cookTime: 15, difficulty: 1,
+  costPerPerson: 3.18, calories: 640, protein: 26,
+  skills: ["Sauce tomate minute", "Réchauffer des tortillas de maïs", "Œuf au plat jaune coulant"],
+  ingredients: [i("Tortilla de maïs", 2, "pièce"), i("Œuf", 2, "pièce"), i("Haricots noirs (boîte)", 100), i("Tomates concassées", 150), i("Oignon", 0.25, "pièce"), i("Ail", 1, "gousse"), i("Cumin moulu", 0.5, "càc"), i("Piment d'Espelette", 0.25, "càc"), i("Avocat", 0.5, "pièce"), i("Citron vert", 0.5, "pièce"), i("Coriandre fraîche", 5), i("Huile neutre", 15, "ml")],
+  instructions: [
+    "Sauce ranchera|Faire revenir l'oignon haché dans la moitié de l'huile 4 minutes, ajouter l'ail et le cumin 30 secondes, puis les tomates et le piment. Saler et laisser mijoter 8 minutes, jusqu'à ce que la sauce épaississe.",
+    "Haricots|Chauffer les haricots rincés avec 2 cuillères à soupe d'eau et une pincée de sel, puis les écraser grossièrement à la fourchette.",
+    "Tortillas|Chauffer les tortillas 30 secondes par face dans une poêle sèche : elles deviennent souples et parfumées. Les garder au chaud dans un torchon.",
+    "Œufs|Dans la même poêle, cuire les œufs au plat dans le reste d'huile, 3 minutes à feu moyen, jaune coulant.",
+    "Servir|Tartiner chaque tortilla de haricots, poser un œuf dessus et napper de sauce. Ajouter l'avocat en tranches arrosé de citron vert et la coriandre."
+  ],
+  tips: ["Faites la sauce en double : elle se garde 4 jours, et le lendemain les œufs se cuisent directement dedans.", "Si le repas doit être sans gluten, vérifiez que les tortillas sont 100 % maïs : certaines contiennent de la farine de blé."]
+}
+);
+
 /* ---------- ENTRÉES ---------- */
 RECIPES.push(
 {
@@ -2427,6 +2695,53 @@ RECIPES.push(
 }
 );
 
+RECIPES.push(
+{
+  id: "a08", name: "Muhammara : crème de poivrons rôtis aux noix et à la mélasse de grenade, pita", category: "vegan", course: "entree",
+  diet: [T.SP, T.H, T.SL, T.VG, T.VN], equipments: ["four", "mixeur"], prepTime: 15, cookTime: 25, difficulty: 1,
+  costPerPerson: 2.06, calories: 330, protein: 7,
+  skills: ["Rôtir et peler des poivrons", "Torréfier des fruits secs", "Tartinade mixée à texture"],
+  ingredients: [i("Poivron rouge", 0.75, "pièce"), i("Noix", 25), i("Chapelure", 10), i("Mélasse de grenade", 1, "càc"), i("Cumin moulu", 0.25, "càc"), i("Piment d'Espelette", 0.25, "càc"), i("Ail", 0.5, "gousse"), i("Citron", 0.25, "pièce"), i("Huile d'olive", 15, "ml"), i("Pita", 1, "pièce")],
+  instructions: [
+    "Rôtir les poivrons|Préchauffer le four à 230 °C. Rôtir les poivrons entiers 25 minutes en les retournant à mi-cuisson, jusqu'à ce que la peau soit noircie et cloquée. Les enfermer 10 minutes dans un saladier couvert : la vapeur décolle la peau.",
+    "Peler|Retirer la peau, les graines et le pédoncule, sans rincer les poivrons : on perdrait leur jus et leur goût fumé.",
+    "Torréfier|Faire griller les noix 3 minutes dans une poêle sèche en remuant, jusqu'à ce qu'elles sentent bon.",
+    "Mixer|Mixer les poivrons avec les noix (en garder quelques-unes pour le décor), la chapelure, la mélasse de grenade, le cumin, le piment, l'ail, le jus de citron, la moitié de l'huile et du sel. La texture doit rester légèrement granuleuse.",
+    "Servir|Étaler dans une assiette creuse, tracer un sillon à la cuillère, arroser du reste d'huile et parsemer des noix réservées. Servir avec la pita grillée en triangles."
+  ],
+  tips: ["La mélasse de grenade apporte l'acidité sucrée qui fait la muhammara ; un trait de vinaigre balsamique et une pointe de sucre s'en approchent.", "Elle se garde 4 jours au frais et gagne en goût après une nuit."]
+},
+{
+  id: "a09", name: "Rillettes de sardines au citron et à la ciboulette, tartines grillées", category: "economique", course: "entree",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 10, cookTime: 3, difficulty: 1,
+  costPerPerson: 1.75, calories: 330, protein: 17,
+  skills: ["Tartinade de poisson en conserve", "Équilibrer gras et acidité"],
+  ingredients: [i("Sardines (boîte)", 60), i("Fromage blanc", 25), i("Citron", 0.25, "pièce"), i("Échalote", 0.25, "pièce"), i("Ciboulette", 3), i("Piment d'Espelette", 0.1, "càc"), i("Pain de campagne", 2, "tranche")],
+  instructions: [
+    "Égoutter|Égoutter les sardines et retirer l'arête centrale si elle est grosse : les petites arêtes se mangent et sont riches en calcium.",
+    "Écraser|Écraser les sardines à la fourchette avec le fromage blanc, le zeste et le jus du citron, l'échalote très finement hachée, la ciboulette ciselée et le piment. Poivrer, goûter avant de saler.",
+    "Reposer|Si possible, laisser 15 minutes au frais : les saveurs se mélangent.",
+    "Servir|Griller les tranches de pain et les servir avec les rillettes, ou en tartines déjà garnies."
+  ],
+  tips: ["Des sardines à l'huile d'olive donnent des rillettes plus fondantes : gardez une cuillère de leur huile dans le mélange.", "Le même principe marche avec du maquereau ou du thon en conserve."]
+},
+{
+  id: "a10", name: "Œufs cocotte aux champignons et à la crème, mouillettes", category: "economique", course: "entree",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 10, cookTime: 15, difficulty: 1,
+  costPerPerson: 1.2, calories: 330, protein: 14,
+  skills: ["Cuisson au bain-marie", "Champignons sautés à sec"],
+  ingredients: [i("Œuf", 1, "pièce"), i("Crème fraîche épaisse", 25), i("Champignons de Paris", 50), i("Échalote", 0.25, "pièce"), i("Beurre", 5), i("Ciboulette", 2), i("Muscade", 0.1, "càc"), i("Pain de campagne", 1, "tranche")],
+  instructions: [
+    "Champignons|Préchauffer le four à 180 °C et faire chauffer de l'eau. Faire revenir l'échalote ciselée et les champignons en petits dés dans le beurre 5 minutes, jusqu'à ce que leur eau se soit évaporée. Saler.",
+    "Garnir|Beurrer un ramequin par personne, y mettre les champignons et la moitié de la crème. Casser l'œuf par-dessus sans crever le jaune, ajouter le reste de crème autour du jaune, saler le blanc, poivrer et râper une pointe de muscade.",
+    "Bain-marie|Poser les ramequins dans un plat, verser de l'eau chaude jusqu'à mi-hauteur et enfourner 10 à 12 minutes : le blanc doit être pris et le jaune encore tremblotant.",
+    "Mouillettes|Pendant ce temps, griller le pain et le couper en bâtonnets.",
+    "Servir|Parsemer de ciboulette et servir aussitôt avec les mouillettes."
+  ],
+  tips: ["Le bain-marie cuit l'œuf en douceur : sans lui, le blanc durcit sur les bords avant que le centre soit pris.", "Sortez les ramequins une minute avant la cuisson idéale : ils continuent de cuire hors du four."]
+}
+);
+
 /* ---------- PETIT-DÉJEUNER ---------- */
 RECIPES.push(
 {
@@ -2502,6 +2817,23 @@ RECIPES.push(
     "Refroidir|Laisser 10 minutes dans le moule puis démouler sur une grille. Il se tranche mieux complètement refroidi."
   ],
   tips: ["Les bananes noires dont personne ne veut sont les meilleures pour cette recette ; elles se congèlent épluchées en attendant.", "Il se garde 4 jours emballé et se congèle en tranches, à griller directement le matin."]
+}
+);
+
+RECIPES.push(
+{
+  id: "b06", name: "Dutch baby : pancake soufflé au four, citron et fruits rouges", category: "economique", course: "petit-dejeuner",
+  diet: [T.SP, T.H, T.VG], equipments: ["four"], prepTime: 5, cookTime: 20, difficulty: 1,
+  costPerPerson: 1.27, calories: 420, protein: 15,
+  skills: ["Pâte soufflée au four", "Choc thermique plat brûlant"],
+  ingredients: [i("Œuf", 1.5, "pièce"), i("Farine de blé", 35), i("Lait", 90, "ml"), i("Sucre", 2, "càc"), i("Beurre", 12), i("Citron", 0.25, "pièce"), i("Fruits rouges surgelés", 50)],
+  instructions: [
+    "Four|Préchauffer le four à 220 °C avec à l'intérieur une poêle allant au four ou un plat à gratin (environ 20 cm pour deux personnes) : il doit être brûlant.",
+    "Pâte|Fouetter vivement ou mixer les œufs, la farine, le lait, la moitié du sucre et une pincée de sel jusqu'à une pâte lisse et mousseuse. Elle doit être à température ambiante.",
+    "Cuire|Sortir le plat chaud, y faire fondre le beurre en le faisant tourner, verser aussitôt la pâte et enfourner 18 à 20 minutes sans ouvrir la porte : le pancake gonfle de façon spectaculaire et les bords montent en dorant.",
+    "Servir|Il retombe en quelques minutes, c'est normal. Servir immédiatement avec le jus de citron, le reste du sucre et les fruits rouges décongelés."
+  ],
+  tips: ["C'est le choc entre le plat brûlant et une pâte riche en œufs qui crée la vapeur et fait gonfler le pancake : dans un plat froid, on obtient une crêpe épaisse.", "Version salée : sans sucre, avec du fromage râpé, du jambon de dinde et des herbes."]
 }
 );
 
@@ -2646,6 +2978,55 @@ RECIPES.push(
 }
 );
 
+RECIPES.push(
+{
+  id: "d10", name: "Galette des rois à la frangipane", category: "economique", course: "dessert",
+  diet: [T.SP, T.H, T.VG], equipments: ["four"], prepTime: 25, cookTime: 35, difficulty: 2,
+  costPerPerson: 0.9, calories: 480, protein: 8,
+  skills: ["Crème d'amande", "Souder et chiqueter une pâte feuilletée", "Dorer et rayer"],
+  ingredients: [i("Pâte feuilletée", 0.25, "pièce"), i("Poudre d'amande", 15), i("Beurre", 12), i("Sucre", 12), i("Œuf", 0.35, "pièce")],
+  instructions: [
+    "Crème d'amande|Travailler le beurre mou avec le sucre à la spatule jusqu'à une pommade, ajouter la poudre d'amande puis l'œuf battu, en gardant un peu d'œuf pour la dorure. Mélanger sans fouetter : trop d'air fait gonfler la crème, qui déborde à la cuisson.",
+    "Monter|Les quantités donnent deux rouleaux de pâte pour 8 parts. Poser un rouleau sur une plaque couverte de papier cuisson, étaler la crème au centre en laissant 3 cm de bord libre et cacher la fève près du bord, jamais au centre où le couteau tomberait dessus.",
+    "Souder|Mouiller le bord libre au pinceau, couvrir du second rouleau, chasser l'air et appuyer fermement pour souder. Rayer le dessus en rosace du dos d'un couteau et chiqueter le bord. Réserver 30 minutes au frais : une pâte froide gonfle mieux et ne se rétracte pas.",
+    "Dorer et cuire|Préchauffer le four à 200 °C. Dorer le dessus avec l'œuf réservé, percer un petit trou au centre pour laisser sortir la vapeur et enfourner 30 à 35 minutes, jusqu'à ce que la galette soit bien dorée, dessous compris.",
+    "Servir|Servir tiède. Le plus jeune se glisse sous la table et désigne à qui va chaque part."
+  ],
+  tips: ["Une galette cuit plus longtemps qu'on ne le croit : pâle, elle est encore pâteuse dessous. Soulevez-la pour vérifier.", "Un sirop de sucre (sucre et eau à parts égales, bouillis 1 minute) passé au pinceau à la sortie du four la fait briller comme en pâtisserie."]
+},
+{
+  id: "d11", name: "Poires pochées aux épices (vanille, cannelle, badiane), sauce chocolat", category: "economique", course: "dessert",
+  diet: [T.SP, T.H, T.SG, T.VG], equipments: ["base"], prepTime: 10, cookTime: 30, difficulty: 1,
+  costPerPerson: 1.8, calories: 330, protein: 3,
+  skills: ["Pocher un fruit dans un sirop", "Réduire un sirop", "Ganache minute"],
+  ingredients: [i("Poire", 1, "pièce"), i("Sucre", 30), i("Gousse de vanille", 0.25, "pièce"), i("Cannelle", 0.25, "càc"), i("Badiane", 0.5, "pièce"), i("Citron", 0.25, "pièce"), i("Chocolat noir pâtissier", 25), i("Crème liquide 30 %", 25, "ml")],
+  instructions: [
+    "Sirop|Dans une casserole juste assez grande pour les poires, porter à ébullition {250 ml} d'eau avec le sucre, la gousse de vanille fendue et grattée, la cannelle, la badiane et le zeste du citron prélevé en ruban.",
+    "Éplucher|Éplucher les poires en gardant la queue, couper une fine tranche à la base pour qu'elles tiennent debout et les frotter de citron pour qu'elles ne noircissent pas. Retirer le cœur par le dessous avec une cuillère parisienne ou un petit couteau.",
+    "Pocher|Plonger les poires dans le sirop frémissant, les couvrir d'un disque de papier cuisson qui les garde immergées et cuire 20 à 25 minutes. Elles sont prêtes quand la pointe d'un couteau entre sans résistance.",
+    "Réduire|Sortir les poires et faire réduire le sirop 5 minutes jusqu'à ce qu'il nappe la cuillère. Remettre les poires à tiédir dans le sirop.",
+    "Sauce chocolat|Porter la crème à frémissement, la verser sur le chocolat haché, attendre 1 minute puis lisser au fouet.",
+    "Servir|Servir les poires tièdes ou froides, arrosées d'un peu de sirop, avec la sauce chocolat chaude."
+  ],
+  tips: ["Choisissez des poires fermes (conférence, williams pas trop mûres) : trop mûres, elles s'effondrent au pochage.", "Le sirop épicé se réutilise une fois pour pocher d'autres fruits."]
+},
+{
+  id: "d12", name: "Far breton aux pruneaux", category: "economique", course: "dessert",
+  diet: [T.SP, T.H, T.VG], equipments: ["four"], prepTime: 10, cookTime: 50, difficulty: 1,
+  costPerPerson: 0.71, calories: 330, protein: 8,
+  skills: ["Pâte à flan cuite au four", "Cuisson en deux températures"],
+  ingredients: [i("Lait", 85, "ml"), i("Œuf", 0.6, "pièce"), i("Farine de blé", 20), i("Sucre", 17), i("Beurre", 8), i("Pruneaux", 30)],
+  instructions: [
+    "Pâte|Fouetter les œufs avec le sucre et une pincée de sel, ajouter la farine, puis le lait petit à petit en fouettant pour éviter les grumeaux. La pâte est très liquide, comme une pâte à crêpes. La laisser reposer 1 heure au frais si possible : le far sera plus fondant.",
+    "Four|Préchauffer le four à 210 °C. Beurrer généreusement un plat (environ 22 cm pour 6 parts) en laissant des noisettes de beurre au fond.",
+    "Pruneaux|Répartir les pruneaux dénoyautés dans le plat, puis verser la pâte remuée.",
+    "Cuire|Enfourner 10 minutes à 210 °C, puis baisser à 180 °C et cuire encore 35 à 40 minutes. Le far gonfle et se colore fortement sur le dessus : c'est normal et recherché.",
+    "Refroidir|Laisser refroidir complètement avant de couper : chaud, il tremble ; froid, il se tient et devient dense et fondant."
+  ],
+  tips: ["Le far doit être bien coloré, presque brun sur les bords : c'est là que le beurre caramélise.", "Posez les pruneaux dans le plat avant la pâte : ajoutés après, ils tombent tous au même endroit."]
+}
+);
+
 /* ---------- MÉTADONNÉES : repos, anticipation, restes ----------
    waitTime : minutes de marinade, trempage ou repos hors préparation active
    ahead    : ce qui gagne à être fait la veille (affiché en rappel dans le planning)
@@ -2667,10 +3048,15 @@ const RECIPE_META = {
   p17: { ahead: "Préparer le bourguignon la veille : réchauffé, il est meilleur et se dégraisse facilement." },
   p18: { waitTime: 30, ahead: "Mettre le poulet à mariner la veille au soir." },
   e22: { waitTime: 60, ahead: "Préparer la pâte à galettes la veille au soir." },
+  f17: { waitTime: 15 }, m20: { waitTime: 20 }, s18: { waitTime: 15 }, f18: { waitTime: 10 }, m21: { waitTime: 10 },
+  e25: { waitTime: 60, ahead: "Mettre le poulet et les oignons à mariner la veille au soir." },
+  p21: { ahead: "Préparer la carbonade la veille : réchauffée, elle est meilleure et la sauce plus liée." },
+  d10: { waitTime: 30 }, d12: { waitTime: 60, ahead: "Préparer la pâte du far la veille au soir." },
   a01: { waitTime: 60 }, d01: { waitTime: 30 }, d02: { waitTime: 240 }, d08: { waitTime: 120 },
   d03: { waitTime: 360, ahead: "Monter le tiramisu la veille : il doit reposer au moins 6 heures." }
 };
-const NO_LEFTOVER = ["p09", "p16", "f01", "f02", "f03", "f04", "f05", "f06", "f08", "f10", "f11", "f12", "f13", "f14", "s09", "v08", "x01", "x02", "x06", "x07", "x13", "x15", "e06", "e07", "e14", "m07", "g03", "g04", "g05", "g09", "g10", "g13", "g14", "g15", "x18", "e21", "e22"];
+const NO_LEFTOVER = ["p09", "p16", "f01", "f02", "f03", "f04", "f05", "f06", "f08", "f10", "f11", "f12", "f13", "f14", "s09", "v08", "x01", "x02", "x06", "x07", "x13", "x15", "e06", "e07", "e14", "m07", "g03", "g04", "g05", "g09", "g10", "g13", "g14", "g15", "x18", "e21", "e22",
+  "e23", "m19", "x19", "f18", "x20", "x21"];
 
 /* ---------- VARIANTES ET SUBSTITUTIONS ----------
    Affichées sous les astuces dans la fiche recette. Une variante qui change un régime
@@ -2750,14 +3136,39 @@ const VARIANTS = {
   d06: ["Sans gluten : fécule de maïs ou poudre d'amande à la place de la farine."],
   d07: ["Sans gluten : fécule de maïs ou poudre d'amande à la place de la farine.", "Coulants individuels : ramequins beurrés, 9 à 11 minutes à 200 °C."],
   d08: ["Avec de la gélatine : 2 feuilles pour 250 ml, ramollies à l'eau froide et ajoutées hors du feu (elle n'est alors plus végétarienne ni halal, sauf gélatine bovine certifiée).", "Vegan : lait et crème de coco."],
-  d09: ["Sans gluten : poudre d'amande et flocons de sarrasin à la place de la farine.", "Autres fruits : poires, prunes, rhubarbe ou fruits rouges surgelés."]
+  d09: ["Sans gluten : poudre d'amande et flocons de sarrasin à la place de la farine.", "Autres fruits : poires, prunes, rhubarbe ou fruits rouges surgelés."],
+  e23: ["Version d'Osaka : fines tranches de poitrine de porc posées sur la galette avant de la retourner (la recette n'est alors plus sans porc).", "Végétarien : sans crevettes, avec des champignons émincés et du maïs."],
+  e24: ["Version savoyarde d'origine : lardons fumés à la place de la dinde et un trait de vin blanc de Savoie sur les oignons (la recette n'est alors plus sans porc ni halal).", "Végétarienne : champignons poêlés à la place de la dinde."],
+  f17: ["Agneau haché à la place du bœuf, plus proche des versions du sud-est de la Turquie.", "Plus rapide : tortillas de blé à la place de la pâte, 5 à 6 minutes de cuisson."],
+  m19: ["Au four : bricks badigeonnées d'huile, 10 minutes à 200 °C sur une plaque préchauffée ; le jaune cuit davantage.", "Végétarien : sans thon, avec plus de pomme de terre, du fromage frais et des herbes."],
+  x19: ["Plus complet : épinards tombés ou champignons poêlés glissés entre deux couches de ravioles."],
+  e25: ["Au Sénégal, le poulet est souvent grillé au feu de bois avant d'être mijoté : un passage sous le gril du four donne ce goût fumé.", "Yassa au poisson : filets de colin ou de dorade posés sur les oignons pour les 8 dernières minutes."],
+  s18: ["Avec des crevettes, moitié poisson moitié crevettes ajoutées 3 minutes avant la fin (la recette n'est alors plus halal).", "Cabillaud ou lieu noir à la place du colin."],
+  s19: ["Avec des blancs de poulet : 12 à 15 minutes de pochage seulement, ils sèchent vite.", "Sans gluten : tamari à la place de la sauce soja."],
+  p19: ["Végétarien : tofu ferme émietté et sauté à la place du bœuf.", "Plus doux : moitié gochujang, moitié ketchup dans la sauce."],
+  p20: ["Végétarien : uniquement des champignons, de plusieurs variétés, avec un bouillon de légumes à la place du fond de veau.", "Version russe : crème aigre (smetana) à la place de la crème fraîche, ajoutée hors du feu."],
+  p21: ["Avec des frites, comme dans les friteries du Nord et de Belgique.", "Sans bière : bouillon de bœuf additionné d'une cuillère de vinaigre de cidre et d'une de sucre roux ; le goût change mais le plat devient sans alcool et peut être halal avec une viande certifiée."],
+  f18: ["Végétarien : tofu ferme émietté et champignons hachés à la place du poulet.", "Au porc haché, la version la plus courante au Japon (la recette n'est alors plus sans porc ni halal)."],
+  s20: ["Vegan : tofu ferme pressé à la place du paneer, crème de coco à la place de la crème.", "Avec des épinards surgelés en branches, décongelés et pressés : même résultat, moins cher."],
+  m20: ["Au bœuf haché épicé et à l'oignon, l'autre garniture classique.", "Plus rapide : la farce entre deux grandes tortillas de blé, 2 minutes par face."],
+  m21: ["Sans gluten : farine de pois chiches à la place de la farine de blé, sans pita.", "Au four : galettes posées sur une plaque huilée, 20 minutes à 210 °C en les retournant à mi-cuisson."],
+  x20: ["Plus copieux : épinards tombés à l'ail sous le yaourt.", "Sans lactose : yaourt de soja nature et huile d'olive pimentée à la place du beurre."],
+  x21: ["Avec de la feta émiettée, proche du queso fresco mexicain (la recette n'est alors plus sans lactose).", "Plus relevé : un piment jalapeño frais émincé dans la sauce."],
+  a08: ["Sans gluten : flocons d'avoine certifiés sans gluten ou un peu plus de noix à la place de la chapelure, servie avec des bâtonnets de légumes.", "Plus rapide : poivrons grillés en bocal, bien égouttés."],
+  a09: ["Plus riche : beurre mou ou fromage frais à la place du fromage blanc.", "Sans lactose : avocat écrasé à la place du fromage blanc."],
+  a10: ["Au saumon fumé ou au jambon de dinde en dés à la place des champignons.", "Sans gluten : mouillettes de légumes (asperges, bâtonnets de carotte)."],
+  b06: ["Aux pommes : une pomme en fines lamelles revenue dans le beurre du plat avant de verser la pâte.", "Sans lactose : lait d'avoine et huile neutre."],
+  d10: ["Frangipane de pâtissier : deux tiers de crème d'amande, un tiers de crème pâtissière, plus fondante.", "Poire-amande : demi-poires pochées posées sur la crème avant de refermer."],
+  d11: ["Poires Belle-Hélène : avec une boule de glace vanille et des amandes effilées grillées.", "Au vin rouge épicé, la version de bistrot (elle n'est alors plus sans alcool ni halal)."],
+  d12: ["Traditionnel : pruneaux trempés dans un peu de rhum (le far n'est alors plus sans alcool ni halal) ou dans du thé chaud.", "Nature, sans fruits, comme on le sert souvent en Bretagne."]
 };
 
 /* ---------- BATCH COOKING ----------
    Plats qui se préparent en grande quantité et se gardent 3 jours au réfrigérateur
    ou se congèlent sans perdre en qualité.                                          */
 const BATCH = ["p08", "p15", "f16", "v01", "v02", "v04", "v05", "v07", "v13", "v18", "s07", "m03", "e03", "e13", "g08", "g12",
-  "p17", "p18", "s17", "m17", "m18", "a04", "b03", "b05", "d09"];
+  "p17", "p18", "s17", "m17", "m18", "a04", "b03", "b05", "d09",
+  "e25", "p21", "s20", "a08", "d12"];
 
 /* course : plat (par défaut), entree, dessert, petit-dejeuner.
    Seuls les plats entrent dans la génération du planning (déjeuner, dîner). */

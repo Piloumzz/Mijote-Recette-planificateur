@@ -12,7 +12,7 @@
  * Usage (depuis tools/) :
  *   npm install
  *   OPENAI_API_KEY=sk-... node generate-images.mjs --ids p01,d03,e05   # test sur quelques plats
- *   OPENAI_API_KEY=sk-... node generate-images.mjs                      # tout (166 recettes)
+ *   OPENAI_API_KEY=sk-... node generate-images.mjs                      # tout (190 recettes)
  *   node generate-images.mjs --dry-run                                  # affiche les prompts, n'appelle rien
  *
  * Options : --ids a,b  --limit N  --force  --concurrency N (défaut 2)  --dry-run

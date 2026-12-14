@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Piloumzz/Mijote-Recette-planificateur/actions/workflows/ci.yml/badge.svg)](https://github.com/Piloumzz/Mijote-Recette-planificateur/actions/workflows/ci.yml)
 
-Planificateur de repas qui apprend à cuisiner : planning de la semaine, liste de courses, catalogue de 166 recettes (145 plats, 7 entrées, 5 petits-déjeuners, 9 desserts), progression et mode cuisine.
+Planificateur de repas qui apprend à cuisiner : planning de la semaine, liste de courses, catalogue de 190 recettes (162 plats, 10 entrées, 6 petits-déjeuners, 12 desserts), progression et mode cuisine.
 
 ## Lancer l'application
 
@@ -52,14 +52,14 @@ Copier une recette existante du même type et changer l'`id` (unique). Champs à
 
 ## Images des recettes
 
-Chaque recette peut avoir une image `img/s/<id>.webp` et `img/l/<id>.webp`. Sans image, l'émoji sert de repli : le site fonctionne avec 0 ou 166 images.
+Chaque recette peut avoir une image `img/s/<id>.webp` et `img/l/<id>.webp`. Sans image, l'émoji sert de repli : le site fonctionne avec 0 ou 190 images.
 
 Génération (Node 20 ou plus). Deux fournisseurs : OpenAI (payant, une clé API) ou Cloudflare Workers AI avec FLUX.1 schnell (gratuit dans la limite quotidienne, variables `CLOUDFLARE_ACCOUNT_ID` et `CLOUDFLARE_API_TOKEN`, images carrées recadrées par le script ; si le quota du jour est atteint, le script s'arrête et se relance le lendemain) :
 
 ```
 cd tools && npm install
 OPENAI_API_KEY=sk-... node generate-images.mjs --ids p01,d03,e05   # essai sur 3 plats
-OPENAI_API_KEY=sk-... node generate-images.mjs                      # les 166 recettes
+OPENAI_API_KEY=sk-... node generate-images.mjs                      # les 190 recettes
 node generate-images.mjs --dry-run                                  # affiche les prompts sans rien appeler
 node contact-sheet.mjs                                              # planche légendée de toutes les images -> img-src/_planche.jpg
 node contact-sheet.mjs --ids f04,d02 --src img-src                  # planche des originaux de quelques recettes

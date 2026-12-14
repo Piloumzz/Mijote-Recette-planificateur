@@ -1,7 +1,7 @@
 /* Mijote : service worker (hors ligne).
    VERSION et IMG_CACHE sont calculés à partir du contenu des fichiers : ne pas les modifier
    à la main, lancer `node tools/sw-version.mjs` (la CI échoue s'ils ne sont pas à jour). */
-const VERSION = "mijote-a55f1560666f";
+const VERSION = "mijote-b345e9bc54b3";
 /* Les images de recettes ont leur propre cache : elles survivent aux mises à jour du code
    et ne sont pas préchargées (environ 10 à 15 Mo au total), seulement gardées à la demande. */
 const IMG_CACHE = "mijote-img-d10533966996", IMG_MAX = 400;
