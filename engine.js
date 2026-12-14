@@ -315,10 +315,10 @@ function aisleOf(name) {
   const n = name.toLowerCase();
   if (PANTRY_RE.test(name)) return "Placard";
   if (/saint-jacques/.test(n)) return "Boucherie / Poissonnerie";
-  if (/surgel|pâte brisée|pâte à pizza|pâte feuilletée|tofu|houmous/.test(n)) return "Produits frais";
-  if (/boîte|coco|sauce|\briz\b|pâtes|spaghetti|linguine|penne|orecchiette|ditalini|macaroni|orzo|tagliatelle|coquillette|nouille|semoule|boulgour|quinoa|farine|chapelure|panko|flocons|lentille|pois chiche|olive|tahini|amande|noisette|\bnoix\b|pistache|pignons de pin|cacahuète|graines|sésame|\bpain\b|tortilla|pita|gnocchi|fécule|lasagne|polenta|séché|secs|miso|concass|\bvin\b|cornichon|anchois|chocolat|biscuit/.test(n)) return "Épicerie";
+  if (/surgel|pâte brisée|pâte à pizza|pâte feuilletée|tofu|houmous|ravioles|feuilles de brick|feuilles à gyoza/.test(n)) return "Produits frais";
+  if (/boîte|coco|sauce|\briz\b|pâtes|spaghetti|linguine|penne|orecchiette|ditalini|macaroni|orzo|tagliatelle|coquillette|nouille|semoule|boulgour|quinoa|farine|chapelure|panko|flocons|lentille|pois chiche|olive|tahini|amande|noisette|\bnoix\b|pistache|pignons de pin|cacahuète|graines|sésame|\bpain\b|tortilla|pita|gnocchi|fécule|lasagne|polenta|séché|secs|miso|concass|\bvin\b|bière|cornichon|anchois|chocolat|biscuit|crozets|pruneaux/.test(n)) return "Épicerie";
   if (/poulet|volaille|dinde|bœuf|boeuf|veau|agneau|canard|magret|entrecôte|joue|saumon|cabillaud|colin|dorade|truite|\bbar\b|lotte|rouget|thon|crevette|gambas|lardon|jambon|pancetta|saucisse|merguez|pilon|steak|carré|moule/.test(n)) return "Boucherie / Poissonnerie";
-  if (/œuf|oeuf|\blait\b|fromage|crème|yaourt|beurre|feta|mozzarella|parmesan|pecorino|ricotta|cheddar|emmental|comté|gruyère|chèvre|mascarpone/.test(n)) return "Produits frais";
+  if (/œuf|oeuf|\blait\b|fromage|crème|yaourt|beurre|feta|mozzarella|parmesan|pecorino|ricotta|cheddar|emmental|comté|gruyère|chèvre|mascarpone|reblochon|paneer/.test(n)) return "Produits frais";
   return "Fruits & Légumes";
 }
 function fmtShopQty(q, unit) {
@@ -400,12 +400,12 @@ function detectTimers(text) {
 /* ---------- icône de recette ---------- */
 const MEAT = true;
 const ICON_RULES = [
-  [/crêpe|pancake|galettes de sarrasin/i, "🥞"], [/chocolat/i, "🍫"], [/tiramisu|banana bread/i, "🍰"], [/panna cotta|riz au lait/i, "🍮"],
-  [/clafoutis/i, "🍒"], [/crumble|quiche/i, "🥧"], [/porridge|granola|gaspacho/i, "🥣"], [/pain perdu/i, "🍞"],
+  [/poires? pochées/i, "🍐"], [/crêpe|pancake|galettes de sarrasin/i, "🥞"], [/chocolat/i, "🍫"], [/tiramisu|banana bread/i, "🍰"], [/panna cotta|riz au lait/i, "🍮"],
+  [/clafoutis/i, "🍒"], [/crumble|quiche|galette des rois|far breton/i, "🥧"], [/porridge|granola|gaspacho/i, "🥣"], [/pain perdu/i, "🍞"],
   [/moules/i, "🦪", MEAT], [/caprese/i, "🍅"], [/carottes râpées/i, "🥕"], [/rouleaux de printemps/i, "🥢"], [/couscous|bourguignon/i, "🍲"],
   [/burger/i, "🍔"], [/hot-dog/i, "🌭"], [/pizza|calzone/i, "🍕"], [/socca/i, "🫓"], [/tacos?\b|quesadilla|nachos/i, "🌮"],
   [/wrap|kebab|souvlaki|falafel|pita/i, "🥙"], [/croque|tartine|panini/i, "🥪"], [/riz frit|riz cantonais/i, "🍚"],
-  [/fish and chips/i, "🐟", MEAT], [/ravioles|gnocchi/i, "🥟"], [/saint-jacques/i, "🐚", MEAT], [/gambas|crevette|bouillabaisse/i, "🦐", MEAT],
+  [/fish and chips/i, "🐟", MEAT], [/ravioles|gnocchi|gyoza/i, "🥟"], [/saint-jacques/i, "🐚", MEAT], [/gambas|crevette|bouillabaisse/i, "🦐", MEAT],
   [/magret|canard/i, "🦆", MEAT], [/saucisse|merguez/i, "🌭", MEAT], [/moussaka|aubergine/i, "🍆"],
   [/paella/i, "🥘"], [/salade|fattouche|niçoise|buddha|bowl/i, "🥗"],
   [/velouté|soupe|bouillon|tom kha/i, "🥣"], [/ramen|nouilles|pad thaï/i, "🍜"],

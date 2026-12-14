@@ -59,7 +59,11 @@ const PRICES = {
   "Agar-agar|g": 200, "Banane|pièce": 0.25, "Biscuits cuillère|pièce": 0.12, "Café soluble|càc": 0.08, "Cerises|g": 8,
   "Chocolat noir pâtissier|g": 12, "Endive|g": 3.5, "Farine de sarrasin|g": 4, "Fruits rouges surgelés|g": 8,
   "Galettes de riz|pièce": 0.1, "Lardons|g": 12, "Levure chimique|càc": 0.1, "Mascarpone|g": 9, "Moules|g": 5,
-  "Navet|g": 2.5, "Paleron de bœuf|g": 16, "Pâte brisée|pièce": 1.5, "Sucre|g": 1.2
+  "Navet|g": 2.5, "Paleron de bœuf|g": 16, "Pâte brisée|pièce": 1.5, "Sucre|g": 1.2,
+  /* ajouts : plats du monde, classiques, entrées et desserts (lot 2) */
+  "Badiane|pièce": 0.1, "Bière brune|ml": 4, "Crozets|g": 7, "Dés de dinde fumée|g": 14, "Feuilles de brick|pièce": 0.2,
+  "Feuilles à gyoza|pièce": 0.08, "Gochujang|càs": 0.3, "Pain d'épices|tranche": 0.25, "Paneer|g": 16, "Poire|pièce": 0.5,
+  "Poudre d'amande|g": 18, "Pruneaux|g": 10, "Ravioles du Dauphiné|g": 16, "Reblochon|g": 14
 };
 
 /* Formats vendus : taille dans l'unité de la recette + libellé */
@@ -103,11 +107,15 @@ const PACKS = {
   "Pâte brisée": [1, "rouleau"], "Lardons": [200, "barquette de 200 g"], "Mascarpone": [250, "pot de 250 g"],
   "Biscuits cuillère": [24, "paquet de 24"], "Chocolat noir pâtissier": [200, "tablette de 200 g"], "Farine de sarrasin": [500, "paquet de 500 g"],
   "Fruits rouges surgelés": [500, "sachet de 500 g"], "Galettes de riz": [25, "paquet de 25"], "Moules": [1000, "filet de 1 kg"],
-  "Agar-agar": [4, "sachet de 4 g"]
+  "Agar-agar": [4, "sachet de 4 g"], "Reblochon": [450, "reblochon de 450 g"], "Crozets": [400, "paquet de 400 g"],
+  "Dés de dinde fumée": [150, "barquette de 150 g"], "Ravioles du Dauphiné": [240, "paquet de 240 g"], "Paneer": [200, "bloc de 200 g"],
+  "Feuilles de brick": [10, "paquet de 10 feuilles"], "Feuilles à gyoza": [30, "paquet de 30"], "Bière brune": [330, "bouteille de 33 cl"],
+  "Pain d'épices": [12, "pain d'épices (12 tranches)"], "Poudre d'amande": [125, "sachet de 125 g"], "Pruneaux": [250, "sachet de 250 g"],
+  "Gochujang": [12, "pot de 200 g"]
 };
 
 /* Placard : à vérifier, pas à racheter chaque semaine */
-const PANTRY_RE = /huile|vinaigre|sauce soja|tamari|nuoc|moutarde|ketchup|mayonnaise|miel|sucre|sirop|fond de|bouillon|concentré|câpres|harissa|cacao|ail en poudre|cumin|curcuma|curry|paprika|cannelle|muscade|girofle|garam|ras el hanout|sumac|origan|thym|romarin|laurier|piment d'espelette|poivre noir|safran|graines de (coriandre|cumin|moutarde)|coriandre moulue|mélasse|vanille|levure chimique|agar|café soluble/i;
+const PANTRY_RE = /huile|vinaigre|sauce soja|tamari|nuoc|moutarde|ketchup|mayonnaise|miel|sucre|sirop|fond de|bouillon|concentré|câpres|harissa|cacao|ail en poudre|cumin|curcuma|curry|paprika|cannelle|muscade|girofle|garam|ras el hanout|sumac|origan|thym|romarin|laurier|piment d'espelette|poivre noir|safran|graines de (coriandre|cumin|moutarde)|coriandre moulue|mélasse|vanille|levure chimique|agar|café soluble|badiane|gochujang/i;
 
 const SEASONS = {
   "Asperges vertes": [4, 5, 6], "Girolles": [6, 7, 8, 9, 10], "Tomate": [6, 7, 8, 9], "Tomates cerises": [6, 7, 8, 9],
@@ -117,5 +125,6 @@ const SEASONS = {
   "Poireau": [9, 10, 11, 12, 1, 2, 3, 4], "Chou-fleur": [9, 10, 11, 12, 1, 2, 3, 4], "Chou blanc": [10, 11, 12, 1, 2, 3],
   "Chou rouge": [10, 11, 12, 1, 2, 3], "Betterave crue": [7, 8, 9, 10, 11, 12, 1, 2, 3], "Brocoli": [6, 7, 8, 9, 10, 11],
   "Haricots verts": [6, 7, 8, 9], "Pois gourmands": [5, 6, 7], "Grenade": [10, 11, 12, 1], "Roquette": [4, 5, 6, 7, 8, 9, 10],
-  "Cerises": [5, 6, 7], "Endive": [10, 11, 12, 1, 2, 3, 4], "Navet": [10, 11, 12, 1, 2, 3], "Moules": [7, 8, 9, 10, 11, 12, 1]
+  "Cerises": [5, 6, 7], "Endive": [10, 11, 12, 1, 2, 3, 4], "Navet": [10, 11, 12, 1, 2, 3], "Moules": [7, 8, 9, 10, 11, 12, 1],
+  "Poire": [8, 9, 10, 11, 12, 1, 2]
 };

@@ -202,6 +202,33 @@ export const VISUALS = {
   d07: ["a small dark chocolate fondant cake cut open with a molten liquid chocolate centre flowing onto the plate", "side"],
   d08: ["a white vanilla panna cotta unmoulded on a plate, topped with a bright red berry coulis running down", "side"],
   d09: ["a baking dish of apple crumble with a golden crunchy crumble top, a spoonful scooped out showing soft cinnamon apples"],
+  /* ---------- Lot 2 : plats du monde et classiques ---------- */
+  e23: ["a thick round Japanese okonomiyaki cabbage pancake with pink shrimp pieces, brushed with glossy dark brown sauce, white mayonnaise zigzag lines, sesame seeds and sliced green onion, one wedge cut, on a plate"],
+  e24: ["a baking dish of croziflette: small square buckwheat pasta in cream with golden onions and smoked turkey cubes, topped with melted bubbling reblochon cheese with its orange rind, a small green salad beside it"],
+  f17: ["two thin round Turkish lahmacun flatbreads covered with a fine layer of red spiced minced beef, golden crisp edges, topped with a heap of sliced red onion, sumac and parsley, lemon wedges"],
+  m19: ["two golden crispy half-moon Tunisian brik pastries, one cut open showing tuna, potato, parsley and a runny egg yolk, a green salad and lemon wedges, on a plate"],
+  x19: ["a baking dish of small square ravioles du Dauphiné baked in cream with a golden bubbling grated cheese top, sprinkled with chopped chives"],
+  e25: ["Senegalese chicken yassa: browned chicken thighs on a thick bed of soft golden caramelised onions in a lemony mustard sauce with green olives, white rice beside it, on a plate"],
+  s18: ["a shallow pan of Brazilian moqueca: chunks of white fish in an orange coconut milk sauce with red pepper strips and tomato, fresh coriander leaves, lime wedges, a bowl of white rice"],
+  s19: ["Thai khao man gai: slices of pale poached chicken with silky skin on a mound of glossy rice, cucumber slices, coriander, a small bowl of dark ginger soy sauce and a small bowl of clear broth"],
+  p19: ["a Korean bibimbap bowl: rice topped with neat sections of sautéed spinach, carrot sticks, zucchini, bean sprouts and browned minced beef, a sunny-side-up egg in the centre, sesame seeds, a small dish of red gochujang sauce"],
+  p20: ["beef stroganoff: strips of beef and sliced mushrooms in a creamy pale paprika sauce, served over buttered ribbon tagliatelle, chopped parsley, on a plate"],
+  p21: ["a cast iron pot of Flemish carbonnade: dark glossy beer and gingerbread stew with large tender beef chunks and caramelised onions, a few steamed potatoes and chopped parsley beside it"],
+  f18: ["a row of pan-fried Japanese gyoza dumplings with pleated tops and crispy golden bottoms turned upward, a small dish of soy vinegar dipping sauce, thin cucumber slices with sesame, on a plate"],
+  s20: ["a bowl of palak paneer: smooth vivid green spiced spinach sauce with golden seared paneer cubes, a swirl of cream, white basmati rice beside it"],
+  m20: ["a Turkish gözleme: a thin golden flatbread folded into a rectangle with brown spots, cut into pieces showing a spinach and white feta filling, a small bowl of yogurt with mint"],
+  m21: ["a stack of golden Turkish zucchini fritters flecked with green dill and white feta, a bowl of garlic yogurt sauce, warm pita bread, on a plate"],
+  x20: ["Turkish çılbır: two poached eggs with runny yolks on a bed of thick white garlic yogurt, drizzled with bright red-orange paprika butter, fresh dill, slices of toasted country bread, in a shallow bowl"],
+  x21: ["huevos rancheros: two corn tortillas topped with mashed black beans, fried eggs with runny yolks, red ranchera tomato sauce, sliced avocado, coriander and lime wedges, on a plate"],
+
+  /* ---------- Lot 2 : entrées, petit-déjeuner, desserts ---------- */
+  a08: ["a shallow bowl of muhammara: a coarse deep red roasted pepper and walnut dip with a swirl of olive oil, chopped walnuts on top, triangles of toasted pita around it"],
+  a09: ["a small jar and a bowl of sardine rillettes speckled with chives and lemon zest, slices of grilled country bread spread with it, a lemon wedge, on a wooden board"],
+  a10: ["two white ramekins of baked eggs en cocotte with cream and sautéed mushrooms, glossy runny yolks, chopped chives, toast soldiers beside them"],
+  b06: ["a puffed golden Dutch baby pancake in a cast iron skillet with tall crisp ragged edges, dusted with sugar, red berries and a lemon wedge"],
+  d10: ["a French galette des rois: a round golden puff pastry cake with a glossy scored rosette pattern on top, one slice cut showing the almond frangipane filling, a gold paper crown beside it"],
+  d11: ["two whole peeled poached pears standing upright on a plate in amber spiced syrup with a star anise and a vanilla pod, glossy dark chocolate sauce poured over"],
+  d12: ["a baking dish of Breton far: a dense golden custard cake with a deeply browned top, cut into squares showing dark prunes inside", "side"],
 };
 
 /* Prompt complet : sujet d'abord (le modèle donne plus de poids au début), cadrage serré ensuite,
