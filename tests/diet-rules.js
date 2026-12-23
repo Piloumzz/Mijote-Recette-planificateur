@@ -10,7 +10,7 @@ const MEAT = /poulet|volaille|dinde|bœuf|boeuf|veau|agneau|canard|magret|entrec
 const FISH = /saumon|cabillaud|colin|bar\b|dorade|truite|lotte|rouget|thon|sardine|anchois|crevette|gambas|\bmoules?\b|saint-jacques|nuoc-mâm|poisson/i;
 const ANIMAL = /œuf|oeuf|lait(?! de coco| d'avoine| de soja| d'amande)|beurre(?! de cacahuète)|crème(?! de coco)|fromage|yaourt|feta|mozzarella|parmesan|pecorino|ricotta|cheddar|emmental|comté|mascarpone|miel|biscuits cuillère/i;
 const DAIRY = /lait(?! de coco| d'avoine| de soja| d'amande)|beurre(?! de cacahuète)|crème(?! de coco)|fromage|yaourt|feta|mozzarella|parmesan|pecorino|ricotta|cheddar|emmental|comté|mascarpone|chèvre/i;
-const GLUTEN = /blé|farine(?! de pois chiches| de sarrasin| de riz| de maïs)|pâte|pain|semoule|boulgour|chapelure|panko|couscous|orge|seigle|biscuit|gnocchi|lasagne|spaghetti|linguine|penne|tagliatelle|coquillettes|macaroni|ditalini|orecchiette|orzo|nouilles(?! de riz)|sauce soja|fond de veau|fond de volaille|bouillon|bière/i;
+const GLUTEN = /blé|farine(?! de pois chiches| de sarrasin| de riz| de maïs)|pâte|pain|semoule|boulgour|chapelure|panko|couscous|orge|seigle|biscuit|gnocchi|lasagne|spaghetti|linguine|penne|tagliatelle|coquillettes|macaroni|ditalini|orecchiette|orzo|nouilles(?! de riz)|sauce soja|fond de veau|fond de volaille|bouillon|bière|crozets|brick|gyoza/i;
 const ALCOHOL = /\bvin\b|bière|rhum|cognac|calvados|kirsch|marsala|porto|alcool/i;
 const CRUSTACEAN = /crevette|gambas|homard|langoustine|crabe|écrevisse/i;
 
