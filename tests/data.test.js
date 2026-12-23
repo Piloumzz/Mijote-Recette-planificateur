@@ -49,7 +49,7 @@ test("le moteur signale un prix manquant au lieu de compter 0 € en silence", (
   vm.runInContext(fs.readFileSync(path.join(ROOT, "data/catalog.js"), "utf8"), ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, "data/recipes.js"), "utf8"), ctx);
   vm.runInContext(`RECIPES[0].ingredients.push({ item: "Ingrédient fantôme", baseQty: 10, unit: "g" });`, ctx);
-  for (const f of ["data/stores.js", "data/store-prices.js", "engine.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx);
+  for (const f of ["data/stores.js", "data/store-prices.js", "js/engine.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx);
   assert.equal(vm.runInContext("MISSING_PRICES.length", ctx), 1);
   assert.match(warnings.join("\n"), /Ingrédient fantôme/);
 });

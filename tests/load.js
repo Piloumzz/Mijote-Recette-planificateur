@@ -7,7 +7,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const ROOT = path.join(__dirname, "..");
-const FILES = ["data/catalog.js", "data/recipes.js", "data/stores.js", "data/store-prices.js", "engine.js"];
+const FILES = ["data/catalog.js", "data/recipes.js", "data/stores.js", "data/store-prices.js", "js/engine.js"];
 const EXPORTS = [
   "RECIPES", "PRICES", "PACKS", "SEASONS", "PANTRY_RE", "RECIPE_META", "NO_LEFTOVER", "VARIANTS", "BATCH",
   "STYLES", "DIETS", "EQUIP", "COURSES", "MISSING_PRICES", "recipeById", "eligible", "poolFor", "buildPlan",
