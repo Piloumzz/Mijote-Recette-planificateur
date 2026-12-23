@@ -63,6 +63,10 @@ test("pas d'API dangereuse dans le code livré", () => {
   }
 });
 
+test("le service worker télécharge les fichiers précachés sans passer par le cache HTTP", () => {
+  assert.match(read("sw.js"), /addAll\(ASSETS\.map\(u => new Request\(u, \{ cache: "reload" \}\)\)\)/, "sinon une mise à jour peut enregistrer d'anciens fichiers");
+});
+
 test("le service worker précache tous les fichiers chargés par index.html", () => {
   const sw = read("sw.js");
   const assets = [...sw.match(/const ASSETS = \[([\s\S]*?)\];/)[1].matchAll(/"([^"]+)"/g)].map(m => m[1]);
