@@ -235,24 +235,36 @@ const poolBox = '<div id="pool" class="pool tone-info" role="status" aria-live="
 function stepStyles() {
   return `<div class="opts">${STYLES.map(s => optCard("data-style", s.id, s.label, s.desc, state.cfg.styles.includes(s.id), s.id === "gastronomique" ? ICON.sparkle : '<span class="cat-dot"></span>', STYLE_COLOR[s.id])).join("")}</div>${poolBox}`;
 }
-const EXCLUDE_SUGGEST = ["Coriandre", "Champignons", "Olives", "Câpres", "Aubergine", "Chou-fleur", "Avocat", "Poivron"];
+const EXCLUDE_SUGGEST = ["Coriandre", "Champignons", "Olives", "Câpres", "Aubergine", "Chou-fleur", "Avocat", "Fromage", "Alcool"];
 function stepDiets() {
   const none = optCard("data-diet", "none", "Aucune", "Pas de restriction particulière", state.cfg.diets.length === 0);
   return `<div class="opts">${none}${DIETS.map(d => optCard("data-diet", d.id, d.label, d.desc, state.cfg.diets.includes(d.id))).join("")}</div>
     <div class="exclude">
       <label for="ex-input" class="opt-title">Ingrédients à exclure</label>
-      <p class="opt-desc">Toute recette qui en contient est écartée. Exemple : coriandre, champignons.</p>
+      <p class="opt-desc">Toute recette qui en contient est écartée. Un ingrédient (coriandre), une famille (fromage, porc) ou un allergène.</p>
       <form class="ex-form" id="ex-form"><input id="ex-input" class="field" type="text" autocomplete="off" placeholder="Coriandre" maxlength="40"><button type="submit" class="btn btn-ghost btn-sm">Exclure</button></form>
       <div class="ex-chips" id="ex-chips"></div>
+      <ul class="ex-detail" id="ex-detail"></ul>
+      <div class="ex-suggest" id="ex-allergens"></div>
       <div class="ex-suggest" id="ex-suggest"></div>
+      <p class="alert tone-warn"><span><strong>Allergie : vérifiez toujours les étiquettes.</strong> Mijote compare les ingrédients à une liste établie à la main. Il ne connaît ni les traces, ni la composition exacte des marques, et ne remplace pas un avis médical.</span></p>
     </div>${poolBox}`;
 }
 function syncDiets() {
-  const chips = $("#ex-chips"), sug = $("#ex-suggest");
-  if (chips) chips.innerHTML = state.cfg.exclude.map(x => `<button type="button" class="chip is-active" data-unexclude="${esc(x)}" aria-label="Ne plus exclure ${esc(x)}">${esc(x)} ${CLOSE}</button>`).join("");
+  const chips = $("#ex-chips"), sug = $("#ex-suggest"), detail = $("#ex-detail"), alg = $("#ex-allergens");
+  const taken = new Set(state.cfg.exclude.map(exclusionKey)), free = l => !taken.has(exclusionKey(l));
+  const addChip = l => `<button type="button" class="chip chip-sm" data-exclude="${esc(l)}">+ ${esc(l)}</button>`;
+  if (chips) chips.innerHTML = state.cfg.exclude.map(x => `<button type="button" class="chip ${exclusion(x).known ? "is-active" : "is-unknown"}" data-unexclude="${esc(x)}" aria-label="Ne plus exclure ${esc(x)}">${esc(x)} ${CLOSE}</button>`).join("");
   if (sug) {
-    const left = EXCLUDE_SUGGEST.filter(s => !state.cfg.exclude.some(x => norm(x) === norm(s)));
-    sug.innerHTML = left.length ? `<span class="muted small">Suggestions :</span> ` + left.map(s => `<button type="button" class="chip chip-sm" data-exclude="${s}">+ ${s}</button>`).join("") : "";
+    const left = EXCLUDE_SUGGEST.filter(free), algs = ALLERGENS.map(a => a.label).filter(free);
+    sug.innerHTML = left.length ? `<span class="muted small">Suggestions :</span> ` + left.map(addChip).join("") : "";
+    alg.innerHTML = algs.length ? `<span class="muted small">Allergènes :</span> ` + algs.map(addChip).join("") : "";
+    /* Dire exactement ce qui est écarté : l'utilisateur doit pouvoir repérer un oubli. */
+    detail.innerHTML = state.cfg.exclude.map(x => {
+      const e = exclusion(x);
+      if (!e.known) return `<li class="ex-bad"><strong>${esc(x)} : non reconnu, rien n'est écarté.</strong> Vérifiez l'orthographe ou choisissez un allergène ci-dessous.</li>`;
+      return `<li><strong>${esc(x)}</strong> : ${e.items.length ? esc(e.items.join(", ")) : "aucun ingrédient du catalogue n'en contient habituellement"}</li>`;
+    }).join("");
   }
   syncPool();
 }
@@ -262,7 +274,7 @@ function stepEquip() {
 
 /* ----- choix de l'enseigne (étape budget et liste de courses) ----- */
 const isRealStore = () => STORE_IDS.includes(state.cfg.store);
-const storeSeg = name => `<div class="seg seg-store" role="radiogroup" aria-label="Magasin où vous faites vos courses" data-st="${esc(state.cfg.store)}"><span class="seg-thumb" aria-hidden="true"></span>
+const storeSeg = name => `<div class="stores" role="radiogroup" aria-label="Magasin où vous faites vos courses">
         ${STORES.map(x => `<label><input type="radio" class="vh" name="${name}" value="${x.id}" data-store ${state.cfg.store === x.id ? "checked" : ""}><span>${esc(x.label)}</span></label>`).join("")}</div>`;
 function storeNote() {
   if (!isRealStore()) return "Prix moyens en grande surface. Choisissez une enseigne pour utiliser ses prix, dans le budget comme dans la liste de courses.";

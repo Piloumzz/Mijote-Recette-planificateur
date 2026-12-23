@@ -10,6 +10,7 @@ const plain = x => JSON.parse(JSON.stringify(x)); /* objets créés dans le cont
 const week = meal => Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(d => [d, meal]));
 const cfg = over => ({ days: week("dinner"), people: 2, budget: 150, styles: [], diets: [], equip: ["base", "four"], exclude: [], leftovers: false, seasonal: false, level: "all", store: "moyenne", ...over });
 const recipesOf = plan => plan.slots.map(s => s.rid && E.recipeById(s.rid)).filter(Boolean);
+const emptyFixes = () => Object.fromEntries([...E.STORE_IDS].map(id => [id, {}]));
 const SEEDS = [1, 7, 42, 1337, 2026];
 
 test("planning reproductible avec un rng fixé", () => {
@@ -178,7 +179,7 @@ test("import : un export valide fait l'aller-retour sans perte", () => {
   const p = E.buildPlan(cfg({ days: { 0: "both", 1: "both" }, leftovers: true }), { rng: seeded(9) });
   const data = { v: 1, tab: "progress", view: "plan", cfg: cfg({ days: { 0: "both", 1: "both" }, leftovers: true }), plan: plain({ slots: p.slots, createdAt: 1 }),
     checked: ["Riz basmati|g"], pantry: ["Huile d'olive"], favorites: ["p01", "v03"], history: { p01: { n: 2, last: 1, rating: 4 } },
-    storeFixes: { aldi: { "Riz basmati|g": { p: 1.49, q: 500 } }, lidl: { "Tomate|g": { out: true } } } };
+    storeFixes: { ...emptyFixes(), aldi: { "Riz basmati|g": { p: 1.49, q: 500 } }, lidl: { "Tomate|g": { out: true } } } };
   const out = plain(E.sanitizeBackup(backup(data, { theme: "dark" })));
   assert.deepEqual(out.data, data);
   assert.equal(out.theme, "dark");
@@ -214,7 +215,7 @@ test("enseigne : le coût des recettes et le budget du planning suivent, puis re
 
 test("enseigne : le total de la liste (hors placard) concorde avec le coût du planning", () => {
   const F = load(), fixes = { aldi: { "Riz basmati|g": { p: 1.2, q: 500 } } };
-  for (const store of ["moyenne", "aldi", "lidl"]) {
+  for (const store of ["moyenne", ...F.STORE_IDS]) {
     F.applyStore(store, fixes);
     const p = F.buildPlan(cfg({ store }), { rng: seeded(7) });
     const list = F.buildShopping(p, 2, { store, fixes }).flatMap(g => g.items).reduce((s, it) => s + it.cost, 0);
@@ -249,10 +250,52 @@ test("substitut : jamais un ingrédient exclu par l'utilisateur", () => {
 
 test("import : corrections de prix filtrées (clés inconnues, bornes, types, prototype)", () => {
   const raw = JSON.parse(`{"aldi":{"Riz basmati|g":{"p":1.49,"q":500,"x":"<img>"},"Tomate|g":{"p":-1,"q":500},"Carotte|g":{"p":1,"q":0},"Ail|gousse":{"p":"1","q":1},
-    "Lait|ml":{"p":1e9,"q":1000},"Beurre|g":{"out":true,"p":3},"Feta|g":null,"Inconnu|g":{"p":1,"q":1},"__proto__":{"p":1,"q":1}},"lidl":[1],"carrefour":{"Riz basmati|g":{"p":1,"q":1}},"__proto__":{"aldi":{}}}`);
-  const { data } = E.sanitizeBackup(backup({ cfg: { store: "carrefour" }, storeFixes: raw }));
+    "Lait|ml":{"p":1e9,"q":1000},"Beurre|g":{"out":true,"p":3},"Feta|g":null,"Inconnu|g":{"p":1,"q":1},"__proto__":{"p":1,"q":1}},"lidl":[1],"leclerc":{"Riz basmati|g":{"p":1,"q":1}},"__proto__":{"aldi":{}}}`);
+  const { data } = E.sanitizeBackup(backup({ cfg: { store: "leclerc" }, storeFixes: raw }));
   assert.equal(data.cfg.store, "moyenne");
-  assert.deepEqual(plain(data.storeFixes), { aldi: { "Riz basmati|g": { p: 1.49, q: 500 }, "Beurre|g": { out: true } }, lidl: {} });
+  assert.deepEqual(plain(data.storeFixes), { ...emptyFixes(), aldi: { "Riz basmati|g": { p: 1.49, q: 500 }, "Beurre|g": { out: true } } });
   assert.equal({}.p, undefined);
-  for (const bad of [null, undefined, 3, "x", []]) assert.deepEqual(plain(E.sanitizeFixes(bad)), { aldi: {}, lidl: {} });
+  for (const bad of [null, undefined, 3, "x", []]) assert.deepEqual(plain(E.sanitizeFixes(bad)), emptyFixes());
+});
+
+/* ---------- exclusions et allergènes ---------- */
+const itemsOf = t => [...E.exclusion(t).items];
+test("exclusion : mots entiers, pluriels, accents et œ", () => {
+  assert.deepEqual(itemsOf("ail").sort(), ["Ail", "Ail en poudre"], "ni volaille ni corail");
+  for (const t of ["oeuf", "œuf", "Œufs", "oeufs", " OEUFS "]) {
+    assert.ok(itemsOf(t).includes("Œuf") && itemsOf(t).includes("Mayonnaise"), t);
+    assert.ok(!itemsOf(t).some(i => /bœuf/i.test(i)), `${t} écarte du bœuf`);
+  }
+  assert.ok(itemsOf("boeuf").includes("Entrecôte") && !itemsOf("boeuf").includes("Œuf"));
+  assert.deepEqual(itemsOf("pomme"), ["Pomme"], "la pomme de terre n'est pas une pomme");
+  assert.ok(itemsOf("pommes de terre").includes("Pomme de terre"));
+  assert.ok(!itemsOf("lait").includes("Lait de coco") && itemsOf("coco").includes("Lait de coco"));
+  assert.ok(!itemsOf("noix").includes("Noix de Saint-Jacques") && itemsOf("saint-jacques").includes("Noix de Saint-Jacques"));
+  assert.ok(itemsOf("pâtes").includes("Spaghetti") && !itemsOf("pâtes").includes("Pâte brisée"));
+  assert.ok(itemsOf("poire").every(i => i !== "Poireau"));
+});
+
+test("exclusion : un allergène écarte tout ce qui en contient, sous ses noms courants", () => {
+  const cases = { "sésame": "Tahini", arachide: "Beurre de cacahuète", "crustacés": "Gambas crues entières", poisson: "Sauce nuoc-mâm", "fruits à coque": "Poudre d'amande",
+    lactose: "Beurre", "sans gluten": "Sauce soja", soja: "Miso blanc", "céleri": "Bouillon de légumes (cube)", moutarde: "Mayonnaise", mollusques: "Moules", sulfites: "Vin blanc" };
+  for (const [t, item] of Object.entries(cases)) assert.ok(itemsOf(t).includes(item), `${t} devrait écarter ${item}`);
+  for (const a of E.ALLERGENS) {
+    assert.ok(E.exclusion(a.label).known, `${a.label} non reconnu`);
+    for (const p of E.poolFor(cfg({ exclude: [a.label], styles: ["gastronomique"] }))) for (const g of p.ingredients) assert.ok(!a.items.includes(g.item), `${p.id} contient ${g.item} (${a.label})`);
+  }
+});
+
+test("exclusion : un mot non reconnu est signalé, jamais ignoré en silence", () => {
+  for (const t of ["arachdie", "xyz", "de", "", "  ", "allergie aux noix"]) assert.equal(E.exclusion(t).known, false, `« ${t} »`);
+  assert.equal(E.exclusion("lupin").known, true, "allergène connu mais absent du catalogue");
+});
+
+test("exclusion : planning et remplacements respectent les allergènes", () => {
+  for (const seed of SEEDS) for (const ex of ["Sésame", "Œufs", "Lait"]) {
+    const banned = new Set(itemsOf(ex)), p = E.buildPlan(cfg({ exclude: [ex] }), { rng: seeded(seed) });
+    for (const r of recipesOf(p)) assert.ok(!r.ingredients.some(g => banned.has(g.item)), `${ex} : ${r.id}`);
+  }
+  assert.equal(E.substituteFor("Pecorino", ["Lait"]), null, "parmesan refusé si le lait est exclu");
+  assert.ok(E.textExcluded("Avec des amandes concassées", "fruits à coque"));
+  assert.ok(!E.textExcluded("Remplacer le bœuf par des lentilles", "œufs"));
 });

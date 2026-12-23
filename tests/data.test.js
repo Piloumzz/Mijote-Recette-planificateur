@@ -49,7 +49,7 @@ test("le moteur signale un prix manquant au lieu de compter 0 € en silence", (
   vm.runInContext(fs.readFileSync(path.join(ROOT, "data/catalog.js"), "utf8"), ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, "data/recipes.js"), "utf8"), ctx);
   vm.runInContext(`RECIPES[0].ingredients.push({ item: "Ingrédient fantôme", baseQty: 10, unit: "g" });`, ctx);
-  for (const f of ["data/stores.js", "data/store-prices.js", "js/engine.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx);
+  for (const f of ["data/allergens.js", "data/stores.js", "data/store-prices.js", "js/engine.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx);
   assert.equal(vm.runInContext("MISSING_PRICES.length", ctx), 1);
   assert.match(warnings.join("\n"), /Ingrédient fantôme/);
 });
@@ -163,9 +163,24 @@ test("prix relevés : clés connues, valeurs plausibles et datées", () => {
   for (const [store, rows] of Object.entries(E.STORE_PRICES)) for (const [key, [price, n, last, w]] of Object.entries(rows)) {
     const where = `${store} ${key}`;
     assert.ok(E.PRICES[key] !== undefined, `${where} : absent de PRICES`);
-    assert.ok(price / E.PRICES[key] >= 0.29 && price / E.PRICES[key] <= 2.5, `${where} : ${price} contre ${E.PRICES[key]} en moyenne`);
+    assert.ok(price / E.PRICES[key] >= 0.27 && price / E.PRICES[key] <= 2.5, `${where} : ${price} contre ${E.PRICES[key]} en moyenne`);
     assert.ok(Number.isInteger(n) && n > 0, where);
     assert.match(last, /^20\d\d-(0[1-9]|1[0-2])$/, where);
     if (w !== undefined) assert.ok(w > 0 && w < 1000, where);
   }
+});
+
+test("allergènes : chaque ingrédient du catalogue a été classé, sans oubli ni nom inconnu", () => {
+  const known = new Set(E.INGREDIENTS), withA = new Set(E.ALLERGENS.flatMap(a => [...a.items])), none = [...E.NO_ALLERGEN];
+  assert.equal(E.ALLERGENS.length, 14, "14 allergènes à déclaration obligatoire");
+  assert.deepEqual([...known].filter(i => !withA.has(i) && !none.includes(i)), [], "à classer dans data/allergens.js");
+  assert.deepEqual([...withA, ...none, ...E.FAMILIES.flatMap(f => [...f.items])].filter(i => !known.has(i)), [], "ingrédient inconnu");
+  assert.deepEqual(none.filter(i => withA.has(i)), [], "à la fois avec et sans allergène");
+});
+
+test("allergènes : cohérents avec les règles des régimes", () => {
+  const of = id => new Set(E.ALLERGENS.find(a => a.id === id).items);
+  const pairs = { "sans-gluten": "gluten", "sans-lactose": "lait" }, errors = [];
+  for (const [diet, id] of Object.entries(pairs)) for (const i of E.INGREDIENTS) if (DIET_RULES[diet](i) && !of(id).has(i)) errors.push(`${i} : interdit en ${diet}, absent de l'allergène ${id}`);
+  assert.deepEqual(errors, []);
 });

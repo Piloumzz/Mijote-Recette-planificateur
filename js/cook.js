@@ -12,7 +12,7 @@ function openCook(rid, portions) {
   cook.rid = rid; cook.portions = portions; cook.step = 0;
   cook.steps = [{ title: "Mise en place", text: "Sortez et préparez tous les ingrédients avant d'allumer le feu : c'est la règle d'or des cuisines professionnelles.", ing: true }]
     .concat(r.instructions.map(s => { const [t, d] = splitStep(scaleStep(s, portions)); return { title: t || "Étape", text: d }; }))
-    .concat([{ title: "Bon appétit", text: r.tips && r.tips.length ? r.tips[0] : "Prenez le temps de goûter et d'ajuster l'assaisonnement.", end: true }]);
+    .concat([{ title: "Bon appétit", text: (r.tips || []).find(t => !state.cfg.exclude.some(x => textExcluded(t, x))) || "Prenez le temps de goûter et d'ajuster l'assaisonnement.", end: true }]);
   const root = $("#cook-root");
   root.innerHTML = `<div class="cook" role="dialog" aria-modal="true" aria-labelledby="cook-title" style="--c:${STYLE_COLOR[r.category]}">
     <header class="cook-top">

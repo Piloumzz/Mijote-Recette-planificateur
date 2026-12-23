@@ -9,7 +9,7 @@ const { ROOT } = require("./load.js");
 
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const html = read("index.html");
-const SHIPPED_JS = ["theme.js", "sw.js", ...fs.readdirSync(path.join(ROOT, "js")).map(f => "js/" + f), "data/recipes.js", "data/catalog.js", "data/stores.js", "data/store-prices.js"];
+const SHIPPED_JS = ["theme.js", "sw.js", ...fs.readdirSync(path.join(ROOT, "js")).map(f => "js/" + f), "data/recipes.js", "data/catalog.js", "data/allergens.js", "data/stores.js", "data/store-prices.js"];
 
 function csp() {
   const m = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);

@@ -111,10 +111,11 @@ document.addEventListener("change", e => {
 function addExclude(raw) {
   const v = String(raw).trim().replace(/\s+/g, " ").slice(0, 40);
   if (!v) return;
-  if (state.cfg.exclude.some(x => norm(x) === norm(v))) { toast("Déjà exclu"); return; }
+  if (state.cfg.exclude.some(x => exclusionKey(x) === exclusionKey(v))) { toast("Déjà exclu"); return; }
   state.cfg.exclude = state.cfg.exclude.concat(v);
-  const n = RECIPES.filter(r => r.ingredients.some(g => norm(g.item).includes(norm(v)))).length;
-  toast(n ? `${n} ${plur(n, "recette écartée", "recettes écartées")}` : "Aucune recette ne contient cet ingrédient");
+  const e = exclusion(v), n = RECIPES.filter(r => excludedBy(r, { exclude: [v] })).length;
+  if (!e.known) toast(`« ${v} » n'est pas reconnu : rien n'est écarté`, 5000);
+  else toast(n ? `${n} ${plur(n, "recette écartée", "recettes écartées")}` : `Aucune recette ne contient cet ingrédient (${e.label})`);
   syncDiets();
 }
 view.addEventListener("submit", e => {
@@ -137,7 +138,6 @@ view.addEventListener("change", e => {
   if (t.id === "sw-season") { state.cfg.seasonal = t.checked; return updateStepValues(); }
   if (d.store !== undefined) {
     setStore(t.value);
-    $(".seg-store").dataset.st = t.value;
     $("#store-desc").textContent = storeNote();
     syncBudget();
     return updateStepValues();

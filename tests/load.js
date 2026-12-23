@@ -7,13 +7,14 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const ROOT = path.join(__dirname, "..");
-const FILES = ["data/catalog.js", "data/recipes.js", "data/stores.js", "data/store-prices.js", "js/engine.js"];
+const FILES = ["data/catalog.js", "data/recipes.js", "data/allergens.js", "data/stores.js", "data/store-prices.js", "js/engine.js"];
 const EXPORTS = [
   "RECIPES", "PRICES", "PACKS", "SEASONS", "PANTRY_RE", "RECIPE_META", "NO_LEFTOVER", "VARIANTS", "BATCH",
   "STYLES", "DIETS", "EQUIP", "COURSES", "MISSING_PRICES", "recipeById", "eligible", "poolFor", "buildPlan",
   "planCost", "slotList", "buildShopping", "pickReplacement", "scaleStep", "sanitizeBackup", "BACKUP_APP",
   "BACKUP_FORMAT", "totalTime", "isMain", "STORES", "STORE_STOCK", "STORE_IDS", "STORE_PRICES", "SUBSTITUTES",
-  "ELSEWHERE", "priceInfo", "applyStore", "sanitizeFixes", "substituteFor", "shoppingText"
+  "ELSEWHERE", "priceInfo", "applyStore", "sanitizeFixes", "substituteFor", "shoppingText",
+  "ALLERGENS", "NO_ALLERGEN", "FAMILIES", "INGREDIENTS", "exclusion", "excludedBy", "textExcluded"
 ];
 
 function load({ quiet = true } = {}) {

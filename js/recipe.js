@@ -75,7 +75,9 @@ function openRecipe(rid, opener, slotIdx) {
   facts.push([`${r.calories}`, "kcal par pers. (est.)"], [`${r.protein} g`, "protéines (est.)"], [DIFF_LABEL[r.difficulty], "difficulté"]);
   const oos = outOfSeason(r), h = state.history[r.id];
   const where = sl ? `${DAYS[sl.day]} · ${MEAL_LABEL[sl.meal].toLowerCase()}${leftoverSlot ? " · restes" : ""}` : isMain(r) ? STYLE_LABEL[r.category] : COURSE_LABEL[r.course];
-  const notes = [];
+  const notes = [], bad = excludedBy(r, state.cfg), safe = t => !state.cfg.exclude.some(x => textExcluded(t, x));
+  const tips = (r.tips || []).filter(safe), variants = (r.variants || []).filter(safe); /* pas de conseil citant un ingrédient exclu */
+  if (bad) notes.push(`<p class="alert tone-err" role="alert"><span><strong>Contient un ingrédient que vous avez exclu :</strong> ${esc(bad)}.</span></p>`);
   if (double) notes.push(`<p class="alert tone-info"><span><strong>Quantités pour ${portions} portions :</strong> gardez la moitié pour demain midi, dans une boîte fermée au réfrigérateur dès que le plat a tiédi (moins de 2 heures). À consommer sous 3 jours.</span></p>`);
   if (leftoverSlot) notes.push(`<p class="alert tone-info"><span><strong>Restes :</strong> réchauffez jusqu'à ce que le plat soit bien chaud à cœur, en ajoutant un trait d'eau aux plats en sauce ou aux féculents. Les quantités ci-dessous sont celles de la recette d'origine, déjà cuisinée hier soir.</span></p>`);
   if (portions >= 5) notes.push(`<p class="alert tone-warn"><span><strong>${portions} portions :</strong> faites saisir viandes, poissons et légumes en plusieurs fois, ou dans deux poêles. Une poêle surchargée fait bouillir au lieu de dorer. Les temps de cuisson au four peuvent s'allonger de 5 à 10 minutes pour un plat plus rempli.</span></p>`);
@@ -99,8 +101,8 @@ function openRecipe(rid, opener, slotIdx) {
     <div class="rcp-cols">
       <section aria-labelledby="ing-h"><h3 id="ing-h">Ingrédients <span class="muted">· ${portions} ${plur(portions, "portion", "portions")}</span></h3><ul class="ing-list">${ing}</ul><p class="small muted">Sel et eau ne sont pas comptés. Le poivre n'apparaît que lorsqu'il est un ingrédient principal.</p></section>
       <section aria-labelledby="prep-h"><h3 id="prep-h">Préparation</h3><ol class="steps-tl">${r.instructions.map(s => { const [t, d] = splitStep(scaleStep(s, portions)); return `<li><div>${t ? `<strong class="step-title">${esc(t)}</strong>` : ""}<p>${esc(d)}</p></div></li>`; }).join("")}</ol>
-        ${r.tips && r.tips.length ? `<aside class="tips" aria-label="Astuces de chef"><p class="eyebrow">Astuces de chef</p><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></aside>` : ""}
-        ${r.variants && r.variants.length ? `<aside class="tips" aria-label="Variantes et substitutions"><p class="eyebrow">Variantes et substitutions</p><ul>${r.variants.map(t => `<li>${esc(t)}</li>`).join("")}</ul></aside>` : ""}
+        ${tips.length ? `<aside class="tips" aria-label="Astuces de chef"><p class="eyebrow">Astuces de chef</p><ul>${tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></aside>` : ""}
+        ${variants.length ? `<aside class="tips" aria-label="Variantes et substitutions"><p class="eyebrow">Variantes et substitutions</p><ul>${variants.map(t => `<li>${esc(t)}</li>`).join("")}</ul></aside>` : ""}
         <p class="small muted">Matériel : ${esc(equip)}</p>
         <div class="rate-row"><span class="eyebrow">Votre note</span>${starsHTML(r.id)}</div></section>
     </div>` });

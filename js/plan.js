@@ -3,7 +3,8 @@
    ============================================================ */
 function badgesFor(r, cfg) {
   const prio = [...new Set([...cfg.diets, "vegan", "vegetarien"])];
-  let html = prio.filter(t => r.diet.includes(t)).slice(0, 2).map(t => `<span class="tag">${DIET_LABEL[t]}</span>`).join("");
+  const bad = excludedBy(r, cfg);
+  let html = (bad ? `<span class="tag tag-err">Contient : ${esc(bad)}</span>` : "") + prio.filter(t => r.diet.includes(t)).slice(0, 2).map(t => `<span class="tag">${DIET_LABEL[t]}</span>`).join("");
   if (cfg.seasonal && outOfSeason(r).length) html += `<span class="tag tag-warn" title="Hors saison : ${esc(outOfSeason(r).join(", "))}">Hors saison</span>`;
   return html;
 }
@@ -139,6 +140,8 @@ function refreshPlanMeta() {
   const lv = $("#s-level"); lv.textContent = lvl.label; lv.dataset.l = lvl.id;
   const alerts = [];
   if (over) alerts.push(`<div class="alert tone-err" role="alert"><span><strong>Budget dépassé de ${eur(cost - B)}.</strong> Augmentez le budget, réduisez le nombre de repas ou activez les restes pour le midi.</span></div>`);
+  const risky = [...new Set(filled.map(s => recipeById(s.rid)))].map(r => [r, excludedBy(r, cfg)]).filter(x => x[1]);
+  if (risky.length) alerts.unshift(`<div class="alert tone-err" role="alert"><span><strong>${risky.length} ${plur(risky.length, "plat contient un ingrédient exclu", "plats contiennent un ingrédient exclu")} :</strong> ${esc(risky.map(([r, i]) => `${r.name} (${i})`).join(", "))}. Remplacez-${plur(risky.length, "le", "les")} ou régénérez le planning.</span></div>`);
   if (missing) {
     const h = relaxHints(cfg);
     alerts.push(`<div class="alert tone-warn" role="status"><span><strong>${missing} repas sans recette.</strong> Seules ${poolSize} ${plur(poolSize, "recette respecte", "recettes respectent")} vos filtres, et aucune n'est proposée deux fois.${h.length ? " Pour élargir : " + h.map(x => `${x.label} (${x.count} recettes)`).join(", ") + "." : ""}</span></div>`);

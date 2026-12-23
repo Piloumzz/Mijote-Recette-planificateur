@@ -1,4 +1,4 @@
-/* Ingrédients incompatibles avec chaque tag de régime (définitions de engine.js, DIETS).
+/* Ingrédients incompatibles avec chaque tag de régime (définitions de js/engine.js, DIETS).
    Une règle renvoie true si l'ingrédient est interdit. Les exceptions sont explicites :
    « Tamari (sauce soja sans gluten) », « Jambon de dinde », « Lait de coco », etc. */
 "use strict";

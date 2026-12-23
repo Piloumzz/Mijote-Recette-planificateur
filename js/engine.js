@@ -2,7 +2,8 @@
    MIJOTE : MOTEUR
    Filtres, planning (restes, saison, progression), coûts calculés,
    quantités, liste de courses (placard, formats vendus).
-   Dépend de data/recipes.js, data/catalog.js, data/stores.js et data/store-prices.js.
+   Dépend de data/recipes.js, data/catalog.js, data/allergens.js,
+   data/stores.js et data/store-prices.js.
    ============================================================ */
 const DAYS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 const MEAL_LABEL = { lunch: "Déjeuner", dinner: "Dîner" };
@@ -87,10 +88,45 @@ function sanitizeFixes(raw) {
   });
   return out;
 }
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+/* ---------- exclusions : du mot tapé aux ingrédients ----------
+   Comparaison par mots entiers, au singulier, œ = oe : « ail » n'écarte ni volaille ni corail,
+   « oeufs » écarte bien Œuf mais pas Bœuf. Un nom de famille (allergène, porc, fromage...)
+   écarte tous ses ingrédients : « sésame » écarte aussi le tahini. */
+const wordsOf = s => norm(s).replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/\bsans [a-z]+/g, " ").split(/[^a-z0-9]+/).filter(Boolean).map(w => (w.length > 3 ? w.replace(/[sx]$/, "") : w));
+const EMPTY_WORDS = new Set(["de", "du", "des", "d", "l", "la", "le", "les", "a", "au", "aux", "en", "et", "un", "une"]);
+const phrase = words => " " + words.join(" ") + " ";
+const INGREDIENTS = [...new Set(Object.keys(PRICES).map(k => k.slice(0, k.lastIndexOf("|"))))];
+const FAMILY_BY_ALIAS = new Map([...FAMILIES, ...ALLERGENS].flatMap(f => f.aliases.map(a => [phrase(wordsOf(a)), f])));
+function mentions(text, words) {
+  const t = phrase(wordsOf(text)), friend = words.length === 1 && Object.entries(FALSE_FRIENDS).find(([w]) => wordsOf(w)[0] === words[0]);
+  return t.includes(phrase(words)) && !(friend && friend[1].test(wordsOf(text).join(" ").replace(/^noi /, "noix ")));
+}
+const exclusionCache = new Map();
+/* { label, items } : ingrédients écartés par ce mot. known = false si le mot ne correspond à rien :
+   l'interface doit alors le dire, jamais laisser croire que l'exclusion fonctionne. */
+function exclusion(term) {
+  if (exclusionCache.has(term)) return exclusionCache.get(term);
+  /* « pâtes » (à cuire) et « pâte » (à tarte) deviennent identiques au singulier : lever l'ambiguïté avant. */
+  const text = String(term).trim().replace(/^sans\s+/i, "").replace(/^p[âa]tes$/i, "pâtes alimentaires");
+  const words = wordsOf(text), usable = words.some(w => !EMPTY_WORDS.has(w));
+  const family = usable ? FAMILY_BY_ALIAS.get(phrase(words)) : undefined;
+  const items = usable ? INGREDIENTS.filter(i => (family && family.items.includes(i)) || mentions(i, words)) : [];
+  const res = { label: family ? family.label : String(term), items, known: !!family || items.length > 0 };
+  exclusionCache.set(term, res);
+  return res;
+}
+/* Clé d'une exclusion : « œufs » et « Oeuf » sont la même. */
+const exclusionKey = term => phrase(wordsOf(term));
+/* Texte libre (remplacement, astuce) : contient-il un ingrédient écarté ? */
+function textExcluded(text, term) {
+  const words = wordsOf(term);
+  return (words.some(w => !EMPTY_WORDS.has(w)) && mentions(text, words)) || exclusion(term).items.some(i => mentions(text, wordsOf(i.replace(/\(.*?\)/g, ""))));
+}
 /* Remplacement à proposer, sauf s'il contient un ingrédient exclu par l'utilisateur. */
 function substituteFor(item, exclude = []) {
   const s = own(SUBSTITUTES, item);
-  return s && !exclude.map(norm).filter(Boolean).some(e => norm(s).includes(e)) ? s : null;
+  return s && !exclude.some(e => textExcluded(s, e)) ? s : null;
 }
 
 /* ---------- coûts calculés à partir des ingrédients ---------- */
@@ -120,7 +156,6 @@ function shuffle(arr, rng = Math.random) {
 const totalTime = r => r.prepTime + r.cookTime + (r.waitTime || 0);
 const activeTime = r => r.prepTime + r.cookTime;
 const recipeById = id => RECIPES.find(r => r.id === id);
-const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 const gastroMode = cfg => cfg.styles.includes("gastronomique");
 
 /* ---------- saison ---------- */
@@ -131,9 +166,8 @@ function outOfSeason(r, month = currentMonth()) {
 
 /* ---------- filtres stricts ---------- */
 function excludedBy(r, cfg) {
-  const ex = (cfg.exclude || []).map(norm).filter(Boolean);
-  if (!ex.length) return null;
-  const hit = r.ingredients.find(g => ex.some(e => norm(g.item).includes(e)));
+  const ex = (cfg.exclude || []).map(exclusion);
+  const hit = r.ingredients.find(g => ex.some(e => e.items.includes(g.item)));
   return hit ? hit.item : null;
 }
 function eligible(r, cfg) {
@@ -407,7 +441,7 @@ function buildShopping(plan, P, opts = {}) {
     const count = v.unit === "pièce" ? Math.ceil(v.qty - 1e-9) : v.qty;
     const info = priceInfo(v.item, v.unit, store, opts.fixes), flagged = info.stock !== "courant";
     const g = groups.find(x => x.aisle === (v.pantry ? "Placard" : flagged ? ELSEWHERE : aisleOf(v.item)));
-    const other = flagged ? STORE_IDS.filter(id => id !== store && priceInfo(v.item, v.unit, id, opts.fixes).stock === "courant") : [];
+    const other = flagged ? STORE_IDS.filter(id => id !== store && priceInfo(v.item, v.unit, id, opts.fixes).stock === "courant").slice(0, 2) : [];
     g.items.push({
       key, item: v.item, unit: v.unit, pantry: v.pantry, src: info.src, stock: info.stock,
       cost: v.pantry ? 0 : byBulk(v.unit) ? v.qty * info.price / 1000 : v.qty * info.price,
@@ -472,7 +506,7 @@ const ICON_RULES = [
   [/chou-fleur|brocoli/i, "🥦"], [/patate douce|pommes? de terre|rösti|parmentier/i, "🥔"], [/tofu/i, "🥢"], [/tarte/i, "🥧"],
   [/lentilles|pois chiches|haricots/i, "🫘"]
 ];
-/* Images : générées (img/s = vignette, img/l = grande) ou photo perso (IndexedDB, voir app.js).
+/* Images : générées (img/s = vignette, img/l = grande) ou photo perso (IndexedDB, voir js/recipe.js).
    L'émoji reste dessous : il sert de repli tant que l'image charge, ou si elle n'existe pas. */
 const userPhotos = new Map();
 const artSrc = (r, size) => userPhotos.get(r.id) || `img/${size}/${r.id}.webp`;
