@@ -27,16 +27,40 @@ Netlify ou Cloudflare Pages fonctionnent aussi (glisser-déposer du dossier).
 | --- | --- |
 | `data/recipes.js` | Les recettes, plus les temps de repos, préparations à l'avance et compatibilité restes (`RECIPE_META`, `NO_LEFTOVER`), variantes (`VARIANTS`) et plats adaptés au batch cooking (`BATCH`) |
 | `data/catalog.js` | Prix par ingrédient (`PRICES`), formats vendus (`PACKS`), placard (`PANTRY_RE`), saisons (`SEASONS`) |
+| `data/stores.js` | Enseignes (Aldi, Lidl) : disponibilité estimée à la main (`STORE_STOCK`) et remplacements (`SUBSTITUTES`) |
+| `data/store-prices.js` | Prix relevés par enseigne. Généré par `tools/store-prices.mjs`, sous licence ODbL |
 | `engine.js` | Filtres, génération du planning, coûts, liste de courses, quantités des étapes, validation des sauvegardes importées |
 | `app.js` | Interface |
 | `css/app.css` | Styles (hors de `index.html` pour permettre une CSP stricte) |
 | `theme.js` | Thème clair/sombre appliqué avant le premier rendu |
 | `img/` | Images des recettes : `img/s/<id>.webp` (vignette 320 px) et `img/l/<id>.webp` (fiche 800 px). Générées par `tools/generate-images.mjs` |
-| `tools/` | Outils hors ligne (génération des images, version du cache). Non utilisés par le site |
+| `tools/` | Outils hors ligne (génération des images, prix des enseignes, version du cache). Non utilisés par le site |
 | `tests/` | Tests du moteur, des données et garde-fous de sécurité (`node:test`, aucune dépendance) |
 | `sw.js` | Cache hors ligne. `VERSION` et `IMG_CACHE` sont des empreintes du contenu, calculées par `node tools/sw-version.mjs` : ne pas les modifier à la main |
 
 Le coût de chaque recette est calculé à partir de `PRICES` : modifier un prix met à jour toutes les recettes.
+
+## Choisir son magasin
+
+À l'étape budget ou dans la liste de courses : « Moyenne » (par défaut), Aldi ou Lidl. Le choix change le coût des recettes, donc le budget du planning. Changer de magasin ne modifie pas un planning existant.
+
+Chaque prix de la liste indique son origine, par ordre de priorité :
+
+1. **votre prix** : saisi dans la liste (prix payé et quantité), enregistré sur l'appareil pour cette enseigne seulement ;
+2. **relevé** : médiane des prix relevés depuis 2025 dans l'enseigne, avec leur nombre et la date du dernier ;
+3. **estimé** : prix moyen de `PRICES`, faute de relevé.
+
+La section « À vérifier ou à acheter ailleurs » regroupe les articles incertains, rarement vendus ou notés introuvables. Cette disponibilité est une estimation faite à la main, pas un inventaire : aucune de ces enseignes ne publie son stock.
+
+Mettre à jour les relevés (accès réseau à `prices.openfoodfacts.org` requis, pour l'outil seulement : le site n'appelle aucun service) :
+
+```
+node tools/store-prices.mjs --dry-run   # affiche les prix, et « !! » devant ceux écartés car invraisemblables
+node tools/store-prices.mjs             # réécrit data/store-prices.js
+node tools/sw-version.mjs
+```
+
+La correspondance entre produits relevés et ingrédients est écrite à la main dans `RULES` (`tools/store-prices.mjs`). Pour ajouter une enseigne : l'ajouter à `STORES` et `STORE_STOCK` (`data/stores.js`), à `STORES` dans l'outil, puis relancer celui-ci. Le sélecteur (`.seg-store` dans `css/app.css`) est dimensionné pour trois choix.
 
 ## Ajouter une recette
 
@@ -78,7 +102,7 @@ node contact-sheet.mjs --ids f04,d02 --src img-src                  # planche de
 
 ## Données enregistrées
 
-Tout reste dans le navigateur (stockage local) : réglages, planning, cases cochées, placard, favoris, historique et notes. Rien n'est envoyé sur Internet, les polices sont hébergées dans le dossier `fonts/`. Vider les données du site efface tout.
+Tout reste dans le navigateur (stockage local) : réglages, planning, cases cochées, placard, favoris, historique, notes, magasin et prix corrigés. Rien n'est envoyé sur Internet, les polices sont hébergées dans le dossier `fonts/`. Vider les données du site efface tout.
 
 Onglet Progression, section « Mes données » : **Exporter mes données** télécharge un fichier JSON (réglages, planning, courses, favoris, historique, photos). **Importer une sauvegarde** le restaure, sur le même appareil ou un autre. Exporte régulièrement : Safari sur iPhone peut effacer le stockage d'une application peu utilisée.
 
@@ -106,8 +130,10 @@ Travailler avec git en local (clone, commit, push) plutôt que par l'upload de l
 ## Limites connues
 
 - Prix (estimations 2026, grande surface), calories et protéines sont des estimations, pas des mesures.
+- Aldi et Lidl : peu de prix sont relevés (surtout chez Aldi), beaucoup ne reposent que sur un seul ticket, et les prix varient selon le magasin. Faute de relevé, le prix moyen est utilisé, ce qui surestime sans doute ces enseignes : ne pas s'en servir pour comparer Aldi et Lidl entre eux.
+- Le coût compte les quantités utilisées, pas les paquets entiers : le ticket de caisse sera plus élevé.
 - Avec un seul appareil (seulement micro-ondes, air fryer ou cuiseur vapeur), le choix de recettes reste limité.
 
 ## Licence
 
-[MIT](LICENSE).
+[MIT](LICENSE), sauf `data/store-prices.js` : données issues d'[Open Prices](https://prices.openfoodfacts.org) (Open Food Facts), sous [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).

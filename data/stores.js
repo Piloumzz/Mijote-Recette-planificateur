@@ -1,0 +1,69 @@
+/* ============================================================
+   MIJOTE : enseignes
+   STORES      : choix proposés. "moyenne" = prix moyens de PRICES, comportement d'origine.
+   STORE_STOCK : disponibilité probable dans l'enseigne. Ce sont des ESTIMATIONS faites à la main,
+                 pas un inventaire : l'assortiment change selon le magasin et la semaine.
+                 Tout ingrédient absent des listes est considéré « courant ».
+                 incertain = pas toujours en rayon ; rare = rarement vendu.
+                 Un ingrédient relevé dans data/store-prices.js ne peut pas être « rare » (testé).
+   SUBSTITUTES : remplacement possible, choisi pour respecter les mêmes régimes que l'original
+                 (testé avec tests/diet-rules.js). Pas de fruit à coque proposé en remplacement.
+   ============================================================ */
+const STORES = [
+  { id: "moyenne", label: "Moyenne" },
+  { id: "aldi", label: "Aldi" },
+  { id: "lidl", label: "Lidl" }
+];
+
+const STORE_STOCK = {
+  aldi: {
+    rare: [
+      "Badiane", "Cerfeuil", "Citronnelle", "Crozets", "Cèpes séchés", "Ditalini", "Estragon", "Farine T00", "Farine de pois chiches",
+      "Feuilles à gyoza", "Filet de lotte", "Filet de rouget", "Gochujang", "Joue de bœuf", "Miso blanc", "Mélasse de grenade",
+      "Orecchiette", "Paneer", "Riz carnaroli", "Sauge", "Sumac", "Tahini", "Tamari (sauce soja sans gluten)"
+    ],
+    incertain: [
+      "Agar-agar", "Agneau haché", "Aneth", "Betterave crue", "Bière brune", "Boulgour", "Carré d'agneau", "Dinde hachée", "Dés de dinde fumée",
+      "Farine de sarrasin", "Fenouil", "Feuilles de brick", "Filet de bar", "Filet de bœuf", "Filet de dorade", "Filet de truite",
+      "Fond de veau (déshydraté)", "Fond de volaille (déshydraté)", "Galettes de riz", "Gambas crues entières", "Garam masala", "Girolles",
+      "Graines de coriandre", "Graines de cumin", "Graines de moutarde", "Graines de sésame", "Grenade", "Haricots noirs (boîte)", "Harissa",
+      "Huile de sésame", "Moules", "Noix de Saint-Jacques", "Nouilles ramen", "Orzo", "Paleron de bœuf", "Panais", "Panko", "Pavé de thon",
+      "Pecorino", "Petits oignons grelots", "Piment d'Espelette", "Pois gourmands", "Polenta", "Pousses de soja", "Ras el hanout",
+      "Ravioles du Dauphiné", "Safran", "Sauce nuoc-mâm", "Suprême de volaille fermière", "Tofu ferme", "Tortilla de maïs",
+      "Vinaigre de riz", "Épaule de veau"
+    ]
+  },
+  lidl: {
+    rare: [
+      "Badiane", "Cerfeuil", "Citronnelle", "Crozets", "Ditalini", "Estragon", "Farine T00", "Farine de pois chiches", "Feuilles à gyoza",
+      "Filet de lotte", "Filet de rouget", "Gochujang", "Joue de bœuf", "Miso blanc", "Mélasse de grenade", "Paneer", "Riz carnaroli",
+      "Sauge", "Sumac", "Tamari (sauce soja sans gluten)"
+    ],
+    incertain: [
+      "Agar-agar", "Agneau haché", "Aneth", "Bière brune", "Carré d'agneau", "Cèpes séchés", "Dinde hachée", "Dés de dinde fumée",
+      "Farine de sarrasin", "Feuilles de brick", "Filet de bar", "Filet de bœuf", "Filet de dorade", "Fond de veau (déshydraté)",
+      "Fond de volaille (déshydraté)", "Galettes de riz", "Garam masala", "Girolles", "Graines de coriandre", "Graines de cumin",
+      "Graines de moutarde", "Grenade", "Haricots noirs (boîte)", "Huile de sésame", "Moules", "Nouilles ramen", "Orecchiette", "Orzo",
+      "Paleron de bœuf", "Panko", "Pavé de thon", "Pecorino", "Petits oignons grelots", "Piment d'Espelette", "Pois gourmands", "Polenta",
+      "Ras el hanout", "Safran", "Sauce nuoc-mâm", "Suprême de volaille fermière", "Tortilla de maïs", "Vinaigre de riz", "Épaule de veau"
+    ]
+  }
+};
+
+const SUBSTITUTES = {
+  "Agneau haché": "bœuf haché", "Aneth": "ciboulette", "Betterave crue": "betterave cuite sous vide", "Boulgour": "semoule",
+  "Carré d'agneau": "côtelettes d'agneau", "Cerfeuil": "persil plat", "Citronnelle": "zeste de citron vert", "Crozets": "coquillettes",
+  "Cèpes séchés": "champignons de Paris", "Dinde hachée": "escalope de dinde hachée au couteau", "Ditalini": "coquillettes",
+  "Dés de dinde fumée": "jambon de dinde coupé en dés", "Estragon": "persil plat", "Farine T00": "farine de blé T45",
+  "Feuilles de brick": "pâte filo", "Filet de bar": "dos de cabillaud", "Filet de bœuf": "pavé de rumsteck de bœuf", "Filet de dorade": "filet de colin",
+  "Filet de lotte": "dos de cabillaud", "Filet de rouget": "filet de colin", "Filet de truite": "pavé de saumon",
+  "Gambas crues entières": "crevettes décortiquées", "Girolles": "champignons de Paris", "Gochujang": "harissa, en moindre quantité",
+  "Graines de coriandre": "coriandre moulue", "Graines de cumin": "cumin moulu", "Haricots noirs (boîte)": "haricots rouges",
+  "Joue de bœuf": "bœuf à bourguignon", "Moules": "moules surgelées", "Mélasse de grenade": "vinaigre balsamique et une pincée de sucre",
+  "Nouilles ramen": "nouilles chinoises", "Orecchiette": "penne", "Orzo": "coquillettes", "Paleron de bœuf": "bœuf à bourguignon",
+  "Panais": "carotte", "Paneer": "tofu ferme", "Panko": "chapelure", "Pavé de thon": "pavé de saumon", "Pecorino": "parmesan",
+  "Petits oignons grelots": "échalotes", "Piment d'Espelette": "paprika doux et une pointe de piment", "Pois gourmands": "haricots verts",
+  "Ras el hanout": "cumin, coriandre moulue et cannelle", "Riz carnaroli": "riz arborio", "Safran": "curcuma, pour la couleur seulement",
+  "Sauge": "thym", "Sumac": "zeste de citron", "Suprême de volaille fermière": "blanc de poulet", "Vinaigre de riz": "vinaigre de cidre",
+  "Épaule de veau": "sauté de dinde"
+};

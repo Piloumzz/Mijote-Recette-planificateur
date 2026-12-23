@@ -2,7 +2,7 @@
    MIJOTE : MOTEUR
    Filtres, planning (restes, saison, progression), coûts calculés,
    quantités, liste de courses (placard, formats vendus).
-   Dépend de data/recipes.js et data/catalog.js.
+   Dépend de data/recipes.js, data/catalog.js, data/stores.js et data/store-prices.js.
    ============================================================ */
 const DAYS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 const MEAL_LABEL = { lunch: "Déjeuner", dinner: "Dîner" };
@@ -51,18 +51,65 @@ const LEVELS = [
   { min: 30, name: "Chef de partie", diff: 3 }
 ];
 
-/* ---------- coûts calculés à partir des ingrédients ---------- */
-function ingredientCost(g) {
-  const p = PRICES[g.item + "|" + g.unit];
-  if (p === undefined) return 0;
-  return g.unit === "g" || g.unit === "ml" ? g.baseQty * p / 1000 : g.baseQty * p;
+/* ---------- enseignes : prix et disponibilité ----------
+   Ordre de priorité d'un prix : saisi par l'utilisateur, relevé dans l'enseigne, moyenne.
+   fixes = { aldi: { "Riz basmati|g": { p: 1.49, q: 500 } | { out: true } }, lidl: {...} }
+   p = prix payé en euros, q = quantité achetée dans l'unité de l'ingrédient, out = introuvable. */
+const STORE_LABEL = Object.fromEntries(STORES.map(s => [s.id, s.label]));
+const STORE_IDS = Object.keys(STORE_STOCK); /* enseignes réelles, sans « moyenne » */
+const STOCK_LABEL = { incertain: "pas toujours en rayon", rare: "rarement vendu", out: "introuvable d'après vous" };
+const FIX_LIMITS = { price: 500, qty: 20000 };
+const own = (o, k) => (o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined);
+const byBulk = unit => unit === "g" || unit === "ml"; /* prix au kilo ou au litre */
+function priceInfo(item, unit, store = "moyenne", fixes = {}) {
+  const key = item + "|" + unit, avg = own(PRICES, key), real = STORE_IDS.includes(store);
+  const fix = real ? own(own(fixes, store), key) : undefined, rec = real ? own(STORE_PRICES[store], key) : undefined;
+  const stock = !real ? "courant" : fix ? (fix.out ? "out" : "courant") : STORE_STOCK[store].rare.includes(item) ? "rare" : STORE_STOCK[store].incertain.includes(item) ? "incertain" : "courant";
+  if (fix && !fix.out) return { price: byBulk(unit) ? fix.p * 1000 / fix.q : fix.p / fix.q, src: "perso", stock, rec };
+  /* introuvable ici : l'article sera acheté ailleurs, donc compté au prix moyen */
+  if (rec && !fix) return { price: rec[0], src: "releve", stock, rec };
+  return { price: avg, src: "estime", stock, rec };
 }
-RECIPES.forEach(r => { r.costPerPerson = Math.round(r.ingredients.reduce((s, g) => s + ingredientCost(g), 0) * 100) / 100; });
+/* Contrôle des corrections venant du stockage ou d'un fichier importé : clés connues, nombres bornés. */
+function sanitizeFixes(raw) {
+  const out = {};
+  STORE_IDS.forEach(id => {
+    out[id] = {};
+    const src = own(raw, id);
+    if (src === null || typeof src !== "object" || Array.isArray(src)) return;
+    Object.keys(PRICES).forEach(key => {
+      const f = own(src, key);
+      if (f === null || typeof f !== "object") return;
+      const p = own(f, "p"), q = own(f, "q");
+      if (own(f, "out") === true) out[id][key] = { out: true };
+      else if (Number.isFinite(p) && p > 0 && p <= FIX_LIMITS.price && Number.isFinite(q) && q > 0 && q <= FIX_LIMITS.qty) out[id][key] = { p, q };
+    });
+  });
+  return out;
+}
+/* Remplacement à proposer, sauf s'il contient un ingrédient exclu par l'utilisateur. */
+function substituteFor(item, exclude = []) {
+  const s = own(SUBSTITUTES, item);
+  return s && !exclude.map(norm).filter(Boolean).some(e => norm(s).includes(e)) ? s : null;
+}
+
+/* ---------- coûts calculés à partir des ingrédients ---------- */
+let MIN_COST = 0;
+function ingredientCost(g, store, fixes) {
+  const p = priceInfo(g.item, g.unit, store, fixes).price;
+  if (p === undefined) return 0;
+  return byBulk(g.unit) ? g.baseQty * p / 1000 : g.baseQty * p;
+}
+/* Recalcule le coût de toutes les recettes pour une enseigne : le budget du planning suit. */
+function applyStore(store, fixes) {
+  RECIPES.forEach(r => { r.costPerPerson = Math.round(r.ingredients.reduce((s, g) => s + ingredientCost(g, store, fixes), 0) * 100) / 100; });
+  MIN_COST = Math.min(...RECIPES.filter(r => isMain(r) && r.category !== "gastronomique").map(r => r.costPerPerson));
+}
+applyStore();
 /* Un ingrédient absent de PRICES compterait 0 € sans prévenir : on le signale en console
    (et tests/data.test.js fait échouer la CI). */
 const MISSING_PRICES = RECIPES.flatMap(r => r.ingredients.filter(g => PRICES[g.item + "|" + g.unit] === undefined).map(g => `${r.id} : ${g.item} (${g.unit})`));
 if (MISSING_PRICES.length && typeof console !== "undefined") console.warn("Mijote : prix manquant dans data/catalog.js (compté 0 €) :\n" + MISSING_PRICES.join("\n"));
-const MIN_COST = Math.min(...RECIPES.filter(r => isMain(r) && r.category !== "gastronomique").map(r => r.costPerPerson));
 
 /* ---------- utilitaires ---------- */
 function shuffle(arr, rng = Math.random) {
@@ -310,7 +357,8 @@ function recipeIngredientLine(ing, P) {
 }
 
 /* ---------- liste de courses ---------- */
-const AISLES = ["Fruits & Légumes", "Boucherie / Poissonnerie", "Produits frais", "Épicerie", "Placard"];
+const ELSEWHERE = "À vérifier ou à acheter ailleurs";
+const AISLES = [ELSEWHERE, "Fruits & Légumes", "Boucherie / Poissonnerie", "Produits frais", "Épicerie", "Placard"];
 function aisleOf(name) {
   const n = name.toLowerCase();
   if (PANTRY_RE.test(name)) return "Placard";
@@ -339,7 +387,10 @@ function packHint(item, unit, q) {
   const n = Math.ceil(q / p[0] - 1e-9);
   return n + " × " + p[1];
 }
-function buildShopping(plan, P) {
+/* opts : { store, fixes, exclude }. Sans enseigne, la liste est classée par rayon uniquement.
+   Avec une enseigne, les articles incertains ou introuvables passent dans la section ELSEWHERE. */
+function buildShopping(plan, P, opts = {}) {
+  const store = opts.store || "moyenne";
   const acc = new Map();
   plan.slots.forEach(sl => {
     if (!sl.rid) return;
@@ -354,9 +405,13 @@ function buildShopping(plan, P) {
   const groups = AISLES.map(a => ({ aisle: a, items: [] }));
   acc.forEach((v, key) => {
     const count = v.unit === "pièce" ? Math.ceil(v.qty - 1e-9) : v.qty;
-    const g = groups.find(x => x.aisle === (v.pantry ? "Placard" : aisleOf(v.item)));
+    const info = priceInfo(v.item, v.unit, store, opts.fixes), flagged = info.stock !== "courant";
+    const g = groups.find(x => x.aisle === (v.pantry ? "Placard" : flagged ? ELSEWHERE : aisleOf(v.item)));
+    const other = flagged ? STORE_IDS.filter(id => id !== store && priceInfo(v.item, v.unit, id, opts.fixes).stock === "courant") : [];
     g.items.push({
-      key, item: v.item, pantry: v.pantry,
+      key, item: v.item, unit: v.unit, pantry: v.pantry, src: info.src, stock: info.stock,
+      cost: v.pantry ? 0 : byBulk(v.unit) ? v.qty * info.price / 1000 : v.qty * info.price,
+      hint: flagged ? [STOCK_LABEL[info.stock], other.length ? "plutôt chez " + other.map(id => STORE_LABEL[id]).join(" ou ") : "", substituteFor(v.item, opts.exclude) ? "à défaut : " + substituteFor(v.item, opts.exclude) : ""].filter(Boolean).join(" · ") : "",
       name: !v.pantry && v.unit === "pièce" ? plural(v.item, count) : v.item,
       qty: v.pantry ? "" : fmtShopQty(v.qty, v.unit),
       pack: v.pantry ? "" : packHint(v.item, v.unit, v.qty)
@@ -371,7 +426,7 @@ function shoppingText(groups, checked, pantryOwned, header) {
     const items = g.items.filter(it => !(it.pantry && pantryOwned.has(it.item)));
     if (!items.length) return;
     lines.push(g.aisle === "Placard" ? "Placard (à vérifier)" : g.aisle);
-    items.forEach(it => lines.push("[" + (checked.has(it.key) ? "x" : " ") + "] " + (it.qty ? it.qty + " " : "") + it.name + (it.pack ? " (" + it.pack + ")" : "")));
+    items.forEach(it => lines.push("[" + (checked.has(it.key) ? "x" : " ") + "] " + (it.qty ? it.qty + " " : "") + it.name + (it.pack ? " (" + it.pack + ")" : "") + (it.hint && !it.pantry ? " [" + it.hint + "]" : "")));
     lines.push("");
   });
   return lines.join("\n").trim();
@@ -456,7 +511,8 @@ function sanitizeBackup(raw) {
     equip: strs(c.equip, EQUIP.length, 30, known(EQUIP)),
     exclude: strs(c.exclude, BACKUP_LIMITS.exclude, BACKUP_LIMITS.excludeLen, x => x.trim() !== ""),
     leftovers: c.leftovers === true, seasonal: c.seasonal !== false,
-    level: LEVEL_VALUES.includes(c.level) ? c.level : "adaptive"
+    level: LEVEL_VALUES.includes(c.level) ? c.level : "adaptive",
+    store: known(STORES)(c.store) ? c.store : "moyenne"
   };
   if (!cfg.equip.length) cfg.equip = ["base"];
   const history = {};
@@ -484,7 +540,7 @@ function sanitizeBackup(raw) {
     checked: strs(d.checked, BACKUP_LIMITS.strings, BACKUP_LIMITS.keyLen),
     pantry: strs(d.pantry, BACKUP_LIMITS.strings, BACKUP_LIMITS.keyLen),
     favorites: strs(d.favorites, RECIPES.length, 10, x => !!recipeById(x)),
-    history
+    history, storeFixes: sanitizeFixes(d.storeFixes)
   };
   const photos = {};
   if (isObj(raw.photos)) Object.entries(raw.photos).forEach(([id, url]) => {

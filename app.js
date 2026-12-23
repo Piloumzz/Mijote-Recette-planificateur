@@ -99,7 +99,7 @@ const EQUIP_ICON = {
   vapeur: svg('<path d="M4 13h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M3 13h18"/><path d="M9 4c-1 1.2 1 2.3 0 3.5M12 4c-1 1.2 1 2.3 0 3.5M15 4c-1 1.2 1 2.3 0 3.5"/>', 22)
 };
 const STYLE_COLOR = { proteine: "#E5533D", fastfood: "#E89B12", sain: "#2F9A63", vegan: "#6FAE2E", mediterraneen: "#2C7BC0", express: "#8A5CF0", economique: "#109C97", gastronomique: "#9B2C4F" };
-const AISLE_COLOR = { "Fruits & Légumes": "#2F9A63", "Boucherie / Poissonnerie": "#E5533D", "Épicerie": "#E89B12", "Produits frais": "#2C7BC0", "Placard": "#8A8F98" };
+const AISLE_COLOR = { [ELSEWHERE]: "#D9921A", "Fruits & Légumes": "#2F9A63", "Boucherie / Poissonnerie": "#E5533D", "Épicerie": "#E89B12", "Produits frais": "#2C7BC0", "Placard": "#8A8F98" };
 const DIFF_LABEL = ["", "Facile", "Intermédiaire", "Avancé"];
 const diffPill = d => `<span class="pill diff" data-d="${d}" title="Difficulté"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${DIFF_LABEL[d]}</span>`;
 const fmtDur = m => (m >= 90 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : `${m} min`);
@@ -110,16 +110,16 @@ const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet"
    ÉTAT ET SAUVEGARDE LOCALE
    ============================================================ */
 const STORE_KEY = "mijote-v1";
-const defaultCfg = () => ({ days: { 0: "dinner", 1: "dinner", 2: "dinner", 3: "dinner", 4: "dinner" }, people: 2, budget: 80, styles: [], diets: [], equip: ["base", "four"], exclude: [], leftovers: false, seasonal: true, level: "adaptive" });
+const defaultCfg = () => ({ days: { 0: "dinner", 1: "dinner", 2: "dinner", 3: "dinner", 4: "dinner" }, people: 2, budget: 80, styles: [], diets: [], equip: ["base", "four"], exclude: [], leftovers: false, seasonal: true, level: "adaptive", store: "moyenne" });
 const state = {
   tab: "plan", view: "wizard", step: 0, cfg: defaultCfg(), plan: null,
-  checked: new Set(), pantry: new Set(), favorites: new Set(), history: {},
+  checked: new Set(), pantry: new Set(), favorites: new Set(), history: {}, storeFixes: sanitizeFixes(),
   catalog: { q: "", course: [], styles: [], diff: [], time: "all", fav: false, compatible: false, season: false, batch: false },
   picker: null, busy: false, shop: null
 };
 const snapshot = () => ({
   v: 1, tab: state.tab, view: state.view, cfg: state.cfg, plan: state.plan,
-  checked: [...state.checked], pantry: [...state.pantry], favorites: [...state.favorites], history: state.history,
+  checked: [...state.checked], pantry: [...state.pantry], favorites: [...state.favorites], history: state.history, storeFixes: state.storeFixes,
   catalog: state.catalog
 });
 let storeLocked = false; /* vrai pendant un import : empêche pagehide de réécrire l'ancien état */
@@ -134,6 +134,9 @@ function load() {
   try { d = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { d = null; }
   if (!d) return;
   state.cfg = { ...defaultCfg(), ...(d.cfg || {}) };
+  if (!STORE_LABEL[state.cfg.store]) state.cfg.store = "moyenne";
+  state.storeFixes = sanitizeFixes(d.storeFixes);
+  applyStore(state.cfg.store, state.storeFixes);
   state.checked = new Set(d.checked || []);
   state.pantry = new Set(d.pantry || []);
   state.favorites = new Set((d.favorites || []).filter(id => recipeById(id)));
@@ -251,7 +254,7 @@ function stepValues() {
     c.styles.length ? (c.styles.length === 1 ? STYLE_LABEL[c.styles[0]] : `${c.styles.length} styles`) : "Tous les styles",
     (c.diets.length ? (c.diets.length === 1 ? DIET_LABEL[c.diets[0]] : `${c.diets.length} restrictions`) : "Aucune restriction") + (c.exclude.length ? ` · ${c.exclude.length} exclu${c.exclude.length > 1 ? "s" : ""}` : ""),
     `${c.equip.length} ${plur(c.equip.length, "appareil", "appareils")}`,
-    `${eur(c.budget)}${gastroMode(c) ? " indicatif" : ""} · ${lvl}`
+    `${eur(c.budget)}${gastroMode(c) ? " indicatif" : ""} · ${lvl}${c.store !== "moyenne" ? " · " + STORE_LABEL[c.store] : ""}`
   ];
 }
 function updateStepValues() {
@@ -468,6 +471,22 @@ function stepEquip() {
   return `<div class="opts">${EQUIP.map(e => optCard("data-equip", e.id, e.label, e.desc, state.cfg.equip.includes(e.id), EQUIP_ICON[e.id])).join("")}</div>${poolBox}`;
 }
 
+/* ----- choix de l'enseigne (étape budget et liste de courses) ----- */
+const isRealStore = () => STORE_IDS.includes(state.cfg.store);
+const storeSeg = name => `<div class="seg seg-store" role="radiogroup" aria-label="Magasin où vous faites vos courses" data-st="${esc(state.cfg.store)}"><span class="seg-thumb" aria-hidden="true"></span>
+        ${STORES.map(x => `<label><input type="radio" class="vh" name="${name}" value="${x.id}" data-store ${state.cfg.store === x.id ? "checked" : ""}><span>${esc(x.label)}</span></label>`).join("")}</div>`;
+function storeNote() {
+  if (!isRealStore()) return "Prix moyens en grande surface. Choisissez une enseigne pour utiliser ses prix, dans le budget comme dans la liste de courses.";
+  const n = Object.keys(STORE_PRICES[state.cfg.store]).length, all = Object.keys(PRICES).length, mine = Object.values(state.storeFixes[state.cfg.store]).filter(f => !f.out).length;
+  return `${STORE_LABEL[state.cfg.store]} : ${n} prix relevés sur ${all}${mine ? `, ${mine} ${plur(mine, "saisi", "saisis")} par vous` : ""}. Le reste est estimé au prix moyen. Vous pouvez corriger chaque prix dans la liste de courses.`;
+}
+function setStore(id) {
+  if (!STORE_LABEL[id]) return;
+  state.cfg.store = id;
+  applyStore(id, state.storeFixes);
+  persist();
+}
+
 /* ----- étape 6 : budget et niveau ----- */
 function stepBudget() {
   const b = state.cfg.budget, lvl = levelFor(state.history);
@@ -489,6 +508,11 @@ function stepBudget() {
       <p id="b-text" class="b-text"></p>
       <p id="b-warn" class="alert tone-warn" role="status" hidden></p>
       <p id="b-gastro" class="alert tone-info" hidden><span><strong>Gamme gastronomique cochée :</strong> le budget devient indicatif, le planning privilégie la qualité. Le coût réel reste affiché.</span></p>
+    </div>
+    <div class="prefs">
+      <p class="eyebrow">Magasin</p>
+      ${storeSeg("store")}
+      <p class="opt-desc" id="store-desc">${esc(storeNote())}</p>
     </div>
     <div class="prefs">
       <p class="eyebrow">Niveau de cuisine</p>
@@ -663,7 +687,7 @@ function renderPlan({ intro = false, prev = null } = {}) {
       </header>
       <section class="stats" aria-label="Résumé du budget et de la nutrition">
         <div class="stat stat-cost" id="stat-cost">
-          <div class="stat-row"><p class="eyebrow">Coût estimé</p><span class="level" id="s-level"></span></div>
+          <div class="stat-row"><p class="eyebrow">Coût estimé${isRealStore() ? " · " + esc(STORE_LABEL[cfg.store]) : ""}</p><span class="level" id="s-level"></span></div>
           <p class="stat-num"><span id="s-cost" data-v="${prev ? prev.cost : 0}"></span><span class="stat-of">sur ${eur(cfg.budget)}</span></p>
           <div class="meter" id="s-meter" role="progressbar" aria-label="Coût estimé par rapport au budget" aria-valuemin="0" aria-valuemax="100"><span id="s-bar"${prev ? ` style="width:${prev.bar}"` : ""}></span></div>
           <p class="small stat-note" id="s-note"></p>
@@ -1197,7 +1221,7 @@ function assignFromPicker(rid) {
 /* ----- liste de courses ----- */
 function shoppingHeader() {
   const meals = state.plan.slots.filter(s => s.rid).length, P = state.cfg.people;
-  return `Liste de courses Mijote : ${P} ${plur(P, "personne", "personnes")}, ${meals} repas`;
+  return `Liste de courses Mijote${isRealStore() ? " (" + STORE_LABEL[state.cfg.store] + ")" : ""} : ${P} ${plur(P, "personne", "personnes")}, ${meals} repas`;
 }
 const RING_C = 2 * Math.PI * 26;
 function updateChecked() {
@@ -1210,33 +1234,108 @@ function updateChecked() {
   const pct = $("#ring-pct");
   if (pct) pct.textContent = Math.round((n / total) * 100) + "%";
 }
-function openShopping(opener) {
-  const groups = buildShopping(state.plan, state.cfg.people);
+const SRC_LABEL = { perso: "votre prix", releve: "relevé", estime: "estimé" };
+const shopKey = key => { const k = key.lastIndexOf("|"); return [key.slice(0, k), key.slice(k + 1)]; };
+const perUnit = (v, unit) => eur(Math.round(v * 100) / 100) + (unit === "g" ? " le kilo" : unit === "ml" ? " le litre" : ` par ${UNIT_LABEL[unit] || unit}`);
+let shopEdit = null; /* article dont le prix est en cours de correction */
+
+/* D'où vient le prix affiché : relevé daté, prix moyen ou prix saisi. */
+function priceSource(item, unit) {
+  const store = state.cfg.store, label = STORE_LABEL[store], info = priceInfo(item, unit, store, state.storeFixes), rec = info.rec;
+  const out = [];
+  if (info.src === "perso") out.push(`Votre prix : ${perUnit(info.price, unit)}.`);
+  if (rec) {
+    const [y, m] = rec[2].split("-");
+    out.push(`Relevé chez ${label} : ${perUnit(rec[0], unit)}, ${rec[1] > 1 ? `médiane de ${rec[1]} prix, le dernier` : "un seul prix,"} en ${MONTHS[+m - 1]} ${y}${rec[3] ? `, converti avec un poids moyen de ${rec[3]} g pièce` : ""}.`);
+  } else out.push(`Aucun relevé chez ${label}. Prix moyen en grande surface : ${perUnit(PRICES[item + "|" + unit], unit)}.`);
+  return out.join(" ");
+}
+function fixForm(it) {
+  const fix = state.storeFixes[state.cfg.store][it.key], bulk = byBulk(it.unit);
+  const q = fix && fix.q ? fix.q : PACKS[it.item] ? PACKS[it.item][0] : bulk ? 1000 : 1;
+  return `<form class="fix-form" id="fix-form" data-key="${esc(it.key)}">
+    <p class="small muted">${esc(priceSource(it.item, it.unit))}</p>
+    <div class="fix-fields">
+      <label><span class="small strong">Prix payé (€)</span><input class="field" name="p" type="number" min="0.01" max="${FIX_LIMITS.price}" step="any" inputmode="decimal" required value="${fix && fix.p ? fix.p : ""}"></label>
+      <label><span class="small strong">Pour quelle quantité (${esc(UNIT_LABEL[it.unit] || it.unit)})</span><input class="field" name="q" type="number" min="1" max="${FIX_LIMITS.qty}" step="any" inputmode="decimal" required value="${q}"></label>
+    </div>
+    <div class="fix-actions"><button type="submit" class="btn btn-primary btn-sm">Enregistrer</button>${fix && fix.out ? "" : '<button type="button" class="btn btn-ghost btn-sm" data-fix="out">Introuvable ici</button>'}${fix ? '<button type="button" class="btn btn-ghost btn-sm" data-fix="reset">Effacer ma correction</button>' : ""}</div>
+  </form>`;
+}
+function shopRow(it) {
+  const real = isRealStore(), open = real && shopEdit === it.key;
+  return `<li><div class="shop-row"><label class="check"><input type="checkbox" class="vh" data-item="${esc(it.key)}" ${state.checked.has(it.key) ? "checked" : ""}><span class="tick" aria-hidden="true">${TICK}</span><span class="qty">${esc(it.qty)}</span><span class="txt">${esc(it.name)}${it.pack ? `<span class="pack">${esc(it.pack)}</span>` : ""}${it.hint ? `<span class="pack stock-hint">${esc(it.hint)}</span>` : ""}</span></label>${real
+    ? `<button type="button" class="price-btn" data-price="${esc(it.key)}" aria-expanded="${open}" aria-label="${esc(`${it.name} : ${eur(Math.round(it.cost * 100) / 100)}, prix ${SRC_LABEL[it.src]}. Corriger`)}"><b>${eur(Math.round(it.cost * 100) / 100)}</b><span class="src" data-src="${it.src}">${SRC_LABEL[it.src]}</span></button>` : ""}</div>${open ? fixForm(it) : ""}</li>`;
+}
+function shopBody() {
+  const groups = buildShopping(state.plan, state.cfg.people, { store: state.cfg.store, fixes: state.storeFixes, exclude: state.cfg.exclude });
   state.shop = groups;
   const main = groups.filter(g => g.aisle !== "Placard"), pantry = groups.find(g => g.aisle === "Placard");
-  const total = main.reduce((s, g) => s + g.items.length, 0);
-  const meals = state.plan.slots.filter(s => s.rid).length, P = state.cfg.people;
-  const canShare = !!navigator.share;
-  openModal({ opener, html: `
+  const items = main.flatMap(g => g.items), total = items.length;
+  const meals = state.plan.slots.filter(s => s.rid).length, P = state.cfg.people, real = isRealStore();
+  const sum = items.reduce((s, it) => s + it.cost, 0), sure = items.reduce((s, it) => s + (it.src === "estime" ? 0 : it.cost), 0);
+  return `
     <header class="shop-head">
       <div class="ring" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="26" class="ring-track"/><circle cx="32" cy="32" r="26" class="ring-fill" id="ring-fill" stroke-dasharray="${RING_C}" stroke-dashoffset="${RING_C}"/></svg><b id="ring-pct">0%</b></div>
       <div class="shop-title"><h2 id="dlg-title">Liste de courses</h2><p class="muted small">${total} ${plur(total, "article", "articles")} · ${meals} repas · ${P} ${plur(P, "personne", "personnes")}</p><p id="shop-count" class="small strong" aria-live="polite"></p></div>
       <button type="button" class="x-btn" data-close aria-label="Fermer la liste de courses">${CLOSE}</button>
     </header>
+    <section class="shop-store" aria-label="Magasin et total">
+      ${storeSeg("shop-store")}
+      <p class="shop-total" role="status"><span>Total estimé${real ? " chez " + esc(STORE_LABEL[state.cfg.store]) : ""}</span><b>${eur(Math.round(planCost(state.plan, P) * 100) / 100)}</b></p>
+      <p class="small muted">${real ? `${sum ? Math.round(sure / sum * 100) : 0} % du montant hors placard vient de prix relevés ou saisis par vous, le reste est estimé. Touchez un prix pour le corriger. ` : ""}Calculé sur les quantités utilisées, placard compris : le ticket de caisse sera plus élevé, car les paquets s'achètent entiers.</p>
+    </section>
     ${main.map(g => `
-      <section class="aisle" aria-label="${esc(g.aisle)}" style="--c:${AISLE_COLOR[g.aisle]}">
+      <section class="aisle${g.aisle === ELSEWHERE ? " aisle-check" : ""}" aria-label="${esc(g.aisle)}" style="--c:${AISLE_COLOR[g.aisle]}">
         <h3 class="aisle-title"><span><i></i>${esc(g.aisle)}</span><span>${g.items.length}</span></h3>
-        <ul>${g.items.map(it => `<li><label class="check"><input type="checkbox" class="vh" data-item="${esc(it.key)}" ${state.checked.has(it.key) ? "checked" : ""}><span class="tick" aria-hidden="true">${TICK}</span><span class="qty">${esc(it.qty)}</span><span class="txt">${esc(it.name)}${it.pack ? `<span class="pack">${esc(it.pack)}</span>` : ""}</span></label></li>`).join("")}</ul>
+        ${g.aisle === ELSEWHERE ? `<p class="small muted pantry-note">Disponibilité estimée, pas un inventaire du magasin. Si l'article est en rayon, saisissez son prix : il rejoindra la liste normale.</p>` : ""}
+        <ul>${g.items.map(shopRow).join("")}</ul>
       </section>`).join("")}
     ${pantry ? `<section class="aisle pantry" aria-label="Placard" style="--c:${AISLE_COLOR.Placard}">
       <h3 class="aisle-title"><span><i></i>Placard : à vérifier</span><span>${pantry.items.length}</span></h3>
       <p class="small muted pantry-note">Épices, huiles et condiments : cochez ce que vous avez déjà. Mijote s'en souvient pour les semaines suivantes et les retire de la liste partagée.</p>
-      <ul class="pantry-grid">${pantry.items.map(it => `<li><label class="check check-sm"><input type="checkbox" class="vh" data-pantry="${esc(it.item)}" ${state.pantry.has(it.item) ? "checked" : ""}><span class="tick" aria-hidden="true">${TICK}</span><span class="txt">${esc(it.name)}</span></label></li>`).join("")}</ul>
+      <ul class="pantry-grid">${pantry.items.map(it => `<li><label class="check check-sm"><input type="checkbox" class="vh" data-pantry="${esc(it.item)}" ${state.pantry.has(it.item) ? "checked" : ""}><span class="tick" aria-hidden="true">${TICK}</span><span class="txt">${esc(it.name)}${it.hint ? `<span class="pack stock-hint">${esc(it.hint)}</span>` : ""}</span></label></li>`).join("")}</ul>
     </section>` : ""}
-    <div id="copy-fallback" class="copy-fallback" hidden><label for="copy-area" class="small muted">Copie automatique impossible : sélectionnez et copiez ce texte.</label><textarea id="copy-area" rows="8" readonly></textarea></div>`,
+    ${real ? '<p class="small muted shop-credit">Prix relevés : Open Prices (prices.openfoodfacts.org), projet Open Food Facts, licence ODbL.</p>' : ""}
+    <div id="copy-fallback" class="copy-fallback" hidden><label for="copy-area" class="small muted">Copie automatique impossible : sélectionnez et copiez ce texte.</label><textarea id="copy-area" rows="8" readonly></textarea></div>`;
+}
+function openShopping(opener) {
+  const canShare = !!navigator.share;
+  shopEdit = null;
+  openModal({ opener, html: shopBody(),
     footer: `<button type="button" class="btn btn-ghost" data-close>Fermer</button>${canShare ? `<button type="button" class="btn btn-ghost" id="share-btn">${ICON.share}<span>Partager</span></button>` : ""}<button type="button" class="btn btn-primary" id="copy-btn">${ICON.copy}<span class="lbl">Copier la liste</span></button>` });
   requestAnimationFrame(() => requestAnimationFrame(updateChecked));
   enter($$("#modal-root .aisle"), { y: 14, delay: 180, step: 70, dur: 620 });
+}
+/* Redessine la liste ouverte sans perdre la position de lecture ni le focus clavier. */
+function refreshShopping(focus) {
+  const box = $("#modal-root .sheet-scroll"), y = box.scrollTop;
+  box.innerHTML = shopBody();
+  box.scrollTop = y;
+  updateChecked();
+  const el = focus && focus();
+  if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "nearest" }); }
+}
+const priceBtn = key => $$("#modal-root [data-price]").find(b => b.dataset.price === key);
+/* Les prix ont changé : le planning affiché derrière la liste doit suivre. */
+function refreshPlanPrices() {
+  if (state.tab !== "plan" || state.view !== "plan" || !$("#plan")) return;
+  const prev = { cost: $("#s-cost").dataset.v, kcal: $("#s-kcal").dataset.v, prot: $("#s-prot").dataset.v, bar: $("#s-bar").style.width }, y = window.scrollY;
+  renderPlan({ prev });
+  window.scrollTo(0, y);
+  if (modal) modal.opener = $("#btn-shop");
+}
+function saveFix(key, fix) {
+  const fixes = state.storeFixes[state.cfg.store];
+  if (fix) fixes[key] = fix; else delete fixes[key];
+  state.storeFixes = sanitizeFixes(state.storeFixes);
+  applyStore(state.cfg.store, state.storeFixes);
+  shopEdit = null;
+  persist();
+  refreshPlanPrices();
+  refreshShopping(() => priceBtn(key));
+  const name = shopKey(key)[0], label = STORE_LABEL[state.cfg.store];
+  toast(!fix ? `${name} : correction effacée` : fix.out ? `${name} : noté introuvable chez ${label}` : `${name} : prix enregistré pour ${label}`);
 }
 async function copyText(text) {
   try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (e) { /* repli */ }
@@ -1539,6 +1638,13 @@ view.addEventListener("change", e => {
   if (d.meal !== undefined) { state.cfg.days[+d.meal] = t.value; return syncDays(); }
   if (t.id === "sw-leftovers") { state.cfg.leftovers = t.checked; return syncDays(); }
   if (t.id === "sw-season") { state.cfg.seasonal = t.checked; return updateStepValues(); }
+  if (d.store !== undefined) {
+    setStore(t.value);
+    $(".seg-store").dataset.st = t.value;
+    $("#store-desc").textContent = storeNote();
+    syncBudget();
+    return updateStepValues();
+  }
   if (d.level !== undefined) { state.cfg.level = t.value; $(".seg-level").dataset.lv = t.value; return updateStepValues(); }
   if (d.style) {
     const s = new Set(state.cfg.styles);
@@ -1577,6 +1683,12 @@ modalRoot.addEventListener("click", e => {
   if (!b) return;
   if (b.id === "copy-btn") return copyShopping();
   if (b.id === "share-btn") return shareShopping();
+  if (b.dataset.price) {
+    const key = b.dataset.price;
+    shopEdit = shopEdit === key ? null : key;
+    return refreshShopping(() => (shopEdit ? $("#fix-form [name=p]") : priceBtn(key)));
+  }
+  if (b.dataset.fix) return saveFix(b.closest("form").dataset.key, b.dataset.fix === "out" ? { out: true } : null);
   if (b.dataset.fav) return toggleFav(b.dataset.fav);
   if (b.dataset.assign) return assignFromPicker(b.dataset.assign);
   if (b.dataset.cook) return openCook(b.dataset.cook, +b.dataset.portions);
@@ -1593,8 +1705,21 @@ function refreshAfterHistory() {
   if (state.tab === "progress") renderProgress();
   if (state.tab === "catalog") fillCatalog(false);
 }
+modalRoot.addEventListener("submit", e => {
+  if (e.target.id !== "fix-form") return;
+  e.preventDefault();
+  const f = e.target.elements;
+  saveFix(e.target.dataset.key, { p: parseFloat(f.p.value), q: parseFloat(f.q.value) });
+});
 modalRoot.addEventListener("change", e => {
   const t = e.target;
+  if (t.dataset.store !== undefined) {
+    const id = t.value;
+    shopEdit = null;
+    setStore(id);
+    refreshPlanPrices();
+    return refreshShopping(() => $(`#modal-root [data-store][value="${id}"]`));
+  }
   if (t.dataset.item !== undefined) { t.checked ? state.checked.add(t.dataset.item) : state.checked.delete(t.dataset.item); updateChecked(); persist(); }
   if (t.dataset.pantry !== undefined) { t.checked ? state.pantry.add(t.dataset.pantry) : state.pantry.delete(t.dataset.pantry); persist(); }
 });

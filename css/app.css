@@ -521,6 +521,9 @@ input:focus-visible + .tick{outline:2.5px solid var(--accent);outline-offset:3px
 .ex-chips svg{width:13px;height:13px}
 .prefs{margin-top:26px}
 .prefs>.eyebrow{margin-bottom:8px}
+.seg-store{min-width:0;margin-bottom:8px}
+.seg-store .seg-thumb{--i:0}
+.seg-store[data-st="aldi"] .seg-thumb{--i:1}.seg-store[data-st="lidl"] .seg-thumb{--i:2}
 .seg-level{min-width:0;grid-template-columns:repeat(4,1fr);margin-bottom:8px}
 .seg-level .seg-thumb{width:calc((100% - 8px)/4);transform:translateX(calc(var(--i,0)*100%))}
 .seg-level[data-lv="1"] .seg-thumb{--i:1}.seg-level[data-lv="2"] .seg-thumb{--i:2}.seg-level[data-lv="all"] .seg-thumb{--i:3}
@@ -616,6 +619,23 @@ input:focus-visible + .tick{outline:2.5px solid var(--accent);outline-offset:3px
 .pack{display:block;font-size:.76rem;font-weight:600;color:var(--muted);margin-top:1px}
 .check .txt{line-height:1.3}
 .pantry-note{margin:8px 0 6px}
+.shop-store{margin-top:20px;padding:14px;border-radius:var(--r-lg);background:var(--surface-2);border:1px solid var(--line)}
+.shop-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:10px 0 4px;font-weight:700}
+.shop-total b{font:600 1.7rem/1.1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.shop-row{display:flex;align-items:center;gap:8px}
+.shop-row .check{flex:1;min-width:0;margin-right:0}
+.stock-hint{color:color-mix(in oklab,#D9921A 55%,var(--ink))}
+.price-btn{flex:none;display:grid;justify-items:end;gap:1px;min-width:74px;min-height:44px;align-content:center;padding:4px 8px;margin-right:-8px;border-radius:12px;font-size:.92rem;font-variant-numeric:tabular-nums;transition:background-color .2s}
+.price-btn:hover,.price-btn[aria-expanded="true"]{background:var(--bg-2)}
+.src{font-size:.72rem;font-weight:700;color:var(--muted);text-decoration:underline dotted;text-underline-offset:3px}
+.src[data-src="releve"]{color:color-mix(in oklab,var(--ok) 62%,var(--ink))}
+.src[data-src="perso"]{color:var(--accent-text)}
+.fix-form{margin:2px 0 12px;padding:14px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--line)}
+.fix-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:10px 0}
+.fix-fields label{display:grid;gap:4px}
+.fix-fields .field{width:100%;font-size:16px}
+.fix-actions{display:flex;flex-wrap:wrap;gap:8px}
+.shop-credit{margin-top:22px}
 .pantry-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 12px}
 .check-sm{min-height:40px}
 .check-sm .tick{width:20px;height:20px;border-radius:6px}

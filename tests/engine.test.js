@@ -8,7 +8,7 @@ const DIET_RULES = require("./diet-rules.js");
 const E = load();
 const plain = x => JSON.parse(JSON.stringify(x)); /* objets créés dans le contexte vm -> objets Node */
 const week = meal => Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(d => [d, meal]));
-const cfg = over => ({ days: week("dinner"), people: 2, budget: 150, styles: [], diets: [], equip: ["base", "four"], exclude: [], leftovers: false, seasonal: false, level: "all", ...over });
+const cfg = over => ({ days: week("dinner"), people: 2, budget: 150, styles: [], diets: [], equip: ["base", "four"], exclude: [], leftovers: false, seasonal: false, level: "all", store: "moyenne", ...over });
 const recipesOf = plan => plan.slots.map(s => s.rid && E.recipeById(s.rid)).filter(Boolean);
 const SEEDS = [1, 7, 42, 1337, 2026];
 
@@ -177,8 +177,82 @@ test("import : photos limitées aux images base64 de recettes existantes", () =>
 test("import : un export valide fait l'aller-retour sans perte", () => {
   const p = E.buildPlan(cfg({ days: { 0: "both", 1: "both" }, leftovers: true }), { rng: seeded(9) });
   const data = { v: 1, tab: "progress", view: "plan", cfg: cfg({ days: { 0: "both", 1: "both" }, leftovers: true }), plan: plain({ slots: p.slots, createdAt: 1 }),
-    checked: ["Riz basmati|g"], pantry: ["Huile d'olive"], favorites: ["p01", "v03"], history: { p01: { n: 2, last: 1, rating: 4 } } };
+    checked: ["Riz basmati|g"], pantry: ["Huile d'olive"], favorites: ["p01", "v03"], history: { p01: { n: 2, last: 1, rating: 4 } },
+    storeFixes: { aldi: { "Riz basmati|g": { p: 1.49, q: 500 } }, lidl: { "Tomate|g": { out: true } } } };
   const out = plain(E.sanitizeBackup(backup(data, { theme: "dark" })));
   assert.deepEqual(out.data, data);
   assert.equal(out.theme, "dark");
+});
+
+/* ---------- enseignes ---------- */
+test("enseigne : un prix saisi passe avant le relevé, qui passe avant la moyenne", () => {
+  const rec = E.STORE_PRICES.lidl["Tomate|g"][0], avg = E.PRICES["Tomate|g"];
+  assert.equal(E.priceInfo("Tomate", "g").price, avg);
+  assert.equal(E.priceInfo("Tomate", "g", "lidl").price, rec);
+  assert.equal(E.priceInfo("Tomate", "g", "lidl").src, "releve");
+  const mine = E.priceInfo("Tomate", "g", "lidl", { lidl: { "Tomate|g": { p: 1, q: 500 } } });
+  assert.equal(mine.price, 2, "1 € les 500 g font 2 € le kilo");
+  assert.equal(mine.src, "perso");
+  const eggs = E.priceInfo("Œuf", "pièce", "aldi", { aldi: { "Œuf|pièce": { p: 3, q: 12 } } });
+  assert.equal(eggs.price, 0.25, "prix à la pièce");
+  assert.equal(E.priceInfo("Tomate", "g", "aldi", { lidl: { "Tomate|g": { p: 1, q: 500 } } }).src, "releve", "une correction ne vaut que pour son enseigne");
+  const out = E.priceInfo("Tomate", "g", "lidl", { lidl: { "Tomate|g": { out: true } } });
+  assert.deepEqual([out.price, out.stock], [avg, "out"], "introuvable : acheté ailleurs, donc prix moyen");
+});
+
+test("enseigne : le coût des recettes et le budget du planning suivent, puis reviennent à l'identique", () => {
+  const F = load(), before = F.RECIPES.map(r => r.costPerPerson);
+  F.applyStore("lidl", {});
+  assert.notDeepEqual(F.RECIPES.map(r => r.costPerPerson), before);
+  for (const seed of SEEDS) {
+    const p = F.buildPlan(cfg({ budget: 60, store: "lidl" }), { rng: seeded(seed) });
+    if (!p.stats.overBudget) assert.ok(F.planCost(p, 2) <= 60 + 1e-6);
+  }
+  F.applyStore("moyenne", {});
+  assert.deepEqual(F.RECIPES.map(r => r.costPerPerson), before);
+});
+
+test("enseigne : le total de la liste (hors placard) concorde avec le coût du planning", () => {
+  const F = load(), fixes = { aldi: { "Riz basmati|g": { p: 1.2, q: 500 } } };
+  for (const store of ["moyenne", "aldi", "lidl"]) {
+    F.applyStore(store, fixes);
+    const p = F.buildPlan(cfg({ store }), { rng: seeded(7) });
+    const list = F.buildShopping(p, 2, { store, fixes }).flatMap(g => g.items).reduce((s, it) => s + it.cost, 0);
+    let pantry = 0;
+    for (const r of p.slots.map(s => F.recipeById(s.rid))) for (const g of r.ingredients) if (F.PANTRY_RE.test(g.item)) {
+      const { price } = F.priceInfo(g.item, g.unit, store, fixes);
+      pantry += 2 * g.baseQty * price / (g.unit === "g" || g.unit === "ml" ? 1000 : 1);
+    }
+    assert.ok(Math.abs(list + pantry - F.planCost(p, 2)) < 0.1, `${store} : ${list + pantry} contre ${F.planCost(p, 2)}`);
+  }
+});
+
+test("liste de courses : les articles incertains vont dans leur section, sans perte ni doublon", () => {
+  const plan = { slots: E.RECIPES.slice(0, 40).map((r, k) => ({ day: k % 7, meal: "dinner", rid: r.id })) };
+  const base = plain(E.buildShopping(plan, 2)), keysOf = gs => gs.flatMap(g => g.items.map(i => i.key)).sort();
+  assert.ok(!base.some(g => g.aisle === E.ELSEWHERE), "sans enseigne, pas de section de vérification");
+  for (const store of E.STORE_IDS) {
+    const groups = plain(E.buildShopping(plan, 2, { store, fixes: { [store]: { "Carotte|g": { out: true } } } }));
+    assert.deepEqual(keysOf(groups), keysOf(base));
+    const check = groups.find(g => g.aisle === E.ELSEWHERE);
+    assert.ok(check.items.some(i => i.item === "Carotte" && i.stock === "out"));
+    assert.ok(check.items.every(i => i.hint), "chaque article signalé dit pourquoi");
+    assert.match(E.shoppingText(groups, new Set(), new Set(), "Liste"), /À vérifier ou à acheter ailleurs[^]*Carotte.*\[introuvable/);
+  }
+});
+
+test("substitut : jamais un ingrédient exclu par l'utilisateur", () => {
+  assert.equal(E.substituteFor("Pecorino", []), "parmesan");
+  assert.equal(E.substituteFor("Pecorino", ["Parmesan"]), null);
+  assert.equal(E.substituteFor("constructor", []), null);
+});
+
+test("import : corrections de prix filtrées (clés inconnues, bornes, types, prototype)", () => {
+  const raw = JSON.parse(`{"aldi":{"Riz basmati|g":{"p":1.49,"q":500,"x":"<img>"},"Tomate|g":{"p":-1,"q":500},"Carotte|g":{"p":1,"q":0},"Ail|gousse":{"p":"1","q":1},
+    "Lait|ml":{"p":1e9,"q":1000},"Beurre|g":{"out":true,"p":3},"Feta|g":null,"Inconnu|g":{"p":1,"q":1},"__proto__":{"p":1,"q":1}},"lidl":[1],"carrefour":{"Riz basmati|g":{"p":1,"q":1}},"__proto__":{"aldi":{}}}`);
+  const { data } = E.sanitizeBackup(backup({ cfg: { store: "carrefour" }, storeFixes: raw }));
+  assert.equal(data.cfg.store, "moyenne");
+  assert.deepEqual(plain(data.storeFixes), { aldi: { "Riz basmati|g": { p: 1.49, q: 500 }, "Beurre|g": { out: true } }, lidl: {} });
+  assert.equal({}.p, undefined);
+  for (const bad of [null, undefined, 3, "x", []]) assert.deepEqual(plain(E.sanitizeFixes(bad)), { aldi: {}, lidl: {} });
 });

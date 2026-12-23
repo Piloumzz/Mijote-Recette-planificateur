@@ -49,7 +49,7 @@ test("le moteur signale un prix manquant au lieu de compter 0 € en silence", (
   vm.runInContext(fs.readFileSync(path.join(ROOT, "data/catalog.js"), "utf8"), ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, "data/recipes.js"), "utf8"), ctx);
   vm.runInContext(`RECIPES[0].ingredients.push({ item: "Ingrédient fantôme", baseQty: 10, unit: "g" });`, ctx);
-  vm.runInContext(fs.readFileSync(path.join(ROOT, "engine.js"), "utf8"), ctx);
+  for (const f of ["data/stores.js", "data/store-prices.js", "engine.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx);
   assert.equal(vm.runInContext("MISSING_PRICES.length", ctx), 1);
   assert.match(warnings.join("\n"), /Ingrédient fantôme/);
 });
@@ -134,5 +134,38 @@ test("chaque recette a une description visuelle pour la génération d'images", 
   for (const [id, [desc, angle = "top"]] of Object.entries(VISUALS)) {
     assert.ok(typeof desc === "string" && desc.length > 20, `${id} : description trop courte`);
     assert.ok(["top", "side"].includes(angle), `${id} : angle ${angle}`);
+  }
+});
+
+test("enseignes : disponibilité et substituts pointent vers des ingrédients existants", () => {
+  const items = new Set(Object.keys(E.PRICES).map(k => k.split("|")[0]));
+  assert.deepEqual([...E.STORE_IDS], [...E.STORES].map(s => s.id).filter(id => id !== "moyenne"));
+  assert.deepEqual(Object.keys(E.STORE_PRICES), [...E.STORE_IDS]);
+  for (const id of E.STORE_IDS) {
+    const { rare, incertain } = E.STORE_STOCK[id], all = [...rare, ...incertain];
+    assert.equal(new Set(all).size, all.length, `${id} : ingrédient listé deux fois`);
+    for (const i of all) assert.ok(items.has(i), `${id} : ${i} inconnu`);
+    const seen = new Set(Object.keys(E.STORE_PRICES[id]).map(k => k.split("|")[0]));
+    assert.deepEqual([...rare].filter(i => seen.has(i)), [], `${id} : relevé en magasin mais déclaré rare`);
+  }
+  for (const i of Object.keys(E.SUBSTITUTES)) assert.ok(items.has(i), `SUBSTITUTES : ${i} inconnu`);
+});
+
+test("un substitut n'enfreint jamais un régime que l'original respecte", () => {
+  const errors = [];
+  for (const [item, sub] of Object.entries(E.SUBSTITUTES)) for (const [diet, forbidden] of Object.entries(DIET_RULES)) {
+    if (forbidden(sub) && !forbidden(item)) errors.push(`${item} -> ${sub} (${diet})`);
+  }
+  assert.deepEqual(errors, []);
+});
+
+test("prix relevés : clés connues, valeurs plausibles et datées", () => {
+  for (const [store, rows] of Object.entries(E.STORE_PRICES)) for (const [key, [price, n, last, w]] of Object.entries(rows)) {
+    const where = `${store} ${key}`;
+    assert.ok(E.PRICES[key] !== undefined, `${where} : absent de PRICES`);
+    assert.ok(price / E.PRICES[key] >= 0.29 && price / E.PRICES[key] <= 2.5, `${where} : ${price} contre ${E.PRICES[key]} en moyenne`);
+    assert.ok(Number.isInteger(n) && n > 0, where);
+    assert.match(last, /^20\d\d-(0[1-9]|1[0-2])$/, where);
+    if (w !== undefined) assert.ok(w > 0 && w < 1000, where);
   }
 });
