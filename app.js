@@ -1793,6 +1793,16 @@ $("#install-btn").addEventListener("click", async () => {
 });
 if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  /* Mise à jour installée : recharger tout de suite si l'application vient de s'ouvrir, sinon
+     prévenir sans interrompre une recette ou une liste en cours. Rien à faire à la première visite. */
+  const hadVersion = !!navigator.serviceWorker.controller;
+  let updated = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadVersion || updated) return;
+    updated = true;
+    if (performance.now() < 8000 && !modal && !cook.rid) location.reload();
+    else toast("Nouvelle version prête : rouvrez Mijote pour l'utiliser", 6000);
+  });
 }
 
 /* démarrage */
