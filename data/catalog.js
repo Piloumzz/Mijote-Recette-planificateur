@@ -75,7 +75,11 @@ const PRICES = {
   "Baies de genièvre|pièce": 0.02, "Gigot d'agneau|g": 22, "Cuisse de canard|pièce": 3.2, "Graisse de canard|g": 10,
   "Croûte de vol-au-vent|pièce": 0.9, "Filet mignon de porc|g": 15, "Filet de sole|g": 45, "Homard|pièce": 20, "Ris de veau|g": 45,
   "Morilles séchées|g": 450, "Poitrine de porc|g": 11, "Graines de fenouil|càc": 0.06, "Os de porc|g": 3, "Feuille de nori|pièce": 0.3,
-  "Levure boulangère|g": 40, "Sauce hoisin|càs": 0.3
+  "Levure boulangère|g": 40, "Sauce hoisin|càs": 0.3,
+  /* ajouts : cuisine du monde */
+  "Steak de bœuf fin|g": 20, "Confiture d'airelles|càc": 0.12, "Saumon fumé|g": 35, "Poivre du Sichuan|càc": 0.15,
+  "Vermicelles de patate douce|g": 11, "Kimchi|g": 13, "Pâte de curry vert|càc": 0.12, "Merguez|pièce": 0.8, "Farine de maïs précuite|g": 4,
+  "Banane plantain|g": 3
 };
 
 /* Formats vendus : taille dans l'unité de la recette + libellé */
@@ -129,11 +133,13 @@ const PACKS = {
   "Cidre brut": [750, "bouteille de 75 cl"], "Haricots blancs secs": [500, "paquet de 500 g"], "Choucroute crue": [500, "sachet de 500 g"],
   "Saucisse de Strasbourg": [4, "paquet de 4"], "Saucisse de Montbéliard": [2, "paquet de 2"], "Jambon cru": [6, "paquet de 6 tranches"],
   "Croûte de vol-au-vent": [4, "paquet de 4"], "Morilles séchées": [20, "sachet de 20 g"], "Chorizo": [225, "chorizo de 225 g"],
-  "Feuille de nori": [10, "paquet de 10"], "Graisse de canard": [320, "bocal de 320 g"], "Tomme fraîche": [400, "morceau de 400 g"]
+  "Feuille de nori": [10, "paquet de 10"], "Graisse de canard": [320, "bocal de 320 g"], "Tomme fraîche": [400, "morceau de 400 g"],
+  "Saumon fumé": [120, "paquet de 120 g"], "Kimchi": [300, "bocal de 300 g"], "Merguez": [6, "barquette de 6"],
+  "Farine de maïs précuite": [1000, "paquet de 1 kg"], "Vermicelles de patate douce": [400, "paquet de 400 g"]
 };
 
 /* Placard : à vérifier, pas à racheter chaque semaine */
-const PANTRY_RE = /huile|vinaigre|sauce soja|tamari|nuoc|moutarde|ketchup|mayonnaise|miel|sucre|sirop|fond de|bouillon|concentré|câpres|harissa|cacao|ail en poudre|cumin|curcuma|curry|paprika|cannelle|muscade|girofle|garam|ras el hanout|sumac|origan|thym|romarin|laurier|piment d'espelette|poivre noir|safran|graines de (coriandre|cumin|moutarde|fenouil)|coriandre moulue|mélasse|vanille|levure chimique|agar|café soluble|badiane|gochujang|colombo|huître|hoisin|genièvre|levure boulangère/i;
+const PANTRY_RE = /huile|vinaigre|sauce soja|tamari|nuoc|moutarde|ketchup|mayonnaise|miel|sucre|sirop|fond de|bouillon|concentré|câpres|harissa|cacao|ail en poudre|cumin|curcuma|curry|paprika|cannelle|muscade|girofle|garam|ras el hanout|sumac|origan|thym|romarin|laurier|piment d'espelette|poivre noir|safran|graines de (coriandre|cumin|moutarde|fenouil)|coriandre moulue|mélasse|vanille|levure chimique|agar|café soluble|badiane|gochujang|colombo|huître|hoisin|genièvre|levure boulangère|poivre du sichuan|airelles/i;
 
 const SEASONS = {
   "Asperges vertes": [4, 5, 6], "Girolles": [6, 7, 8, 9, 10], "Tomate": [6, 7, 8, 9], "Tomates cerises": [6, 7, 8, 9],

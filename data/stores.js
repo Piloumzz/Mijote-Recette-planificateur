@@ -22,12 +22,14 @@ const STORES = [
 const STORE_STOCK = {
   aldi: {
     rare: [
+      "Farine de maïs précuite", "Poivre du Sichuan", "Vermicelles de patate douce",
       "Baies de genièvre", "Graines de fenouil", "Morilles séchées", "Os de porc", "Ris de veau", "Sauce hoisin", "Tomme fraîche",
       "Badiane", "Cerfeuil", "Citronnelle", "Crozets", "Cèpes séchés", "Ditalini", "Estragon", "Farine T00", "Farine de pois chiches",
       "Feuilles à gyoza", "Filet de lotte", "Filet de rouget", "Gochujang", "Joue de bœuf", "Miso blanc", "Mélasse de grenade",
       "Orecchiette", "Paneer", "Riz carnaroli", "Sauge", "Sumac", "Tahini", "Tamari (sauce soja sans gluten)"
     ],
     incertain: [
+      "Confiture d'airelles", "Kimchi", "Pâte de curry vert", "Steak de bœuf fin",
       "Cuisse de canard", "Cuisse de lapin", "Croûte de vol-au-vent", "Escalope de veau", "Filet de sole", "Gigot d'agneau", "Graisse de canard",
       "Haricots blancs secs", "Homard", "Jarret de veau", "Maquereau", "Morue dessalée", "Petit salé", "Pois cassés", "Feuille de nori", "Naan",
       "Sauce d'huître",
@@ -44,12 +46,14 @@ const STORE_STOCK = {
   },
   lidl: {
     rare: [
+      "Farine de maïs précuite", "Poivre du Sichuan", "Vermicelles de patate douce",
       "Baies de genièvre", "Graines de fenouil", "Morilles séchées", "Os de porc", "Ris de veau", "Sauce hoisin", "Tomme fraîche",
       "Badiane", "Cerfeuil", "Citronnelle", "Crozets", "Ditalini", "Estragon", "Farine T00", "Farine de pois chiches", "Feuilles à gyoza",
       "Filet de lotte", "Filet de rouget", "Gochujang", "Joue de bœuf", "Miso blanc", "Mélasse de grenade", "Paneer", "Riz carnaroli",
       "Sauge", "Sumac", "Tamari (sauce soja sans gluten)"
     ],
     incertain: [
+      "Confiture d'airelles", "Kimchi", "Pâte de curry vert", "Steak de bœuf fin",
       "Cuisse de canard", "Cuisse de lapin", "Croûte de vol-au-vent", "Escalope de veau", "Filet de sole", "Gigot d'agneau", "Graisse de canard",
       "Haricots blancs secs", "Homard", "Jarret de veau", "Maquereau", "Morue dessalée", "Petit salé", "Pois cassés", "Feuille de nori", "Naan",
       "Sauce d'huître",
@@ -65,6 +69,7 @@ const STORE_STOCK = {
   carrefour: {
     rare: ["Mélasse de grenade"],
     incertain: [
+      "Farine de maïs précuite", "Kimchi", "Poivre du Sichuan", "Vermicelles de patate douce",
       "Homard", "Morilles séchées", "Os de porc", "Ris de veau", "Sauce hoisin", "Tomme fraîche", "Cuisse de lapin",
       "Carré d'agneau", "Cerfeuil", "Citronnelle", "Dés de dinde fumée", "Farine de pois chiches", "Feuilles à gyoza", "Filet de lotte",
       "Filet de rouget", "Galettes de riz", "Girolles", "Gochujang", "Joue de bœuf", "Miso blanc", "Paneer", "Pavé de thon", "Petits oignons grelots",
@@ -74,6 +79,7 @@ const STORE_STOCK = {
   auchan: {
     rare: ["Mélasse de grenade"],
     incertain: [
+      "Farine de maïs précuite", "Kimchi", "Poivre du Sichuan", "Vermicelles de patate douce",
       "Homard", "Morilles séchées", "Os de porc", "Ris de veau", "Sauce hoisin", "Tomme fraîche", "Cuisse de lapin",
       "Carré d'agneau", "Cerfeuil", "Citronnelle", "Dés de dinde fumée", "Farine de pois chiches", "Feuilles à gyoza", "Filet de lotte",
       "Filet de rouget", "Galettes de riz", "Girolles", "Gochujang", "Joue de bœuf", "Miso blanc", "Paneer", "Pavé de thon", "Petits oignons grelots",
@@ -83,6 +89,7 @@ const STORE_STOCK = {
   intermarche: {
     rare: ["Feuilles à gyoza", "Gochujang", "Mélasse de grenade", "Paneer", "Sumac"],
     incertain: [
+      "Farine de maïs précuite", "Kimchi", "Poivre du Sichuan", "Vermicelles de patate douce",
       "Homard", "Morilles séchées", "Os de porc", "Ris de veau", "Sauce hoisin", "Tomme fraîche", "Cuisse de lapin", "Croûte de vol-au-vent",
       "Filet de sole", "Graines de fenouil",
       "Badiane", "Carré d'agneau", "Cerfeuil", "Citronnelle", "Dinde hachée", "Ditalini", "Dés de dinde fumée", "Estragon", "Farine T00",
@@ -94,6 +101,9 @@ const STORE_STOCK = {
 };
 
 const SUBSTITUTES = {
+  "Confiture d'airelles": "confiture de groseilles", "Kimchi": "choucroute crue rincée et un peu de harissa",
+  "Pâte de curry vert": "curry en poudre, citronnelle et coriandre", "Poivre du Sichuan": "poivre noir et zeste de citron",
+  "Steak de bœuf fin": "bavette de bœuf tranchée finement", "Vermicelles de patate douce": "nouilles de riz",
   "Baies de genièvre": "une feuille de laurier en plus", "Croûte de vol-au-vent": "disques de pâte feuilletée dorés au four",
   "Cuisse de lapin": "cuisse de poulet", "Escalope de veau": "escalope de dinde", "Filet de sole": "filet de limande",
   "Gigot d'agneau": "épaule d'agneau", "Graines de fenouil": "graines d'anis", "Haricots blancs secs": "haricots blancs en conserve, sans trempage",

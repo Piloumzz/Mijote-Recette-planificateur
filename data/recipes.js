@@ -4147,6 +4147,853 @@ RECIPES.push(
 }
 );
 
+/* ---------- CUISINE DU MONDE : EUROPE ---------- */
+RECIPES.push(
+{
+  id: "w01", name: "Rouladen : roulades de bœuf à la moutarde et aux cornichons, chou rouge", category: "monde", course: "plat",
+  diet: [T.SP, T.SL], equipments: ["base"], prepTime: 25, cookTime: 110, difficulty: 2,
+  costPerPerson: 5.26, calories: 640, protein: 47,
+  skills: ["Rouler et ficeler une viande fine", "Braiser au vin rouge"],
+  ingredients: [i("Steak de bœuf fin", 170), i("Moutarde", 2, "càc"), i("Cornichons", 25), i("Oignon", 0.75, "pièce"), i("Carotte", 40), i("Vin rouge", 60, "ml"), i("Fond de veau (déshydraté)", 0.5, "càc"), i("Farine de blé", 4), i("Chou rouge", 150), i("Pomme", 0.25, "pièce"), i("Vinaigre de cidre", 1, "càs"), i("Pomme de terre", 200), i("Huile neutre", 12, "ml")],
+  instructions: [
+    "Garnir|Aplatir les tranches à 4 mm, les saler et les badigeonner de moutarde. Poser au bout des lamelles d'oignon et un cornichon, rouler serré et ficeler.",
+    "Colorer|Fariner les roulades et les dorer 8 minutes sur toutes les faces dans les deux tiers de l'huile. Réserver, puis colorer la carotte et le reste d'oignon 5 minutes.",
+    "Braiser|Verser le vin et réduire de moitié. Ajouter le fond dissous dans {200 ml} d'eau et les roulades. Couvrir et cuire 1 heure 20 à feu très doux.",
+    "Chou rouge|Pendant ce temps, faire suer le chou émincé et la pomme râpée 5 minutes dans le reste d'huile. Ajouter le vinaigre, un fond d'eau et du sel, puis cuire 40 minutes à couvert.",
+    "Servir|Cuire les pommes de terre 20 minutes à l'eau salée. Réduire la sauce 5 minutes, retirer la ficelle et napper."
+  ],
+  tips: ["Demandez au boucher des tranches larges et fines, comme pour des paupiettes.", "Le cornichon n'est pas un détail : son acidité équilibre la sauce."]
+},
+{
+  id: "w02", name: "Käsespätzle : petites pâtes fraîches au fromage et oignons frits", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 20, cookTime: 30, difficulty: 2,
+  costPerPerson: 2.03, calories: 780, protein: 34,
+  skills: ["Pâte à spätzle", "Frire des oignons", "Pocher par petites quantités"],
+  ingredients: [i("Farine de blé", 95), i("Œuf", 1.25, "pièce"), i("Lait", 25, "ml"), i("Emmental râpé", 60), i("Oignon", 1, "pièce"), i("Beurre", 18), i("Muscade", 0.1, "càc"), i("Ciboulette", 3), i("Salade verte", 50)],
+  instructions: [
+    "Oignons|Faire dorer les oignons en fines rondelles 18 minutes dans les deux tiers du beurre à feu moyen, jusqu'à ce qu'ils soient bruns et croustillants.",
+    "Pâte|Battre la farine, les œufs, le lait, la muscade et du sel 3 minutes à la cuillère en bois. La pâte doit être épaisse, élastique et faire des bulles. Laisser reposer 10 minutes.",
+    "Pocher|Au-dessus d'une eau salée frémissante, faire passer la pâte à travers une râpe à gros trous ou une passoire avec une spatule. Récupérer les spätzle dès qu'ils remontent, 1 à 2 minutes.",
+    "Fromage|Les verser égouttés dans une poêle avec le reste du beurre, ajouter le fromage par couches et remuer 2 minutes jusqu'à ce qu'il file.",
+    "Servir|Couvrir d'oignons et de ciboulette. Servir avec la salade."
+  ],
+  tips: ["Une pâte qui coule toute seule est trop liquide ; elle doit tomber en grosses gouttes lourdes.", "Travaillez vite et par petites quantités, sinon les spätzle se collent."]
+},
+{
+  id: "w03", name: "Wiener Schnitzel : escalope viennoise et salade tiède de pommes de terre", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 25, cookTime: 30, difficulty: 2,
+  costPerPerson: 5.4, calories: 700, protein: 44,
+  skills: ["Paner sans tasser", "Frire dans une panure qui gonfle"],
+  ingredients: [i("Escalope de veau", 140), i("Farine de blé", 12), i("Œuf", 0.5, "pièce"), i("Chapelure", 30), i("Huile neutre", 35, "ml"), i("Pomme de terre grenaille", 220), i("Bouillon de volaille (cube)", 0.25, "pièce"), i("Moutarde", 1, "càc"), i("Vinaigre de cidre", 1, "càs"), i("Oignon rouge", 0.25, "pièce"), i("Citron", 0.25, "pièce"), i("Persil plat", 4)],
+  instructions: [
+    "Salade|Cuire les pommes de terre 18 minutes, les éplucher tièdes et les couper en rondelles. Verser dessus {60 ml} de bouillon chaud, le vinaigre, la moutarde, l'oignon ciselé et un cinquième de l'huile. Mélanger et laisser boire 10 minutes.",
+    "Aplatir|Aplatir les escalopes à 4 mm entre deux feuilles de papier cuisson et les saler.",
+    "Paner|Passer dans la farine, l'œuf battu, puis la chapelure sans appuyer : une panure non tassée souffle et se détache joliment de la viande.",
+    "Frire|Chauffer le reste d'huile à 170 °C. Cuire 2 minutes par face en agitant la poêle pour arroser le dessus. Égoutter.",
+    "Servir|Servir aussitôt avec le citron, le persil et la salade tiède."
+  ],
+  tips: ["Panez au dernier moment : l'attente humidifie la chapelure.", "L'escalope doit nager un peu dans l'huile ; dans trop peu de matière grasse, elle attache."]
+},
+{
+  id: "w04", name: "Émincé de veau à la zurichoise, rösti", category: "monde", course: "plat",
+  diet: [T.SP, T.SG], equipments: ["base"], prepTime: 20, cookTime: 40, difficulty: 2,
+  costPerPerson: 6.22, calories: 690, protein: 41,
+  skills: ["Saisir un émincé très vite", "Rösti croustillant"],
+  ingredients: [i("Escalope de veau", 140), i("Champignons de Paris", 100), i("Échalote", 1, "pièce"), i("Vin blanc", 60, "ml"), i("Crème liquide 30 %", 60, "ml"), i("Pomme de terre", 250), i("Beurre", 20), i("Huile neutre", 8, "ml"), i("Citron", 0.1, "pièce"), i("Persil plat", 4)],
+  instructions: [
+    "Rösti|Cuire les pommes de terre 12 minutes avec leur peau, les refroidir, les éplucher et les râper. Tasser dans une poêle avec la moitié du beurre et cuire 10 minutes par face à feu moyen.",
+    "Veau|Couper le veau en lanières fines et l'éponger. Le saisir 1 minute 30 dans l'huile fumante, en deux fois. Réserver et saler.",
+    "Champignons|Faire fondre le reste du beurre, y dorer les champignons émincés 5 minutes, puis l'échalote 2 minutes.",
+    "Sauce|Verser le vin, réduire presque à sec, puis ajouter la crème et laisser épaissir 3 minutes. Ajouter un trait de citron.",
+    "Finir|Remettre le veau et son jus 1 minute, sans bouillir. Parsemer de persil et servir avec le rösti."
+  ],
+  tips: ["Le veau cuit trop longtemps durcit : il ne fait que se réchauffer dans la sauce.", "Des pommes de terre cuites la veille se râpent mieux."]
+},
+{
+  id: "w05", name: "Älplermagronen : macaronis des alpages, pommes de terre, fromage et compote", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 15, cookTime: 30, difficulty: 1,
+  costPerPerson: 2.4, calories: 790, protein: 30,
+  skills: ["Cuire pâtes et pommes de terre ensemble", "Accord salé-sucré"],
+  ingredients: [i("Macaroni", 70), i("Pomme de terre", 120), i("Comté", 50), i("Crème liquide 30 %", 60, "ml"), i("Oignon", 0.75, "pièce"), i("Beurre", 12), i("Muscade", 0.1, "càc"), i("Pomme", 1, "pièce"), i("Cannelle", 0.1, "càc")],
+  instructions: [
+    "Compote|Cuire les pommes en morceaux 12 minutes à couvert avec deux cuillères d'eau et la cannelle, puis les écraser grossièrement.",
+    "Oignons|Faire dorer les oignons émincés 15 minutes dans le beurre, à feu moyen, jusqu'à une belle couleur brune.",
+    "Pâtes|Plonger les pommes de terre en dés de 1,5 cm dans l'eau bouillante salée. Ajouter les macaronis de façon à finir les deux en même temps, 10 minutes environ. Égoutter.",
+    "Lier|Chauffer la crème et la muscade dans la même casserole, ajouter pâtes, pommes de terre et fromage râpé, puis mélanger jusqu'à ce que tout file.",
+    "Servir|Couvrir d'oignons et servir avec la compote tiède à côté : l'accord surprend, puis on y revient."
+  ],
+  tips: ["La compote se fait sans sucre : elle doit rester un peu acide.", "Au four 10 minutes à 200 °C, le plat devient un gratin."]
+},
+{
+  id: "w06", name: "Bacalhau à Brás : morue, œufs crémeux et pommes paille", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 20, cookTime: 25, difficulty: 2,
+  costPerPerson: 4.3, calories: 650, protein: 42,
+  skills: ["Pommes paille maison", "Lier aux œufs hors du feu"],
+  ingredients: [i("Morue dessalée", 130), i("Pomme de terre", 200), i("Œuf", 1.5, "pièce"), i("Oignon", 0.75, "pièce"), i("Ail", 1, "gousse"), i("Olives noires", 20), i("Persil plat", 6), i("Huile d'olive", 15, "ml"), i("Huile neutre", 20, "ml"), i("Laurier", 1, "feuille")],
+  instructions: [
+    "Pommes paille|Couper les pommes de terre en très fines allumettes, les rincer et bien les sécher. Les frire en deux fois dans l'huile neutre 5 minutes, jusqu'à ce qu'elles soient dorées. Égoutter.",
+    "Morue|Pocher la morue 6 minutes dans l'eau frémissante avec le laurier. L'effeuiller en retirant peau et arêtes.",
+    "Base|Faire fondre les oignons émincés 10 minutes dans l'huile d'olive. Ajouter l'ail et la morue 3 minutes.",
+    "Lier|Ajouter les pommes paille, puis baisser le feu au minimum. Verser les œufs battus et remuer 1 minute : ils doivent rester crémeux, à peine pris.",
+    "Servir|Retirer du feu aussitôt. Parsemer d'olives et de persil, poivrer et servir."
+  ],
+  tips: ["Les œufs continuent de cuire hors du feu : arrêtez avant qu'ils vous semblent prêts.", "Goûtez avant de saler, la morue garde toujours du sel."]
+},
+{
+  id: "w07", name: "Caldo verde : soupe de chou vert, pommes de terre et chorizo", category: "monde", course: "plat",
+  diet: [T.SG], equipments: ["base", "mixeur"], prepTime: 15, cookTime: 35, difficulty: 1,
+  costPerPerson: 1.59, calories: 470, protein: 17,
+  skills: ["Émincer un chou en chiffonnade", "Soupe liée à la pomme de terre"],
+  ingredients: [i("Pomme de terre", 230), i("Chou vert", 120), i("Chorizo", 35), i("Oignon", 0.5, "pièce"), i("Ail", 2, "gousse"), i("Huile d'olive", 12, "ml")],
+  instructions: [
+    "Base|Faire suer l'oignon et l'ail émincés 5 minutes dans les deux tiers de l'huile. Ajouter les pommes de terre en morceaux et {450 ml} d'eau. Cuire 20 minutes.",
+    "Chorizo|Dorer le chorizo en rondelles 3 minutes à sec, puis le réserver avec son huile rouge.",
+    "Chou|Retirer les côtes du chou, rouler les feuilles et les couper en lanières de 2 mm : c'est la finesse qui fait la soupe.",
+    "Mixer|Mixer les pommes de terre jusqu'à un velouté souple. Saler légèrement.",
+    "Finir|Porter à frémissement, ajouter le chou et cuire 5 minutes : il doit rester vert vif. Servir avec le chorizo et un filet d'huile."
+  ],
+  tips: ["N'ajoutez le chou qu'au moment de servir, il jaunit s'il attend.", "Un pain de maïs grillé est l'accompagnement traditionnel."]
+},
+{
+  id: "w08", name: "Fideuà aux crevettes et au safran, aïoli minute", category: "monde", course: "plat",
+  diet: [T.SP, T.SL], equipments: ["base"], prepTime: 20, cookTime: 30, difficulty: 2,
+  costPerPerson: 4.8, calories: 620, protein: 30,
+  skills: ["Griller des pâtes à sec", "Cuire des pâtes comme une paella"],
+  ingredients: [i("Spaghetti", 85), i("Crevettes décortiquées", 110), i("Tomates concassées", 80), i("Oignon", 0.5, "pièce"), i("Poivron rouge", 0.25, "pièce"), i("Ail", 2, "gousse"), i("Safran", 1, "pincée"), i("Paprika fumé", 0.5, "càc"), i("Mayonnaise", 15), i("Citron", 0.25, "pièce"), i("Huile d'olive", 15, "ml")],
+  instructions: [
+    "Pâtes|Casser les spaghetti en morceaux de 2 cm. Les faire griller 4 minutes dans un tiers de l'huile en remuant, jusqu'à une couleur noisette. Réserver.",
+    "Sofrito|Faire fondre l'oignon et le poivron hachés 8 minutes dans le reste d'huile. Ajouter la moitié de l'ail, le paprika et les tomates, et réduire 6 minutes.",
+    "Cuire|Verser {260 ml} d'eau chaude avec le safran et du sel. Ajouter les pâtes, étaler et cuire 8 minutes à feu vif sans remuer.",
+    "Crevettes|Poser les crevettes sur les pâtes pour les 4 dernières minutes. Quand le liquide est absorbé, laisser accrocher légèrement 1 minute.",
+    "Aïoli|Mélanger la mayonnaise, le reste d'ail râpé et un trait de citron. Servir la fideuà dans la poêle avec l'aïoli."
+  ],
+  tips: ["Ne remuez pas après avoir ajouté l'eau : les pâtes se redressent et grillent en surface.", "Un bouillon de carapaces à la place de l'eau change tout."]
+},
+{
+  id: "w09", name: "Pisto manchego : légumes confits à la tomate et œuf au plat", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.VG], equipments: ["base"], prepTime: 20, cookTime: 45, difficulty: 1,
+  costPerPerson: 3.21, calories: 460, protein: 16,
+  skills: ["Confire des légumes séparément", "Œuf frit à l'huile d'olive"],
+  ingredients: [i("Courgette", 150), i("Aubergine", 120), i("Poivron rouge", 0.75, "pièce"), i("Oignon", 0.75, "pièce"), i("Tomates concassées", 180), i("Ail", 1, "gousse"), i("Cumin moulu", 0.25, "càc"), i("Œuf", 1, "pièce"), i("Pain de campagne", 1, "tranche"), i("Huile d'olive", 22, "ml")],
+  instructions: [
+    "Base|Faire fondre l'oignon et le poivron en dés 12 minutes dans un tiers de l'huile, à feu doux.",
+    "Légumes|Dans une autre poêle, dorer l'aubergine en dés 8 minutes dans un tiers de l'huile, puis la courgette 6 minutes.",
+    "Mijoter|Réunir les légumes, ajouter l'ail, le cumin et les tomates. Cuire 20 minutes à découvert, jusqu'à ce que l'eau soit évaporée et l'ensemble presque confit.",
+    "Œuf|Frire l'œuf dans le reste d'huile bien chaude, en arrosant le blanc : les bords deviennent croustillants.",
+    "Servir|Poser l'œuf sur le pisto et servir avec le pain grillé."
+  ],
+  tips: ["Coupez tous les légumes en petits dés de même taille : c'est ce qui le distingue d'une ratatouille.", "Excellent froid, en tapas sur du pain."]
+},
+{
+  id: "w10", name: "Spanakopita : tourte croustillante aux épinards et à la feta", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 30, cookTime: 45, difficulty: 2,
+  costPerPerson: 5.1, calories: 590, protein: 24,
+  skills: ["Travailler des feuilles fines", "Garniture bien pressée"],
+  ingredients: [i("Épinards frais", 220), i("Feta", 70), i("Ricotta", 40), i("Œuf", 0.5, "pièce"), i("Oignon vert", 2, "pièce"), i("Aneth", 5), i("Muscade", 0.1, "càc"), i("Feuilles de brick", 3, "pièce"), i("Huile d'olive", 20, "ml"), i("Salade verte", 40)],
+  instructions: [
+    "Épinards|Faire tomber les épinards 3 minutes avec les oignons verts dans un quart de l'huile. Refroidir et presser très fortement, puis hacher.",
+    "Garniture|Mélanger avec la feta émiettée, la ricotta, l'œuf, l'aneth et la muscade. Poivrer sans saler.",
+    "Monter|Préchauffer le four à 180 °C. Huiler un moule et y superposer les deux tiers des feuilles, huilées une à une et débordantes. Verser la garniture.",
+    "Fermer|Rabattre les bords, couvrir du reste des feuilles huilées et froissées. Prédécouper le dessus en parts au couteau.",
+    "Cuire|Enfourner 35 minutes, jusqu'à ce que la tourte soit très dorée et croustillante. Laisser tiédir 10 minutes et servir avec la salade."
+  ],
+  tips: ["Avec de la pâte filo, comptez deux fois plus de feuilles et gardez-les sous un torchon humide.", "Prédécouper évite que les feuilles éclatent au service."]
+},
+{
+  id: "w11", name: "Pastitsio : gratin de macaronis au bœuf à la cannelle et béchamel", category: "monde", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 30, cookTime: 75, difficulty: 2,
+  costPerPerson: 3.28, calories: 820, protein: 43,
+  skills: ["Sauce à la viande épicée", "Béchamel épaisse aux œufs"],
+  ingredients: [i("Macaroni", 75), i("Bœuf haché 15 % MG", 100), i("Oignon", 0.5, "pièce"), i("Ail", 1, "gousse"), i("Tomates concassées", 120), i("Concentré de tomate", 1, "càc"), i("Cannelle", 0.5, "càc"), i("Clou de girofle", 1, "pièce"), i("Lait", 190, "ml"), i("Beurre", 18), i("Farine de blé", 18), i("Œuf", 0.5, "pièce"), i("Parmesan", 20), i("Huile d'olive", 6, "ml")],
+  instructions: [
+    "Viande|Faire fondre l'oignon 5 minutes dans l'huile, ajouter le bœuf et l'ail et colorer 6 minutes. Ajouter les tomates, le concentré, la cannelle et le clou de girofle. Mijoter 20 minutes : la sauce doit être presque sèche.",
+    "Pâtes|Cuire les macaronis 2 minutes de moins que le paquet, les égoutter et les mélanger avec un tiers du parmesan.",
+    "Béchamel|Faire un roux avec le beurre et la farine, verser le lait et cuire 6 minutes. Hors du feu, ajouter l'œuf battu et un tiers du parmesan.",
+    "Monter|Étaler les pâtes dans un plat profond, puis la viande sans le clou de girofle, puis la béchamel en couche épaisse. Parsemer du reste de parmesan.",
+    "Cuire|Enfourner 40 minutes à 180 °C, jusqu'à une croûte dorée. Laisser reposer 20 minutes : il se coupe alors en parts nettes."
+  ],
+  tips: ["Le repos est aussi important que la cuisson, sinon tout s'effondre.", "La cannelle se devine sans dominer : ne doublez pas la dose."]
+},
+{
+  id: "w12", name: "Irish stew : ragoût d'agneau, pommes de terre et carottes", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 20, cookTime: 110, difficulty: 1,
+  costPerPerson: 4.28, calories: 660, protein: 38,
+  skills: ["Mijoter sans coloration", "Lier un ragoût avec la pomme de terre"],
+  ingredients: [i("Épaule d'agneau", 180), i("Pomme de terre", 280), i("Carotte", 110), i("Oignon", 0.75, "pièce"), i("Céleri branche", 30), i("Thym", 0.75, "càc"), i("Laurier", 1, "feuille"), i("Persil plat", 5), i("Poivre noir", 0.25, "càc")],
+  instructions: [
+    "Couches|Couper l'agneau en gros cubes, un tiers des pommes de terre en fines rondelles et le reste en gros morceaux. Mettre au fond d'une cocotte les rondelles, puis la viande, l'oignon et le céleri.",
+    "Mouiller|Ajouter le thym, le laurier, le poivre, du sel et {350 ml} d'eau. Porter à frémissement et écumer.",
+    "Mijoter|Couvrir et cuire 1 heure à feu très doux. Les rondelles fondent et épaississent le bouillon.",
+    "Légumes|Ajouter les carottes et le reste des pommes de terre, et poursuivre 40 minutes.",
+    "Finir|Dégraisser la surface, rectifier l'assaisonnement et servir avec beaucoup de persil."
+  ],
+  tips: ["Pas de coloration ici : c'est un ragoût clair, au goût franc d'agneau.", "Deux variétés de pommes de terre font la différence : une farineuse pour lier, une ferme pour les morceaux."]
+},
+{
+  id: "w13", name: "Chicken pie : tourte anglaise au poulet et aux poireaux", category: "monde", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 25, cookTime: 60, difficulty: 2,
+  costPerPerson: 3.27, calories: 760, protein: 38,
+  skills: ["Garniture crémeuse qui ne détrempe pas", "Couvrir et souder une tourte"],
+  ingredients: [i("Haut de cuisse de poulet désossé", 130), i("Poireau", 120), i("Champignons de Paris", 60), i("Beurre", 15), i("Farine de blé", 12), i("Lait", 110, "ml"), i("Crème fraîche épaisse", 20), i("Moutarde", 1, "càc"), i("Thym", 0.25, "càc"), i("Pâte feuilletée", 0.25, "pièce"), i("Jaune d'œuf", 0.25, "pièce"), i("Petits pois surgelés", 80)],
+  instructions: [
+    "Poulet|Saisir le poulet en morceaux 5 minutes dans un tiers du beurre. Réserver.",
+    "Légumes|Faire fondre les poireaux et les champignons 10 minutes dans le reste du beurre, à découvert, jusqu'à évaporation de l'eau.",
+    "Sauce|Ajouter la farine 1 minute, puis le lait en remuant. Cuire 4 minutes, incorporer la crème, la moutarde, le thym et le poulet. Laisser tiédir.",
+    "Couvrir|Verser dans un plat à tourte, humidifier le bord, couvrir de pâte et souder. Percer une cheminée et dorer au jaune.",
+    "Cuire|Enfourner 30 à 35 minutes à 200 °C, jusqu'à ce que la pâte soit gonflée et brune. Servir avec les petits pois cuits 4 minutes."
+  ],
+  tips: ["Une garniture brûlante fait fondre le beurre de la pâte avant cuisson : attendez 20 minutes.", "Un entonnoir en papier dans la cheminée évite les débordements."]
+},
+{
+  id: "w14", name: "Köttbullar : boulettes suédoises, sauce crème, purée et airelles", category: "monde", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 25, cookTime: 35, difficulty: 2,
+  costPerPerson: 3.04, calories: 790, protein: 37,
+  skills: ["Petites boulettes tendres", "Sauce crème au fond brun"],
+  ingredients: [i("Bœuf haché 15 % MG", 120), i("Pain de mie", 0.75, "tranche"), i("Lait", 80, "ml"), i("Œuf", 0.25, "pièce"), i("Oignon", 0.25, "pièce"), i("Muscade", 0.1, "càc"), i("Beurre", 22), i("Farine de blé", 6), i("Fond de veau (déshydraté)", 1, "càc"), i("Crème liquide 30 %", 35, "ml"), i("Pomme de terre", 230), i("Confiture d'airelles", 2, "càc")],
+  instructions: [
+    "Panade|Tremper le pain 5 minutes dans un quart du lait et l'écraser. Mélanger avec le bœuf, l'oignon râpé, l'œuf, la muscade, du sel et du poivre.",
+    "Façonner|Former des boulettes de 2,5 cm avec les mains humides et les mettre 15 minutes au frais.",
+    "Purée|Cuire les pommes de terre 20 minutes à l'eau salée, les écraser avec la moitié du beurre et le reste du lait chaud.",
+    "Cuire|Dorer les boulettes 8 à 10 minutes dans le reste du beurre à feu moyen, en les faisant rouler, jusqu'à ce qu'elles soient cuites à cœur. Réserver.",
+    "Sauce|Saupoudrer de farine, remuer 1 minute, verser le fond dissous dans {120 ml} d'eau, puis la crème. Cuire 4 minutes et remettre les boulettes. Servir avec la purée et les airelles."
+  ],
+  tips: ["De petites boulettes cuisent vite et restent moelleuses : c'est la taille suédoise.", "À défaut d'airelles, de la confiture de groseilles peu sucrée."]
+},
+{
+  id: "w15", name: "Lohikeitto : soupe crémeuse de saumon à l'aneth", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SG], equipments: ["base"], prepTime: 15, cookTime: 30, difficulty: 1,
+  costPerPerson: 4.64, calories: 580, protein: 31,
+  skills: ["Pocher un poisson dans une soupe", "Soupe au lait sans la faire trancher"],
+  ingredients: [i("Pavé de saumon", 120), i("Pomme de terre", 180), i("Poireau", 80), i("Carotte", 60), i("Lait", 150, "ml"), i("Crème liquide 30 %", 35, "ml"), i("Beurre", 10), i("Aneth", 6), i("Laurier", 1, "feuille"), i("Poivre noir", 0.25, "càc")],
+  instructions: [
+    "Base|Faire suer le poireau émincé 5 minutes dans le beurre, sans coloration.",
+    "Cuire|Ajouter les pommes de terre et la carotte en dés, le laurier, le poivre, du sel et {250 ml} d'eau. Cuire 14 minutes, jusqu'à ce que les légumes soient tendres.",
+    "Lait|Verser le lait et la crème et chauffer sans jamais faire bouillir.",
+    "Saumon|Ajouter le saumon en gros cubes, couper le feu et couvrir 5 minutes : il cuit dans la chaleur de la soupe et reste fondant.",
+    "Servir|Ajouter l'aneth ciselé et servir sans trop remuer."
+  ],
+  tips: ["Si la soupe bout après l'ajout du lait, elle tranche et le saumon sèche.", "Elle est encore meilleure après 15 minutes de repos."]
+},
+{
+  id: "w16", name: "Smørrebrød : tartines danoises au saumon fumé, œuf et concombre", category: "monde", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 15, cookTime: 10, difficulty: 1,
+  costPerPerson: 3.34, calories: 470, protein: 27,
+  skills: ["Construire une tartine en couches", "Pickles express"],
+  ingredients: [i("Pain complet", 2, "tranche"), i("Saumon fumé", 60), i("Œuf", 1, "pièce"), i("Concombre", 60), i("Beurre", 10), i("Fromage blanc", 30), i("Moutarde", 0.5, "càc"), i("Vinaigre de cidre", 1, "càs"), i("Sucre", 0.5, "càc"), i("Aneth", 3), i("Radis", 20)],
+  instructions: [
+    "Pickles|Mélanger le concombre en fines rondelles avec le vinaigre, le sucre et une pincée de sel. Laisser pendant la préparation du reste.",
+    "Œuf|Cuire l'œuf 9 minutes à l'eau bouillante, le refroidir et le couper en rondelles.",
+    "Base|Beurrer le pain jusqu'aux bords : le beurre l'isole de l'humidité. Mélanger le fromage blanc, la moutarde et la moitié de l'aneth.",
+    "Dresser|Sur une tartine, disposer le saumon et la crème à l'aneth ; sur l'autre, l'œuf, les radis et les pickles égouttés. Finir avec le reste d'aneth et du poivre."
+  ],
+  tips: ["Le pain de seigle noir et dense est le vrai support ; un pain complet compact s'en approche.", "Se mange au couteau et à la fourchette, une tartine à la fois."]
+},
+{
+  id: "w17", name: "Bigos : ragoût de choucroute, viandes et pruneaux", category: "monde", course: "plat",
+  diet: [T.SL, T.SG], equipments: ["base"], prepTime: 25, cookTime: 150, difficulty: 2,
+  costPerPerson: 4.38, calories: 620, protein: 35,
+  skills: ["Mijoter longuement une choucroute", "Équilibrer acide, fumé et sucré"],
+  ingredients: [i("Choucroute crue", 150), i("Chou blanc", 100), i("Échine de porc", 100), i("Saucisse de Montbéliard", 0.5, "pièce"), i("Cèpes séchés", 4), i("Pruneaux", 20), i("Oignon", 0.5, "pièce"), i("Tomates concassées", 60), i("Vin rouge", 50, "ml"), i("Laurier", 1, "feuille"), i("Baies de genièvre", 2, "pièce"), i("Paprika doux", 0.5, "càc"), i("Huile neutre", 8, "ml"), i("Pomme de terre", 150)],
+  instructions: [
+    "Cèpes|Réhydrater les cèpes 20 minutes dans {100 ml} d'eau chaude. Filtrer et garder cette eau.",
+    "Viandes|Dorer l'échine en cubes 8 minutes dans l'huile, puis la saucisse en rondelles 4 minutes et l'oignon 5 minutes.",
+    "Chou|Ajouter le chou blanc émincé et la choucroute rincée et pressée. Remuer 5 minutes.",
+    "Mijoter|Ajouter le vin, les tomates, les cèpes et leur eau, le laurier, le genièvre, le paprika et {150 ml} d'eau. Couvrir et cuire 1 heure 45 à feu très doux.",
+    "Finir|Ajouter les pruneaux et poursuivre 20 minutes à découvert : le bigos doit être épais et brun. Servir avec les pommes de terre cuites à l'eau."
+  ],
+  tips: ["En Pologne, on le réchauffe deux ou trois jours de suite : il ne cesse de s'améliorer.", "Rincez la choucroute selon son acidité, mais pas entièrement."]
+},
+{
+  id: "w18", name: "Bortsch au bœuf, betterave et crème", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SG], equipments: ["base"], prepTime: 25, cookTime: 120, difficulty: 2,
+  costPerPerson: 3.74, calories: 540, protein: 38,
+  skills: ["Garder la couleur de la betterave", "Bouillon de bœuf"],
+  ingredients: [i("Paleron de bœuf", 130), i("Betterave crue", 150), i("Chou blanc", 80), i("Carotte", 60), i("Pomme de terre", 130), i("Oignon", 0.5, "pièce"), i("Concentré de tomate", 1, "càs"), i("Ail", 1, "gousse"), i("Vinaigre de cidre", 1, "càs"), i("Laurier", 1, "feuille"), i("Aneth", 4), i("Crème fraîche épaisse", 30), i("Huile neutre", 10, "ml")],
+  instructions: [
+    "Bouillon|Couvrir la viande de {650 ml} d'eau froide, porter à frémissement et écumer. Ajouter le laurier et cuire 1 heure 15.",
+    "Betterave|Râper ou couper la betterave en bâtonnets. La faire revenir 10 minutes dans l'huile avec l'oignon et la carotte, puis ajouter le vinaigre et le concentré : l'acidité fixe la couleur rouge.",
+    "Légumes|Ajouter les pommes de terre et le chou au bouillon et cuire 12 minutes. Verser la betterave et poursuivre 12 minutes, sans gros bouillons.",
+    "Finir|Couper la viande en morceaux et la remettre avec l'ail écrasé. Couvrir 10 minutes hors du feu.",
+    "Servir|Servir avec une cuillère de crème et l'aneth."
+  ],
+  tips: ["Sans vinaigre, la betterave vire à l'orangé en cuisant.", "Comme tous les bortschs, il est meilleur le lendemain."]
+},
+{
+  id: "w19", name: "Sarmale : choux farcis au bœuf et au riz, polenta", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SG], equipments: ["base", "four"], prepTime: 45, cookTime: 130, difficulty: 3,
+  costPerPerson: 3.12, calories: 640, protein: 32,
+  skills: ["Assouplir des feuilles de chou", "Rouler des petits farcis"],
+  ingredients: [i("Chou vert", 200), i("Bœuf haché 15 % MG", 115), i("Riz rond", 20), i("Oignon", 0.75, "pièce"), i("Paprika doux", 1, "càc"), i("Thym", 0.5, "càc"), i("Aneth", 4), i("Tomates concassées", 150), i("Laurier", 1, "feuille"), i("Vinaigre de cidre", 1, "càs"), i("Polenta", 50), i("Crème fraîche épaisse", 25), i("Huile neutre", 8, "ml")],
+  instructions: [
+    "Chou|Détacher les feuilles et les blanchir 4 minutes dans l'eau bouillante salée avec le vinaigre. Égoutter et amincir la côte centrale au couteau.",
+    "Farce|Faire fondre l'oignon ciselé 8 minutes dans l'huile. Le mélanger refroidi avec le bœuf, le riz cru rincé, le paprika, le thym, la moitié de l'aneth, du sel et du poivre.",
+    "Rouler|Poser une cuillère de farce sur chaque feuille, rabattre les côtés et rouler, pas trop serré : le riz gonfle.",
+    "Cuire|Tapisser une cocotte du reste de chou émincé, ranger les rouleaux serrés, couvrir de tomates, de laurier et de {200 ml} d'eau. Couvrir et enfourner 2 heures à 160 °C.",
+    "Servir|Cuire la polenta dans {220 ml} d'eau salée en remuant. Servir avec les sarmale, la crème et le reste d'aneth."
+  ],
+  tips: ["En Roumanie, on utilise des feuilles de chou fermentées, vendues en épicerie d'Europe de l'Est.", "Préparez-en beaucoup : ils se congèlent et se réchauffent parfaitement."]
+},
+{
+  id: "w20", name: "Ćevapi : saucisses grillées sans peau, pita et caviar de poivron", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base", "four", "mixeur"], prepTime: 30, cookTime: 40, difficulty: 2,
+  costPerPerson: 4.28, calories: 680, protein: 37,
+  skills: ["Façonner une viande hachée ferme", "Ajvar maison"],
+  ingredients: [i("Bœuf haché 15 % MG", 100), i("Agneau haché", 50), i("Ail", 1, "gousse"), i("Paprika doux", 0.5, "càc"), i("Levure chimique", 0.25, "càc"), i("Poivre noir", 0.25, "càc"), i("Poivron rouge", 1, "pièce"), i("Aubergine", 80), i("Huile d'olive", 15, "ml"), i("Vinaigre de vin blanc", 0.5, "càs"), i("Oignon", 0.5, "pièce"), i("Pita", 1, "pièce")],
+  instructions: [
+    "Viande|Pétrir 4 minutes les deux viandes avec la moitié de l'ail, le paprika, la levure, le poivre, du sel et {20 ml} d'eau : la masse devient collante. Laisser 1 heure au frais.",
+    "Ajvar|Rôtir les poivrons et l'aubergine entiers 35 minutes à 220 °C, jusqu'à ce que la peau noircisse. Les peler et les mixer avec le reste d'ail, le vinaigre, les deux tiers de l'huile et du sel.",
+    "Façonner|Former des boudins de 7 cm sur 2 cm avec les mains mouillées.",
+    "Griller|Les cuire 8 minutes dans une poêle-gril très chaude avec le reste d'huile, en les retournant, jusqu'à ce qu'ils soient bien cuits à cœur.",
+    "Servir|Réchauffer la pita, la garnir de ćevapi, d'oignon cru haché et d'ajvar."
+  ],
+  tips: ["Le repos au froid et le long pétrissage remplacent la peau : les ćevapi se tiennent.", "L'ajvar se garde 5 jours au frais sous un filet d'huile."]
+},
+{
+  id: "w21", name: "Khachapuri : pain bateau au fromage et œuf coulant", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 20, cookTime: 20, difficulty: 2,
+  costPerPerson: 2.87, calories: 760, protein: 33,
+  skills: ["Façonner une barquette de pâte", "Cuire un œuf dans le fromage fondu"],
+  ingredients: [i("Pâte à pizza", 140), i("Mozzarella", 70), i("Feta", 45), i("Yaourt grec", 15), i("Œuf", 0.25, "pièce"), i("Jaune d'œuf", 1, "pièce"), i("Beurre", 8), i("Salade verte", 50)],
+  instructions: [
+    "Four|Préchauffer le four à 230 °C avec une plaque à l'intérieur. Sortir la pâte 20 minutes avant.",
+    "Fromage|Mélanger la mozzarella bien égouttée et râpée, la feta émiettée et le yaourt.",
+    "Façonner|Étaler la pâte en ovale de 5 mm. Répartir un tiers du fromage le long des bords, les rouler vers l'intérieur et pincer les extrémités pour former un bateau. Remplir du reste de fromage et dorer à l'œuf battu.",
+    "Cuire|Glisser sur la plaque chaude et cuire 14 minutes, jusqu'à ce que la pâte soit brune et le fromage bouillonnant.",
+    "Œuf|Creuser le centre à la cuillère, y déposer le jaune et remettre 1 minute au four. Ajouter le beurre et servir aussitôt avec la salade."
+  ],
+  tips: ["À table, on mélange le jaune et le beurre dans le fromage, puis on y trempe des morceaux de croûte.", "Le jaune reste coulant : utilisez un œuf extra-frais, ou cuisez-le 3 minutes de plus pour une personne fragile."]
+},
+{
+  id: "w22", name: "Waterzooi de poulet à la gantoise, légumes et crème", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SG], equipments: ["base"], prepTime: 20, cookTime: 50, difficulty: 2,
+  costPerPerson: 3.62, calories: 610, protein: 39,
+  skills: ["Pocher une volaille en douceur", "Lier un bouillon au jaune et à la crème"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Poireau", 100), i("Carotte", 80), i("Céleri branche", 50), i("Pomme de terre", 180), i("Laurier", 1, "feuille"), i("Thym", 0.25, "càc"), i("Crème liquide 30 %", 50, "ml"), i("Jaune d'œuf", 0.5, "pièce"), i("Citron", 0.25, "pièce"), i("Beurre", 8), i("Persil plat", 5)],
+  instructions: [
+    "Légumes|Couper le poireau, la carotte et le céleri en bâtonnets de 5 cm. Les faire suer 6 minutes dans le beurre, sans coloration.",
+    "Pocher|Ajouter le poulet sans sa peau, le laurier, le thym, du sel et {450 ml} d'eau. Cuire 20 minutes à petits frémissements.",
+    "Pommes de terre|Ajouter les pommes de terre en morceaux et poursuivre 18 minutes. Le poulet doit se détacher de l'os.",
+    "Lier|Mélanger la crème et le jaune, les détendre avec une louche de bouillon et reverser hors du feu. Réchauffer 2 minutes sans faire bouillir.",
+    "Servir|Ajouter le citron et le persil. Servir en assiettes creuses, avec beaucoup de bouillon."
+  ],
+  tips: ["Entre la soupe et le plat en sauce : le bouillon doit rester fluide.", "Après la liaison, plus d'ébullition, sinon le jaune coagule."]
+}
+);
+
+/* ---------- CUISINE DU MONDE : ASIE, MOYEN-ORIENT, AFRIQUE ET AMÉRIQUES ---------- */
+RECIPES.push(
+{
+  id: "w23", name: "Mapo tofu : tofu fondant, bœuf haché et poivre du Sichuan", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 15, cookTime: 15, difficulty: 2,
+  costPerPerson: 3.64, calories: 600, protein: 35,
+  skills: ["Pocher un tofu pour l'attendrir", "Lier une sauce à la fécule"],
+  ingredients: [i("Tofu ferme", 170), i("Bœuf haché 15 % MG", 60), i("Gochujang", 1, "càs"), i("Sauce soja", 10, "ml"), i("Ail", 2, "gousse"), i("Gingembre frais", 5), i("Oignon vert", 1, "pièce"), i("Fécule de maïs", 5), i("Poivre du Sichuan", 0.5, "càc"), i("Sucre", 0.5, "càc"), i("Huile neutre", 12, "ml"), i("Riz jasmin", 65)],
+  instructions: [
+    "Tofu|Couper le tofu en cubes de 2 cm et le pocher 3 minutes dans l'eau salée frémissante : il devient plus tendre et ne se casse plus. Égoutter.",
+    "Viande|Griller le poivre du Sichuan 1 minute à sec et l'écraser. Dans l'huile chaude, faire croustiller le bœuf 5 minutes.",
+    "Base|Ajouter la pâte de piment, l'ail et le gingembre hachés et remuer 1 minute à feu moyen, jusqu'à ce que l'huile rougisse.",
+    "Mijoter|Verser {130 ml} d'eau, la sauce soja et le sucre. Ajouter le tofu et cuire 5 minutes en secouant le wok au lieu de remuer.",
+    "Lier|Délayer la fécule dans un peu d'eau froide et la verser en deux fois. Finir avec le poivre du Sichuan et l'oignon vert, et servir sur le riz cuit."
+  ],
+  tips: ["La recette d'origine utilise du doubanjiang, une pâte de fèves pimentée ; le gochujang en est un substitut plus doux.", "Le poivre du Sichuan engourdit légèrement la langue : c'est normal et recherché."]
+},
+{
+  id: "w24", name: "Poulet kung pao aux cacahuètes et poivron", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 20, cookTime: 12, difficulty: 2,
+  costPerPerson: 4.03, calories: 650, protein: 41,
+  skills: ["Velouter un poulet", "Sauce aigre-douce minute"],
+  ingredients: [i("Blanc de poulet", 140), i("Cacahuètes", 20), i("Poivron rouge", 0.5, "pièce"), i("Oignon vert", 2, "pièce"), i("Ail", 2, "gousse"), i("Gingembre frais", 5), i("Piment d'Espelette", 0.5, "càc"), i("Poivre du Sichuan", 0.25, "càc"), i("Sauce soja", 18, "ml"), i("Vinaigre de riz", 1, "càs"), i("Sucre", 2, "càc"), i("Fécule de maïs", 8), i("Huile neutre", 15, "ml"), i("Riz jasmin", 65)],
+  instructions: [
+    "Velouter|Couper le poulet en dés de 2 cm. Le mélanger avec un tiers de la sauce soja et la moitié de la fécule, et laisser 15 minutes.",
+    "Sauce|Mélanger le reste de sauce soja et de fécule, le vinaigre, le sucre et {30 ml} d'eau.",
+    "Saisir|Chauffer l'huile à feu vif et saisir le poulet 4 minutes, jusqu'à ce qu'il soit doré et cuit à cœur. Réserver.",
+    "Parfumer|Faire sauter le poivron en dés 2 minutes. Ajouter l'ail, le gingembre, le piment, le poivre du Sichuan et le blanc des oignons, 30 secondes.",
+    "Napper|Remettre le poulet, verser la sauce et remuer 1 minute : elle devient brillante. Ajouter les cacahuètes et le vert d'oignon. Servir avec le riz cuit."
+  ],
+  tips: ["Des cacahuètes ajoutées trop tôt ramollissent : toujours en dernier.", "Préparez tout avant d'allumer le feu, la cuisson dure moins de 8 minutes."]
+},
+{
+  id: "w25", name: "Nouilles dan dan au bœuf, sésame et épinards", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 15, cookTime: 15, difficulty: 2,
+  costPerPerson: 3.48, calories: 720, protein: 36,
+  skills: ["Sauce au sésame émulsionnée", "Faire croustiller une viande"],
+  ingredients: [i("Nouilles chinoises", 90), i("Bœuf haché 15 % MG", 85), i("Tahini", 20), i("Sauce soja", 18, "ml"), i("Vinaigre de riz", 2, "càc"), i("Sucre", 1, "càc"), i("Gochujang", 0.5, "càs"), i("Ail", 2, "gousse"), i("Gingembre frais", 4), i("Poivre du Sichuan", 0.25, "càc"), i("Épinards frais", 80), i("Oignon vert", 1, "pièce"), i("Huile neutre", 10, "ml")],
+  instructions: [
+    "Sauce|Fouetter le tahini avec les deux tiers de la sauce soja, le vinaigre, le sucre, le gochujang et {50 ml} d'eau chaude, jusqu'à une crème fluide.",
+    "Viande|Saisir le bœuf 6 minutes dans l'huile à feu vif, jusqu'à ce qu'il soit brun et croustillant. Ajouter l'ail, le gingembre et le reste de sauce soja, 1 minute.",
+    "Nouilles|Cuire les nouilles selon le paquet et plonger les épinards dans la même eau pour les 30 dernières secondes. Égoutter en gardant un peu d'eau.",
+    "Assembler|Répartir la sauce au fond des bols, ajouter les nouilles et les épinards, puis la viande.",
+    "Servir|Parsemer d'oignon vert et de poivre du Sichuan écrasé. Mélanger au dernier moment, avec un peu d'eau de cuisson si la sauce épaissit."
+  ],
+  tips: ["Le tahini épaissit avant de se détendre : continuez d'ajouter l'eau chaude petit à petit.", "La viande doit être presque frite, c'est elle qui apporte le croquant."]
+},
+{
+  id: "w26", name: "Japchae : vermicelles de patate douce sautés au bœuf et légumes", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 25, cookTime: 20, difficulty: 2,
+  costPerPerson: 4.27, calories: 560, protein: 25,
+  skills: ["Cuire chaque élément séparément", "Assaisonner des vermicelles translucides"],
+  ingredients: [i("Vermicelles de patate douce", 70), i("Bœuf à sauter", 80), i("Épinards frais", 70), i("Carotte", 50), i("Champignons de Paris", 50), i("Poivron rouge", 0.25, "pièce"), i("Oignon", 0.25, "pièce"), i("Ail", 1, "gousse"), i("Sauce soja", 20, "ml"), i("Sucre", 2, "càc"), i("Huile de sésame", 10, "ml"), i("Graines de sésame", 5), i("Huile neutre", 10, "ml")],
+  instructions: [
+    "Mariner|Couper le bœuf en fines lanières et le mélanger avec un quart de la sauce soja, un quart du sucre et l'ail écrasé.",
+    "Vermicelles|Cuire les vermicelles 6 à 7 minutes à l'eau bouillante, les rincer à l'eau froide et les couper aux ciseaux. Les enrober d'un tiers de l'huile de sésame.",
+    "Légumes|Blanchir les épinards 30 secondes et les presser. Sauter séparément la carotte, l'oignon, le poivron et les champignons émincés, 2 minutes chacun, dans l'huile neutre.",
+    "Bœuf|Saisir la viande 2 minutes à feu vif.",
+    "Mélanger|Remettre les vermicelles 2 minutes dans la poêle avec le reste de sauce soja et de sucre. Ajouter tout le reste hors du feu, l'huile de sésame et les graines. Servir tiède."
+  ],
+  tips: ["Se mange aussi à température ambiante : idéal pour un repas à emporter.", "Mélangez à la main, avec des gants : les vermicelles s'enrobent mieux."]
+},
+{
+  id: "w27", name: "Kimchi jjigae : ragoût de kimchi, porc et tofu", category: "monde", course: "plat",
+  diet: [T.SL], equipments: ["base"], prepTime: 10, cookTime: 35, difficulty: 1,
+  costPerPerson: 4.62, calories: 600, protein: 30,
+  skills: ["Faire revenir du kimchi", "Construire un bouillon pimenté"],
+  ingredients: [i("Kimchi", 140), i("Poitrine de porc", 80), i("Tofu ferme", 100), i("Oignon", 0.5, "pièce"), i("Ail", 1, "gousse"), i("Gochujang", 0.5, "càs"), i("Sauce soja", 8, "ml"), i("Sucre", 0.5, "càc"), i("Oignon vert", 1, "pièce"), i("Huile de sésame", 4, "ml"), i("Riz rond", 65)],
+  instructions: [
+    "Porc|Faire dorer la poitrine en morceaux 6 minutes dans une cocotte, sans matière grasse.",
+    "Kimchi|Ajouter l'oignon et le kimchi coupé, en gardant son jus. Faire revenir 6 minutes : son acidité s'arrondit.",
+    "Mijoter|Ajouter le jus du kimchi, l'ail, le gochujang, la sauce soja, le sucre et {350 ml} d'eau. Cuire 18 minutes à petits frémissements.",
+    "Tofu|Ajouter le tofu en tranches épaisses et poursuivre 5 minutes sans remuer.",
+    "Servir|Finir avec l'huile de sésame et l'oignon vert. Servir très chaud, avec le riz cuit à part."
+  ],
+  tips: ["Un kimchi vieux et bien acide donne le meilleur ragoût ; un kimchi trop jeune reste plat.", "Lisez l'étiquette : la plupart des kimchis contiennent du poisson ou des crevettes fermentés."]
+},
+{
+  id: "w28", name: "Phở bò : soupe de nouilles au bœuf et aux épices", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 25, cookTime: 150, difficulty: 2,
+  costPerPerson: 5.51, calories: 570, protein: 43,
+  skills: ["Brûler oignon et gingembre", "Bouillon clair épicé", "Cuire une viande dans le bouillon"],
+  ingredients: [i("Paleron de bœuf", 130), i("Bœuf à sauter", 60), i("Nouilles de riz", 80), i("Oignon", 0.75, "pièce"), i("Gingembre frais", 15), i("Badiane", 1, "pièce"), i("Cannelle", 0.25, "càc"), i("Clou de girofle", 1, "pièce"), i("Sauce nuoc-mâm", 3, "càc"), i("Sucre", 1, "càc"), i("Pousses de soja", 40), i("Citron vert", 0.5, "pièce"), i("Coriandre fraîche", 5), i("Menthe fraîche", 3), i("Oignon vert", 1, "pièce")],
+  instructions: [
+    "Griller|Passer l'oignon coupé en deux et le gingembre 8 minutes sous le gril ou dans une poêle sèche, jusqu'à ce qu'ils noircissent en surface. Griller les épices 1 minute.",
+    "Blanchir|Couvrir le paleron d'eau froide, porter à ébullition 5 minutes, jeter l'eau et rincer.",
+    "Bouillon|Remettre la viande avec {800 ml} d'eau, l'oignon, le gingembre et les épices. Cuire 2 heures à très petits frémissements en écumant. Filtrer, puis assaisonner de nuoc-mâm et de sucre.",
+    "Préparer|Cuire les nouilles selon le paquet. Trancher le paleron, et couper le bœuf cru en tranches aussi fines que possible.",
+    "Servir|Répartir nouilles, paleron et bœuf cru dans les bols. Verser le bouillon bouillant dessus : il cuit les tranches. Garnir d'herbes, d'oignon vert, de pousses blanchies et de citron vert."
+  ],
+  tips: ["Un bouillon qui bout fort devient trouble : gardez-le à peine tremblant.", "Le bouillon doit être vraiment bouillant au service. Pour une personne fragile, cuisez la viande dans la casserole."]
+},
+{
+  id: "w29", name: "Curry vert de poulet, courgette et basilic", category: "monde", course: "plat",
+  diet: [T.SP, T.SL, T.SG], equipments: ["base"], prepTime: 15, cookTime: 25, difficulty: 1,
+  costPerPerson: 3.87, calories: 640, protein: 37,
+  skills: ["Faire rendre son huile à une pâte de curry", "Équilibrer salé, sucré et acide"],
+  ingredients: [i("Blanc de poulet", 130), i("Lait de coco", 130, "ml"), i("Pâte de curry vert", 3, "càc"), i("Courgette", 100), i("Petits pois surgelés", 50), i("Sauce nuoc-mâm", 1.5, "càc"), i("Sucre", 1, "càc"), i("Citron vert", 0.5, "pièce"), i("Basilic frais", 5), i("Huile neutre", 5, "ml"), i("Riz jasmin", 65)],
+  instructions: [
+    "Pâte|Chauffer l'huile avec trois cuillères de lait de coco et la pâte de curry. Remuer 3 minutes : l'huile se sépare et le parfum se développe.",
+    "Poulet|Ajouter le poulet en fines lamelles et l'enrober 2 minutes.",
+    "Mijoter|Verser le reste du lait de coco et {60 ml} d'eau. Ajouter la courgette en demi-rondelles et cuire 8 minutes à petits frémissements.",
+    "Finir|Ajouter les petits pois, le nuoc-mâm et le sucre, 3 minutes. Vérifier que le poulet est cuit à cœur.",
+    "Servir|Hors du feu, ajouter le jus de citron vert et le basilic. Servir avec le riz cuit."
+  ],
+  tips: ["Les pâtes de curry thaïes contiennent presque toujours de la pâte de crevettes : lisez l'étiquette en cas d'allergie.", "Leur force varie beaucoup : commencez avec deux tiers de la dose."]
+},
+{
+  id: "w30", name: "Laksa aux crevettes, nouilles de riz et bouillon coco", category: "monde", course: "plat",
+  diet: [T.SP, T.SL, T.SG], equipments: ["base", "mixeur"], prepTime: 25, cookTime: 25, difficulty: 2,
+  costPerPerson: 6.08, calories: 610, protein: 29,
+  skills: ["Pâte d'épices maison", "Bouillon au coco"],
+  ingredients: [i("Crevettes décortiquées", 120), i("Nouilles de riz", 65), i("Lait de coco", 120, "ml"), i("Échalote", 1.5, "pièce"), i("Ail", 2, "gousse"), i("Gingembre frais", 8), i("Citronnelle", 0.5, "pièce"), i("Curry en poudre", 1.5, "càc"), i("Piment d'Espelette", 0.5, "càc"), i("Sauce nuoc-mâm", 2, "càc"), i("Sucre", 1, "càc"), i("Pousses de soja", 50), i("Citron vert", 0.5, "pièce"), i("Coriandre fraîche", 4), i("Huile neutre", 12, "ml")],
+  instructions: [
+    "Pâte|Mixer l'échalote, l'ail, le gingembre, le cœur de la citronnelle, le curry et le piment avec l'huile, jusqu'à une pâte lisse.",
+    "Cuire la pâte|La faire revenir 6 minutes à feu moyen en remuant : elle fonce et l'huile s'en sépare.",
+    "Bouillon|Verser {350 ml} d'eau, le nuoc-mâm et le sucre, et laisser frémir 10 minutes. Ajouter le lait de coco et chauffer sans bouillir.",
+    "Crevettes|Pocher les crevettes 2 à 3 minutes dans le bouillon. Cuire les nouilles à part et blanchir les pousses de soja 30 secondes.",
+    "Servir|Répartir nouilles et pousses dans les bols, verser le bouillon et les crevettes. Finir avec le citron vert et la coriandre."
+  ],
+  tips: ["Ne sautez pas la cuisson de la pâte d'épices : crue, elle donne un goût âpre.", "La pâte se congèle en petits cubes, prête pour un prochain laksa."]
+},
+{
+  id: "w31", name: "Adobo de poulet au vinaigre et à la sauce soja", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 10, cookTime: 50, difficulty: 1,
+  costPerPerson: 3.34, calories: 650, protein: 41,
+  skills: ["Mijoter dans un liquide acide", "Réduire une sauce jusqu'au glaçage"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Sauce soja", 25, "ml"), i("Vinaigre de cidre", 2, "càs"), i("Ail", 4, "gousse"), i("Laurier", 2, "feuille"), i("Poivre noir", 0.5, "càc"), i("Sucre", 1.5, "càc"), i("Oignon", 0.5, "pièce"), i("Huile neutre", 6, "ml"), i("Riz jasmin", 70)],
+  instructions: [
+    "Dorer|Dorer le poulet 8 minutes côté peau dans l'huile, puis 3 minutes de l'autre côté. Réserver.",
+    "Base|Faire fondre l'oignon 4 minutes dans le gras rendu et ajouter l'ail écrasé 1 minute.",
+    "Mijoter|Ajouter la sauce soja, le vinaigre, le laurier, le poivre, le sucre et {120 ml} d'eau. Remettre le poulet et porter à frémissement sans remuer pendant 5 minutes : l'acidité s'évapore. Couvrir et cuire 25 minutes.",
+    "Glacer|Découvrir et réduire 8 minutes en arrosant, jusqu'à ce que la sauce nappe la viande.",
+    "Servir|Servir avec le riz cuit et toute la sauce."
+  ],
+  tips: ["C'est le plat national philippin, et l'un des plus simples du catalogue : tout est dans le placard.", "Se garde très bien 3 jours, et il est meilleur le lendemain."]
+},
+{
+  id: "w32", name: "Aloo gobi : pommes de terre et chou-fleur aux épices", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG, T.VG, T.VN], equipments: ["base"], prepTime: 15, cookTime: 35, difficulty: 1,
+  costPerPerson: 2.01, calories: 430, protein: 13,
+  skills: ["Faire éclater des graines dans l'huile", "Cuire à l'étouffée sans eau"],
+  ingredients: [i("Chou-fleur", 220), i("Pomme de terre", 180), i("Tomates concassées", 80), i("Oignon", 0.5, "pièce"), i("Ail", 1, "gousse"), i("Gingembre frais", 6), i("Graines de cumin", 0.75, "càc"), i("Curcuma", 0.5, "càc"), i("Coriandre moulue", 1, "càc"), i("Garam masala", 0.5, "càc"), i("Piment d'Espelette", 0.25, "càc"), i("Coriandre fraîche", 5), i("Huile neutre", 15, "ml"), i("Riz basmati", 50)],
+  instructions: [
+    "Épices|Chauffer l'huile et y jeter les graines de cumin 30 secondes, jusqu'à ce qu'elles crépitent. Ajouter l'oignon et le faire dorer 7 minutes.",
+    "Base|Ajouter l'ail, le gingembre, le curcuma, la coriandre moulue et le piment 1 minute, puis les tomates 4 minutes.",
+    "Légumes|Ajouter les pommes de terre en dés de 2 cm et le chou-fleur en petits bouquets. Saler et bien enrober.",
+    "Étouffer|Verser {50 ml} d'eau, couvrir et cuire 18 minutes à feu doux en remuant deux fois. Découvrir 4 minutes pour faire griller légèrement.",
+    "Servir|Parsemer de garam masala et de coriandre. Servir avec le riz cuit."
+  ],
+  tips: ["C'est un curry sec : trop d'eau donnerait une purée.", "Le garam masala s'ajoute à la fin, son parfum ne supporte pas une longue cuisson."]
+},
+{
+  id: "w33", name: "Plov : riz pilaf à l'agneau, carottes et cumin", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 20, cookTime: 80, difficulty: 2,
+  costPerPerson: 4.11, calories: 760, protein: 36,
+  skills: ["Zirvak : la base du plov", "Cuire un riz en couche sans remuer"],
+  ingredients: [i("Épaule d'agneau", 150), i("Riz basmati", 80), i("Carotte", 150), i("Oignon", 0.75, "pièce"), i("Ail", 4, "gousse"), i("Graines de cumin", 1, "càc"), i("Coriandre moulue", 0.5, "càc"), i("Paprika doux", 0.5, "càc"), i("Huile neutre", 18, "ml")],
+  instructions: [
+    "Viande|Dorer l'agneau en cubes 8 minutes dans l'huile bien chaude. Ajouter l'oignon émincé et colorer 6 minutes.",
+    "Carottes|Ajouter les carottes en bâtonnets épais et les épices, 5 minutes, en remuant délicatement.",
+    "Zirvak|Verser {250 ml} d'eau, saler franchement et mijoter 40 minutes à couvert. Rincer le riz jusqu'à ce que l'eau soit claire et le faire tremper pendant ce temps.",
+    "Riz|Étaler le riz égoutté sur la viande sans mélanger, enfoncer les gousses d'ail entières et verser doucement {60 ml} d'eau chaude. Cuire à découvert jusqu'à ce que l'eau disparaisse de la surface.",
+    "Étouffer|Percer quelques trous jusqu'au fond, couvrir d'un torchon et du couvercle et cuire 15 minutes à feu minimal. Retourner sur un plat : le riz dessous, la viande dessus."
+  ],
+  tips: ["Ne mélangez jamais avant le service, c'est la règle absolue du plov.", "Pressez l'ail fondant sur le riz au moment de manger."]
+},
+{
+  id: "w34", name: "Fesenjan : poulet aux noix et à la mélasse de grenade", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base", "mixeur"], prepTime: 15, cookTime: 75, difficulty: 2,
+  costPerPerson: 4.19, calories: 860, protein: 42,
+  skills: ["Sauce liée aux noix", "Doser l'acidité de la grenade"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Noix", 50), i("Mélasse de grenade", 5, "càc"), i("Oignon", 0.75, "pièce"), i("Cannelle", 0.25, "càc"), i("Curcuma", 0.25, "càc"), i("Sucre", 1, "càc"), i("Grenade", 0.1, "pièce"), i("Huile neutre", 8, "ml"), i("Riz basmati", 65)],
+  instructions: [
+    "Noix|Griller les noix 5 minutes à sec, les laisser refroidir et les mixer en poudre fine.",
+    "Poulet|Dorer le poulet sans sa peau 8 minutes dans l'huile. Réserver, puis faire fondre l'oignon émincé 8 minutes avec la cannelle et le curcuma.",
+    "Sauce|Ajouter les noix et {260 ml} d'eau. Laisser frémir 20 minutes en remuant : la sauce fonce et l'huile des noix remonte.",
+    "Mijoter|Ajouter la mélasse, le sucre et le poulet. Couvrir et cuire 35 minutes à feu très doux.",
+    "Servir|Goûter : la sauce doit être à la fois acide et douce. Parsemer de graines de grenade et servir avec le riz cuit."
+  ],
+  tips: ["La sauce accroche facilement : feu minimal et cuillère en bois.", "Patience : sa couleur passe de beige à brun chocolat, c'est le signe qu'elle est prête."]
+},
+{
+  id: "w35", name: "Chich taouk : brochettes de poulet au yaourt et citron, sauce à l'ail", category: "monde", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 20, cookTime: 15, difficulty: 1,
+  costPerPerson: 4.25, calories: 610, protein: 46,
+  skills: ["Marinade au yaourt", "Griller des brochettes"],
+  ingredients: [i("Blanc de poulet", 160), i("Yaourt grec", 60), i("Citron", 0.5, "pièce"), i("Ail", 3, "gousse"), i("Concentré de tomate", 1, "càc"), i("Paprika doux", 0.5, "càc"), i("Origan", 0.5, "càc"), i("Huile d'olive", 12, "ml"), i("Mayonnaise", 12), i("Pita", 1, "pièce"), i("Tomate", 80), i("Concombre", 60), i("Persil plat", 6)],
+  instructions: [
+    "Mariner|Mélanger la moitié du yaourt, la moitié du citron, deux tiers de l'ail râpé, le concentré, le paprika, l'origan, la moitié de l'huile et du sel. Enrober le poulet en cubes de 3 cm et laisser 1 heure au frais, ou une nuit.",
+    "Sauce|Mélanger le reste de yaourt, la mayonnaise, le reste d'ail et un trait de citron.",
+    "Salade|Couper la tomate et le concombre en dés, ajouter le persil, le reste de citron et d'huile.",
+    "Griller|Enfiler le poulet sur des piques et le griller 10 à 12 minutes à feu vif en le tournant, jusqu'à 74 °C à cœur.",
+    "Servir|Réchauffer la pita et servir avec la sauce et la salade."
+  ],
+  tips: ["Trempez les piques en bois 20 minutes dans l'eau, elles ne brûleront pas.", "Le yaourt attendrit sans durcir la viande, contrairement à un excès de citron."]
+},
+{
+  id: "w36", name: "Koshari : riz, lentilles, macaronis, sauce tomate épicée et oignons frits", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.VG, T.VN], equipments: ["base"], prepTime: 20, cookTime: 50, difficulty: 2,
+  costPerPerson: 1.95, calories: 690, protein: 24,
+  skills: ["Cuire plusieurs féculents ensemble", "Oignons frits croustillants", "Sauce tomate vinaigrée"],
+  ingredients: [i("Riz rond", 40), i("Lentilles vertes", 45), i("Macaroni", 35), i("Pois chiches (boîte)", 60), i("Tomates concassées", 170), i("Oignon", 1, "pièce"), i("Ail", 3, "gousse"), i("Vinaigre de cidre", 1, "càs"), i("Cumin moulu", 0.75, "càc"), i("Coriandre moulue", 0.5, "càc"), i("Piment d'Espelette", 0.5, "càc"), i("Huile neutre", 25, "ml")],
+  instructions: [
+    "Oignons|Couper les oignons en fines rondelles et les frire 15 minutes dans l'huile, jusqu'à ce qu'ils soient brun foncé et croustillants. Égoutter et garder l'huile parfumée.",
+    "Lentilles et riz|Cuire les lentilles 15 minutes dans l'eau. Les égoutter, les remettre avec le riz, une cuillère d'huile d'oignon, la moitié du cumin et {130 ml} d'eau salée. Couvrir et cuire 15 minutes.",
+    "Sauce|Faire revenir l'ail 1 minute dans une cuillère d'huile d'oignon, ajouter la coriandre, le reste de cumin, le piment, les tomates et la moitié du vinaigre. Réduire 15 minutes.",
+    "Pâtes|Cuire les macaronis à part et réchauffer les pois chiches avec le reste de vinaigre.",
+    "Monter|Superposer riz et lentilles, macaronis, sauce, pois chiches et une belle couche d'oignons."
+  ],
+  tips: ["Le plat de rue du Caire : bon marché, nourrissant et entièrement végétal.", "Les oignons font la moitié du goût, n'en réduisez pas la quantité."]
+},
+{
+  id: "w37", name: "Ojja aux merguez, tomates, poivrons et œufs", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 10, cookTime: 30, difficulty: 1,
+  costPerPerson: 3.8, calories: 620, protein: 31,
+  skills: ["Réduire une base tomate-harissa", "Pocher des œufs dans une sauce"],
+  ingredients: [i("Merguez", 1.5, "pièce"), i("Œuf", 1.5, "pièce"), i("Tomates concassées", 200), i("Poivron rouge", 0.75, "pièce"), i("Ail", 2, "gousse"), i("Harissa", 0.75, "càc"), i("Cumin moulu", 0.5, "càc"), i("Concentré de tomate", 1, "càc"), i("Huile d'olive", 8, "ml"), i("Coriandre fraîche", 4), i("Pain de campagne", 1, "tranche")],
+  instructions: [
+    "Merguez|Couper les merguez en tronçons et les dorer 6 minutes dans une poêle. Réserver et garder une cuillère de gras.",
+    "Légumes|Ajouter l'huile et le poivron en lanières, et cuire 8 minutes. Ajouter l'ail, le cumin, la harissa et le concentré, 1 minute.",
+    "Sauce|Verser les tomates et réduire 10 minutes : la sauce doit être épaisse, sinon les œufs s'y noient.",
+    "Œufs|Remettre les merguez, creuser des puits et y casser les œufs. Couvrir et cuire 4 à 5 minutes à feu doux, blancs pris et jaunes coulants.",
+    "Servir|Parsemer de coriandre et servir dans la poêle avec le pain grillé."
+  ],
+  tips: ["Dosez la harissa selon la marque, leur force va du simple au triple.", "En Tunisie, on brouille souvent légèrement les œufs dans la sauce."]
+},
+{
+  id: "w38", name: "Doro wat : poulet mijoté aux oignons et épices, œuf dur", category: "monde", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 20, cookTime: 95, difficulty: 2,
+  costPerPerson: 4.45, calories: 640, protein: 46,
+  skills: ["Compoter des oignons à sec", "Recomposer un mélange berbéré"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Oignon", 1.75, "pièce"), i("Œuf", 1, "pièce"), i("Beurre", 20), i("Paprika doux", 2, "càc"), i("Piment d'Espelette", 1, "càc"), i("Gingembre frais", 6), i("Ail", 3, "gousse"), i("Coriandre moulue", 0.5, "càc"), i("Cannelle", 0.1, "càc"), i("Muscade", 0.1, "càc"), i("Clou de girofle", 1, "pièce"), i("Citron", 0.25, "pièce"), i("Concentré de tomate", 1, "càs"), i("Pita", 1, "pièce")],
+  instructions: [
+    "Poulet|Retirer la peau, inciser la chair et la frotter de citron et de sel. Laisser pendant la cuisson des oignons.",
+    "Oignons|Hacher très finement les oignons. Les cuire à sec dans une cocotte, à feu doux, 25 minutes en remuant souvent : ils fondent et brunissent sans matière grasse.",
+    "Épices|Ajouter le beurre, le paprika, le piment, l'ail, le gingembre, la coriandre, la cannelle, la muscade et le clou de girofle. Remuer 4 minutes à feu doux, puis ajouter le concentré.",
+    "Mijoter|Verser {180 ml} d'eau, ajouter le poulet, couvrir et cuire 45 minutes à feu très doux.",
+    "Servir|Cuire l'œuf 9 minutes, l'écaler, le piquer et le réchauffer 5 minutes dans la sauce. Servir avec le pain chaud."
+  ],
+  tips: ["Les oignons sont la sauce : ne raccourcissez pas leur cuisson.", "Avec du vrai mélange berbéré, remplacez toutes les épices par deux cuillères à café."]
+},
+{
+  id: "w39", name: "Bobotie : gratin de bœuf au curry, abricots et crème d'œuf", category: "monde", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 20, cookTime: 55, difficulty: 1,
+  costPerPerson: 3.04, calories: 720, protein: 36,
+  skills: ["Assaisonner une viande hachée sucrée-salée", "Appareil pris au four"],
+  ingredients: [i("Bœuf haché 15 % MG", 125), i("Pain de mie", 0.75, "tranche"), i("Lait", 90, "ml"), i("Œuf", 0.75, "pièce"), i("Oignon", 0.75, "pièce"), i("Curry en poudre", 1.5, "càc"), i("Curcuma", 0.25, "càc"), i("Abricots secs", 20), i("Amandes", 8), i("Vinaigre de cidre", 2, "càc"), i("Laurier", 2, "feuille"), i("Beurre", 8), i("Riz basmati", 55)],
+  instructions: [
+    "Pain|Tremper le pain dans le lait 5 minutes, puis le presser en gardant le lait.",
+    "Viande|Faire fondre l'oignon 7 minutes dans le beurre. Ajouter le curry et le curcuma 1 minute, puis le bœuf 6 minutes en l'émiettant.",
+    "Mélanger|Hors du feu, ajouter le pain écrasé, les abricots en dés, les amandes hachées, le vinaigre et du sel. Tasser dans un plat.",
+    "Appareil|Battre les œufs avec le lait réservé, verser sur la viande et poser les feuilles de laurier.",
+    "Cuire|Enfourner 35 minutes à 180 °C, jusqu'à ce que le dessus soit pris et doré. Servir avec le riz cuit avec une pincée de curcuma."
+  ],
+  tips: ["L'association curry et abricot vient de la cuisine malaise du Cap.", "Accompagnez d'un chutney de mangue, si vous en avez."]
+},
+{
+  id: "w40", name: "Jollof rice : riz rouge épicé au poulet", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base", "mixeur"], prepTime: 20, cookTime: 65, difficulty: 2,
+  costPerPerson: 4.03, calories: 700, protein: 40,
+  skills: ["Réduire une base tomate-poivron", "Cuire un riz dans une sauce"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Riz basmati", 80), i("Tomates concassées", 130), i("Poivron rouge", 0.75, "pièce"), i("Oignon", 0.75, "pièce"), i("Concentré de tomate", 1, "càs"), i("Ail", 1, "gousse"), i("Gingembre frais", 5), i("Curry en poudre", 0.5, "càc"), i("Thym", 0.5, "càc"), i("Piment d'Espelette", 0.5, "càc"), i("Laurier", 1, "feuille"), i("Bouillon de volaille (cube)", 0.25, "pièce"), i("Huile neutre", 15, "ml")],
+  instructions: [
+    "Poulet|Frotter le poulet de sel, de curry et de la moitié du thym. Le dorer 10 minutes dans l'huile, puis le réserver.",
+    "Base|Mixer les tomates, le poivron, la moitié de l'oignon, l'ail, le gingembre et le piment.",
+    "Réduire|Faire fondre le reste d'oignon 5 minutes, ajouter le concentré 2 minutes, puis la base mixée. Réduire 15 minutes, jusqu'à ce que l'huile remonte : c'est ce qui donne le goût du jollof.",
+    "Riz|Ajouter le riz rincé, le laurier, le reste de thym et le bouillon dissous dans {130 ml} d'eau. Poser le poulet dessus, couvrir et cuire 25 minutes à feu très doux.",
+    "Finir|Laisser accrocher légèrement 2 minutes à feu moyen pour le goût fumé, puis reposer 5 minutes et égrainer."
+  ],
+  tips: ["Placez une feuille de papier cuisson sous le couvercle : la vapeur reste et le riz cuit uniformément.", "Nigérians et Ghanéens se disputent la meilleure recette depuis des décennies."]
+},
+{
+  id: "w41", name: "Thiéboudienne : riz au poisson et légumes à la tomate", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 30, cookTime: 75, difficulty: 3,
+  costPerPerson: 6.59, calories: 680, protein: 38,
+  skills: ["Farcir un poisson aux herbes", "Cuire le riz dans le bouillon des légumes"],
+  ingredients: [i("Filet de dorade", 150), i("Riz jasmin", 75), i("Concentré de tomate", 2, "càs"), i("Tomates concassées", 60), i("Carotte", 70), i("Chou blanc", 80), i("Aubergine", 60), i("Patate douce", 80), i("Oignon", 0.5, "pièce"), i("Ail", 2, "gousse"), i("Persil plat", 8), i("Piment d'Espelette", 0.5, "càc"), i("Sauce nuoc-mâm", 1, "càc"), i("Citron vert", 0.5, "pièce"), i("Huile neutre", 20, "ml")],
+  instructions: [
+    "Rof|Piler le persil, l'ail, la moitié du piment et du sel. Inciser le poisson et le farcir de ce mélange.",
+    "Poisson|Le saisir 2 minutes par face dans l'huile et le réserver.",
+    "Sauce|Dans la même huile, faire fondre l'oignon 5 minutes, puis cuire le concentré 6 minutes en remuant, jusqu'à ce qu'il brunisse. Ajouter les tomates, le nuoc-mâm, le reste du piment et {550 ml} d'eau.",
+    "Légumes|Ajouter la carotte et le chou en gros morceaux 15 minutes, puis la patate douce et l'aubergine 15 minutes de plus. Pocher le poisson les 5 dernières minutes. Retirer le tout et le garder au chaud.",
+    "Riz|Verser le riz rincé dans le bouillon, qui doit le recouvrir de 1 cm. Couvrir et cuire 18 minutes à feu très doux, en laissant le fond croûter.",
+    "Servir|Étaler le riz, disposer les légumes et le poisson dessus, gratter la croûte et servir avec le citron vert."
+  ],
+  tips: ["Le plat est inscrit au patrimoine immatériel de l'Unesco depuis 2021.", "Le concentré doit vraiment cuire : cru, il laisse une acidité métallique."]
+},
+{
+  id: "w42", name: "Lomo saltado : bœuf sauté, oignons rouges, tomates et frites", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 20, cookTime: 30, difficulty: 2,
+  costPerPerson: 4.99, calories: 740, protein: 38,
+  skills: ["Sauté à feu très vif", "Marier wok chinois et cuisine péruvienne"],
+  ingredients: [i("Bœuf à sauter", 140), i("Pomme de terre", 200), i("Oignon rouge", 0.75, "pièce"), i("Tomate", 120), i("Sauce soja", 18, "ml"), i("Vinaigre de vin blanc", 1, "càs"), i("Ail", 2, "gousse"), i("Cumin moulu", 0.25, "càc"), i("Piment d'Espelette", 0.5, "càc"), i("Coriandre fraîche", 6), i("Huile neutre", 28, "ml"), i("Riz basmati", 45)],
+  instructions: [
+    "Frites|Couper les pommes de terre en bâtonnets, les rincer et les sécher. Les cuire 18 minutes à la poêle dans les deux tiers de l'huile, en les retournant, jusqu'à ce qu'elles soient dorées. Saler.",
+    "Riz|Cuire le riz pendant ce temps.",
+    "Bœuf|Couper la viande en lanières épaisses, l'assaisonner de cumin et de sel. La saisir 2 minutes dans le reste d'huile fumante, en deux fois. Réserver.",
+    "Légumes|Saisir l'oignon en gros quartiers 1 minute 30, puis la tomate épépinée en quartiers et l'ail 1 minute. Ils doivent rester croquants.",
+    "Finir|Verser le vinaigre et la sauce soja sur les bords, remettre la viande et le piment 30 secondes. Mélanger avec les frites et la coriandre, et servir avec le riz."
+  ],
+  tips: ["Riz et frites ensemble, c'est voulu : le plat est né de l'immigration chinoise au Pérou.", "Un wok tiède fait bouillir la viande : attendez que l'huile fume."]
+},
+{
+  id: "w43", name: "Ceviche de dorade au citron vert, patate douce et maïs", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 25, cookTime: 15, difficulty: 2,
+  costPerPerson: 6.5, calories: 390, protein: 33,
+  skills: ["Mariner un poisson cru au citron", "Préparer un poisson cru en sécurité"],
+  ingredients: [i("Filet de dorade", 150), i("Citron vert", 2.5, "pièce"), i("Oignon rouge", 0.5, "pièce"), i("Patate douce", 150), i("Maïs (boîte)", 40), i("Coriandre fraîche", 6), i("Piment d'Espelette", 0.5, "càc"), i("Gingembre frais", 3), i("Salade verte", 20), i("Huile d'olive", 5, "ml")],
+  instructions: [
+    "Poisson|Utiliser un poisson vendu pour être mangé cru, ou l'avoir congelé au moins 7 jours dans un congélateur domestique. Le décongeler au réfrigérateur : le citron ne tue pas les parasites.",
+    "Garniture|Cuire la patate douce en rondelles 12 minutes à l'eau et la refroidir. Émincer l'oignon très finement et le rincer 5 minutes à l'eau glacée.",
+    "Leche de tigre|Mélanger le jus des citrons verts, le gingembre râpé, le piment, la moitié de la coriandre et du sel.",
+    "Mariner|Couper le poisson bien froid en cubes de 1,5 cm. Le mélanger avec l'oignon et la marinade, et laisser 8 à 10 minutes au réfrigérateur : la surface blanchit, le cœur reste nacré.",
+    "Servir|Dresser aussitôt avec la patate douce, le maïs, la salade et le reste de coriandre."
+  ],
+  tips: ["Le poisson cru est déconseillé aux femmes enceintes, aux jeunes enfants, aux personnes âgées et immunodéprimées.", "Au-delà de 15 minutes, l'acidité rend le poisson caoutchouteux."]
+},
+{
+  id: "w44", name: "Feijoada : haricots noirs mijotés au porc, riz, chou et orange", category: "monde", course: "plat",
+  diet: [T.SL, T.SG], equipments: ["base"], prepTime: 25, cookTime: 100, difficulty: 2,
+  costPerPerson: 4.23, calories: 800, protein: 45,
+  skills: ["Mijoter des viandes fumées", "Épaissir avec les haricots"],
+  ingredients: [i("Haricots noirs (boîte)", 170), i("Échine de porc", 100), i("Saucisse de Montbéliard", 0.5, "pièce"), i("Lardons", 25), i("Oignon", 0.75, "pièce"), i("Ail", 3, "gousse"), i("Laurier", 2, "feuille"), i("Cumin moulu", 0.25, "càc"), i("Chou vert", 100), i("Orange", 0.5, "pièce"), i("Huile neutre", 8, "ml"), i("Riz basmati", 55)],
+  instructions: [
+    "Viandes|Dorer les lardons 4 minutes, puis l'échine en cubes 8 minutes dans leur gras. Ajouter l'oignon et les deux tiers de l'ail, 6 minutes.",
+    "Mijoter|Ajouter le laurier, le cumin et {350 ml} d'eau. Couvrir et cuire 50 minutes à feu doux.",
+    "Haricots|Ajouter la saucisse en rondelles et les haricots rincés. Cuire 25 minutes à découvert et écraser une louche de haricots pour épaissir.",
+    "Chou|Couper le chou en lanières très fines et le sauter 4 minutes dans l'huile avec le reste d'ail : il doit rester croquant.",
+    "Servir|Servir avec le riz cuit, le chou et l'orange en quartiers, qui allège le plat."
+  ],
+  tips: ["Ne salez qu'à la fin : lardons et saucisse suffisent souvent.", "Avec des haricots secs, comptez un trempage d'une nuit et 1 heure 30 de cuisson."]
+},
+{
+  id: "w45", name: "Arepas reina pepiada : galettes de maïs au poulet et à l'avocat", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 25, cookTime: 35, difficulty: 2,
+  costPerPerson: 2.78, calories: 660, protein: 36,
+  skills: ["Hydrater une farine de maïs précuite", "Cuire une galette creuse"],
+  ingredients: [i("Farine de maïs précuite", 75), i("Blanc de poulet", 110), i("Avocat", 0.5, "pièce"), i("Mayonnaise", 15), i("Citron vert", 0.5, "pièce"), i("Oignon rouge", 0.1, "pièce"), i("Coriandre fraîche", 6), i("Huile neutre", 6, "ml")],
+  instructions: [
+    "Poulet|Pocher le poulet 14 minutes dans l'eau frémissante salée, jusqu'à 74 °C à cœur. Le laisser tiédir et l'effilocher.",
+    "Pâte|Verser la farine en pluie dans {95 ml} d'eau tiède salée en mélangeant à la main. Laisser gonfler 5 minutes : la pâte doit être souple et ne pas craqueler.",
+    "Cuire|Former des disques de 1,5 cm d'épaisseur. Les dorer 6 minutes par face dans l'huile à feu moyen, puis couvrir 5 minutes à feu doux. Elles sonnent creux quand on les tapote.",
+    "Garniture|Écraser l'avocat avec le citron vert et la mayonnaise. Ajouter le poulet, l'oignon haché, la coriandre et du sel.",
+    "Servir|Ouvrir les arepas chaudes sur le côté et les remplir généreusement."
+  ],
+  tips: ["Il faut de la farine de maïs précuite (type P.A.N.) ; ni la polenta ni la fécule ne conviennent.", "Si la pâte se fend en la façonnant, ajoutez une cuillère d'eau."]
+},
+{
+  id: "w46", name: "Ropa vieja : bœuf effiloché aux poivrons, riz et haricots noirs", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 20, cookTime: 150, difficulty: 2,
+  costPerPerson: 5.39, calories: 710, protein: 47,
+  skills: ["Braiser puis effilocher", "Réduire une sauce créole"],
+  ingredients: [i("Paleron de bœuf", 170), i("Poivron rouge", 1, "pièce"), i("Oignon", 0.75, "pièce"), i("Ail", 2, "gousse"), i("Tomates concassées", 130), i("Cumin moulu", 0.75, "càc"), i("Origan", 0.5, "càc"), i("Laurier", 1, "feuille"), i("Olives vertes", 20), i("Vinaigre de cidre", 2, "càc"), i("Haricots noirs (boîte)", 70), i("Huile d'olive", 12, "ml"), i("Riz basmati", 55)],
+  instructions: [
+    "Braiser|Dorer la viande en gros morceaux 8 minutes dans la moitié de l'huile. Couvrir de {350 ml} d'eau, ajouter le laurier et du sel, et cuire 1 heure 50 à couvert, à feu très doux.",
+    "Effilocher|Séparer la viande à la fourchette quand elle ne résiste plus. Garder le bouillon.",
+    "Sofrito|Faire fondre l'oignon et le poivron en lanières 12 minutes dans le reste d'huile. Ajouter l'ail, le cumin et l'origan, 1 minute.",
+    "Réunir|Ajouter les tomates, la viande et une louche de bouillon. Mijoter 15 minutes, puis ajouter les olives et le vinaigre 5 minutes.",
+    "Servir|Réchauffer les haricots avec un peu de bouillon et servir avec le riz cuit."
+  ],
+  tips: ["Le nom veut dire « vieux vêtements », à cause de la viande en lambeaux.", "Un reste de pot-au-feu fait une ropa vieja en 30 minutes."]
+},
+{
+  id: "w47", name: "Jerk chicken : poulet épicé au four, riz coco et haricots rouges", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base", "four", "mixeur"], prepTime: 20, cookTime: 50, difficulty: 1,
+  costPerPerson: 4.49, calories: 780, protein: 43,
+  skills: ["Marinade épicée mixée", "Riz cuit au lait de coco"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Oignon vert", 2, "pièce"), i("Ail", 2, "gousse"), i("Gingembre frais", 6), i("Thym", 1, "càc"), i("Cannelle", 0.25, "càc"), i("Muscade", 0.25, "càc"), i("Poivre noir", 0.5, "càc"), i("Piment d'Espelette", 1, "càc"), i("Citron vert", 0.75, "pièce"), i("Sauce soja", 12, "ml"), i("Miel", 1.5, "càc"), i("Riz basmati", 60), i("Lait de coco", 60, "ml"), i("Haricots rouges (boîte)", 60), i("Huile neutre", 8, "ml")],
+  instructions: [
+    "Mariner|Mixer les oignons verts, l'ail, le gingembre, les trois quarts du thym, les épices, le jus de citron vert, la sauce soja, le miel et l'huile. Inciser le poulet, l'enrober et laisser 2 heures au frais, ou une nuit.",
+    "Rôtir|Préchauffer le four à 200 °C. Poser le poulet sur une grille et cuire 40 minutes en le badigeonnant à mi-cuisson, jusqu'à ce que le jus soit clair.",
+    "Griller|Finir 3 à 4 minutes sous le gril : la peau doit noircir par endroits.",
+    "Riz|Porter à ébullition le lait de coco, {60 ml} d'eau, le reste de thym et du sel. Ajouter le riz rincé et les haricots, couvrir et cuire 13 minutes à feu très doux, puis reposer 5 minutes.",
+    "Servir|Servir avec des quartiers de citron vert."
+  ],
+  tips: ["En Jamaïque, on utilise du piment habanero et du piment de la Jamaïque : très fort et très parfumé.", "Au barbecue, avec couvercle, c'est encore mieux."]
+},
+{
+  id: "w48", name: "Pulled pork burger : porc effiloché fumé, sauce barbecue et coleslaw", category: "monde", course: "plat",
+  diet: [], equipments: ["base", "four"], prepTime: 25, cookTime: 270, difficulty: 2,
+  costPerPerson: 3.31, calories: 860, protein: 45,
+  skills: ["Cuisson longue à basse température", "Sauce barbecue maison"],
+  ingredients: [i("Échine de porc", 200), i("Paprika fumé", 1.5, "càc"), i("Cumin moulu", 0.25, "càc"), i("Sucre", 8), i("Ketchup", 45), i("Vinaigre de cidre", 2, "càs"), i("Moutarde", 1, "càc"), i("Pain à burger", 1, "pièce"), i("Chou blanc", 70), i("Carotte", 30), i("Mayonnaise", 12), i("Oignon rouge", 0.25, "pièce")],
+  instructions: [
+    "Frotter|Mélanger le paprika, le cumin, la moitié du sucre, du sel et du poivre. En masser la viande.",
+    "Cuire|Poser l'échine dans une cocotte avec {80 ml} d'eau et la moitié du vinaigre. Couvrir et enfourner 4 heures à 140 °C, jusqu'à ce qu'elle se défasse à la fourchette.",
+    "Sauce|Mijoter 8 minutes le ketchup, le reste de sucre, un quart du vinaigre, la moutarde et une louche de jus de cuisson dégraissé.",
+    "Coleslaw|Émincer finement le chou, la carotte et l'oignon. Mélanger avec la mayonnaise et le reste de vinaigre.",
+    "Monter|Effilocher la viande, l'enrober de sauce et garnir le pain toasté, avec le coleslaw dessus."
+  ],
+  tips: ["Prévoyez au moins 1 kg d'échine : la cuisson est plus régulière et les restes se congèlent.", "La viande est prête à 92-95 °C à cœur, bien au-delà du simple « cuit »."]
+},
+{
+  id: "w49", name: "Poutine québécoise : frites, fromage fondant et sauce brune", category: "monde", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 15, cookTime: 45, difficulty: 1,
+  costPerPerson: 2.02, calories: 790, protein: 25,
+  skills: ["Frites croustillantes au four", "Sauce brune liée"],
+  ingredients: [i("Pomme de terre", 320), i("Huile neutre", 20, "ml"), i("Mozzarella", 80), i("Fond de veau (déshydraté)", 1.5, "càc"), i("Beurre", 12), i("Farine de blé", 10), i("Échalote", 0.5, "pièce"), i("Vinaigre de cidre", 1, "càc"), i("Poivre noir", 0.25, "càc"), i("Oignon vert", 0.5, "pièce")],
+  instructions: [
+    "Frites|Couper les pommes de terre en bâtonnets, les tremper 15 minutes dans l'eau froide et les sécher parfaitement. Les enrober d'huile et enfourner 35 minutes à 220 °C en les retournant deux fois.",
+    "Fromage|Sortir le fromage 30 minutes avant, l'égoutter et le déchirer en morceaux : il doit être à température ambiante.",
+    "Sauce|Faire fondre l'échalote hachée 3 minutes dans le beurre, ajouter la farine et la laisser brunir 3 minutes. Verser le fond dissous dans {180 ml} d'eau en fouettant et cuire 6 minutes. Ajouter le vinaigre et le poivre.",
+    "Monter|Saler les frites, répartir le fromage et napper de sauce brûlante. Servir dans la minute."
+  ],
+  tips: ["Au Québec, on utilise du fromage en grains, qui couine sous la dent ; la mozzarella en est l'équivalent le plus simple.", "La sauce doit être très chaude : c'est elle qui fait fondre le fromage."]
+},
+{
+  id: "w50", name: "Poke bowl au saumon mariné, mangue et avocat", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 25, cookTime: 15, difficulty: 1,
+  costPerPerson: 5.36, calories: 670, protein: 31,
+  skills: ["Mariner un poisson cru", "Composer un bol équilibré"],
+  ingredients: [i("Pavé de saumon", 120), i("Riz rond", 70), i("Avocat", 0.5, "pièce"), i("Mangue", 0.25, "pièce"), i("Concombre", 60), i("Carotte", 40), i("Sauce soja", 15, "ml"), i("Huile de sésame", 5, "ml"), i("Citron vert", 0.5, "pièce"), i("Gingembre frais", 3), i("Vinaigre de riz", 0.5, "càs"), i("Graines de sésame", 4), i("Oignon vert", 0.5, "pièce")],
+  instructions: [
+    "Poisson|Utiliser un saumon vendu pour être mangé cru, ou congelé au moins 7 jours dans un congélateur domestique, puis décongelé au réfrigérateur.",
+    "Riz|Cuire le riz rincé dans 1,2 fois son volume d'eau, couvert, 12 minutes, puis 10 minutes de repos. Mélanger avec le vinaigre et laisser tiédir.",
+    "Mariner|Couper le saumon en cubes de 1,5 cm. Le mélanger avec la sauce soja, l'huile de sésame, le jus de citron vert et le gingembre râpé. Laisser 10 minutes au frais.",
+    "Garnitures|Couper la mangue, l'avocat et le concombre en dés, râper la carotte.",
+    "Dresser|Répartir le riz tiède, disposer les garnitures en secteurs et le saumon au centre. Parsemer de sésame et d'oignon vert."
+  ],
+  tips: ["Le poisson cru est déconseillé aux femmes enceintes, aux jeunes enfants, aux personnes âgées et immunodéprimées.", "Assaisonnez le poisson, pas tout le bol : les légumes doivent rester frais."]
+},
+{
+  id: "w51", name: "Kedjenou : poulet à l'étouffée aux légumes, sans eau", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 20, cookTime: 65, difficulty: 1,
+  costPerPerson: 4.41, calories: 560, protein: 38,
+  skills: ["Cuire à l'étouffée dans le jus des légumes"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Tomate", 180), i("Aubergine", 120), i("Oignon", 1, "pièce"), i("Poivron rouge", 0.5, "pièce"), i("Ail", 2, "gousse"), i("Gingembre frais", 6), i("Thym", 0.75, "càc"), i("Laurier", 1, "feuille"), i("Piment d'Espelette", 0.75, "càc"), i("Riz jasmin", 65)],
+  instructions: [
+    "Couper|Couper la tomate, l'aubergine, l'oignon et le poivron en gros morceaux. Hacher l'ail et le gingembre.",
+    "Assembler|Mettre dans une cocotte les légumes, puis le poulet sans sa peau, l'ail, le gingembre, le thym, le laurier, le piment et du sel. N'ajouter ni eau ni matière grasse.",
+    "Fermer|Poser une feuille de papier cuisson sous le couvercle pour que la vapeur ne s'échappe pas.",
+    "Étouffer|Cuire 1 heure à feu très doux. Secouer la cocotte toutes les 15 minutes au lieu d'ouvrir et de remuer : c'est le sens du mot kedjenou.",
+    "Servir|Vérifier que la chair se détache de l'os. Servir avec le riz cuit et tout le jus."
+  ],
+  tips: ["Une cocotte à fond épais est indispensable : une casserole fine brûlerait avant que les légumes rendent leur eau.", "L'attiéké, une semoule de manioc, est l'accompagnement traditionnel."]
+},
+{
+  id: "w52", name: "Poulet DG : poulet sauté, bananes plantains et légumes", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 25, cookTime: 50, difficulty: 2,
+  costPerPerson: 4.39, calories: 780, protein: 38,
+  skills: ["Frire des plantains mûrs", "Mijoter puis assembler"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Banane plantain", 180), i("Carotte", 80), i("Haricots verts", 60), i("Poivron rouge", 0.5, "pièce"), i("Tomates concassées", 100), i("Oignon", 0.5, "pièce"), i("Ail", 2, "gousse"), i("Gingembre frais", 6), i("Poivre noir", 0.25, "càc"), i("Thym", 0.5, "càc"), i("Persil plat", 4), i("Huile neutre", 25, "ml")],
+  instructions: [
+    "Plantains|Éplucher les plantains bien mûrs et les couper en rondelles épaisses. Les dorer 3 minutes par face dans les deux tiers de l'huile, puis les égoutter.",
+    "Poulet|Assaisonner le poulet de gingembre, d'ail, de poivre et de sel. Le dorer 12 minutes dans le reste d'huile et le réserver.",
+    "Sauce|Faire fondre l'oignon 5 minutes, ajouter les tomates et le thym et réduire 8 minutes.",
+    "Légumes|Ajouter la carotte en bâtonnets, les haricots verts, le poivron, le poulet et {120 ml} d'eau. Couvrir et cuire 20 minutes à feu doux.",
+    "Finir|Ajouter les plantains et le persil, mélanger délicatement et laisser 3 minutes, le temps qu'ils prennent la sauce."
+  ],
+  tips: ["Choisissez des plantains à la peau jaune tachée de noir : verts, ils restent farineux et peu sucrés.", "DG pour « directeur général » : le plat était réservé aux invités de marque."]
+},
+{
+  id: "w53", name: "Misir wat : lentilles corail aux oignons et épices", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.VG, T.VN], equipments: ["base"], prepTime: 15, cookTime: 50, difficulty: 1,
+  costPerPerson: 2.06, calories: 510, protein: 25,
+  skills: ["Compoter des oignons à sec", "Cuire des lentilles en ragoût épais"],
+  ingredients: [i("Lentilles corail", 85), i("Oignon", 1, "pièce"), i("Ail", 3, "gousse"), i("Gingembre frais", 6), i("Paprika doux", 1.5, "càc"), i("Piment d'Espelette", 1, "càc"), i("Coriandre moulue", 0.5, "càc"), i("Cannelle", 0.1, "càc"), i("Concentré de tomate", 1, "càs"), i("Huile neutre", 15, "ml"), i("Citron", 0.25, "pièce"), i("Pita", 1, "pièce")],
+  instructions: [
+    "Oignons|Hacher finement les oignons et les cuire à sec 15 minutes à feu doux, en remuant souvent, jusqu'à ce qu'ils soient bruns et fondants.",
+    "Épices|Ajouter l'huile, l'ail, le gingembre, le paprika, le piment, la coriandre et la cannelle. Remuer 3 minutes à feu doux, puis ajouter le concentré 2 minutes.",
+    "Lentilles|Ajouter les lentilles rincées et {330 ml} d'eau. Cuire 25 minutes en remuant, jusqu'à obtenir un ragoût épais.",
+    "Finir|Saler, ajouter un trait de citron et laisser reposer 5 minutes : le misir wat se mange tiède.",
+    "Servir|Servir avec le pain chaud, qui sert de couvert."
+  ],
+  tips: ["Le sel s'ajoute à la fin : il ralentit la cuisson des lentilles.", "Se congèle très bien en portions."]
+},
+{
+  id: "w54", name: "Bunny chow : curry de bœuf servi dans un pain creusé", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 20, cookTime: 110, difficulty: 2,
+  costPerPerson: 4.74, calories: 790, protein: 45,
+  skills: ["Mijoter un curry de bœuf", "Servir dans un pain"],
+  ingredients: [i("Paleron de bœuf", 160), i("Pomme de terre", 130), i("Oignon", 0.75, "pièce"), i("Tomates concassées", 110), i("Ail", 2, "gousse"), i("Gingembre frais", 6), i("Curry en poudre", 2, "càc"), i("Cannelle", 0.1, "càc"), i("Graines de cumin", 0.5, "càc"), i("Laurier", 1, "feuille"), i("Carotte", 40), i("Vinaigre de cidre", 1, "càc"), i("Coriandre fraîche", 4), i("Pain de campagne", 2.5, "tranche"), i("Huile neutre", 12, "ml")],
+  instructions: [
+    "Colorer|Dorer le bœuf en cubes de 2 cm dans l'huile, 8 minutes. Réserver.",
+    "Épices|Faire crépiter le cumin 30 secondes, ajouter l'oignon 8 minutes, puis l'ail, le gingembre, le curry et la cannelle 1 minute.",
+    "Mijoter|Ajouter les tomates, la viande, le laurier et {280 ml} d'eau. Couvrir et cuire 1 heure 10 à feu doux.",
+    "Pommes de terre|Ajouter les pommes de terre en cubes et poursuivre 25 minutes : la sauce doit être épaisse pour ne pas traverser le pain.",
+    "Servir|Creuser un pain entier à croûte ferme en gardant la mie, le remplir de curry et servir avec la mie, la carotte râpée au vinaigre et la coriandre."
+  ],
+  tips: ["Comptez un petit pain rond ou un quart de grand pain par personne.", "Né à Durban, dans la communauté indienne, il se mange avec les doigts."]
+},
+{
+  id: "w55", name: "Cari poulet : poulet au curcuma, tomate et thym, riz et haricots", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 15, cookTime: 55, difficulty: 1,
+  costPerPerson: 3.64, calories: 660, protein: 40,
+  skills: ["Roussir une volaille", "Construire un cari sans poudre de curry"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Oignon", 0.75, "pièce"), i("Tomate", 130), i("Ail", 3, "gousse"), i("Gingembre frais", 7), i("Curcuma", 0.75, "càc"), i("Thym", 0.75, "càc"), i("Clou de girofle", 1, "pièce"), i("Poivre noir", 0.25, "càc"), i("Huile neutre", 10, "ml"), i("Riz basmati", 65), i("Haricots blancs (boîte)", 70)],
+  instructions: [
+    "Roussir|Faire dorer le poulet 12 minutes dans l'huile, sur toutes ses faces : cette couleur fait le goût du cari.",
+    "Base|Ajouter les oignons émincés 6 minutes, puis l'ail et le gingembre écrasés avec le poivre et le sel, 2 minutes.",
+    "Tomate|Ajouter le curcuma, le thym et le clou de girofle, puis les tomates en dés. Cuire 6 minutes, jusqu'à ce qu'elles soient fondues.",
+    "Mijoter|Verser {120 ml} d'eau, couvrir et cuire 25 minutes à feu doux. Découvrir à la fin : la sauce doit rester courte.",
+    "Servir|Servir avec le riz cuit et les haricots réchauffés dans un peu de sauce."
+  ],
+  tips: ["Un cari réunionnais ne contient pas de poudre de curry : curcuma, thym et gingembre suffisent.", "Un rougail tomate, très frais et pimenté, s'ajoute à table."]
+},
+{
+  id: "w56", name: "Romazava : bouillon de bœuf au gingembre et feuilles vertes", category: "monde", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 15, cookTime: 110, difficulty: 1,
+  costPerPerson: 5.15, calories: 560, protein: 42,
+  skills: ["Mijoter un bouillon clair", "Ajouter des feuilles au dernier moment"],
+  ingredients: [i("Paleron de bœuf", 170), i("Épinards frais", 120), i("Roquette", 30), i("Tomate", 100), i("Oignon", 0.5, "pièce"), i("Ail", 2, "gousse"), i("Gingembre frais", 10), i("Huile neutre", 8, "ml"), i("Riz rond", 75)],
+  instructions: [
+    "Colorer|Dorer le bœuf en cubes 8 minutes dans l'huile. Ajouter l'oignon émincé 5 minutes.",
+    "Parfumer|Ajouter l'ail et le gingembre écrasés, puis la tomate en dés, et cuire 5 minutes.",
+    "Mijoter|Verser {450 ml} d'eau, saler, couvrir et cuire 1 heure 25 à feu doux, jusqu'à ce que la viande soit tendre.",
+    "Feuilles|Ajouter les épinards et la roquette et cuire 4 minutes : la roquette apporte le piquant des brèdes mafana.",
+    "Servir|Servir en assiette creuse, le bouillon à côté ou sur le riz cuit."
+  ],
+  tips: ["Les brèdes mafana, qui font picoter la langue, se trouvent surgelées en épicerie malgache.", "Le bouillon doit rester abondant et clair."]
+}
+);
+
 /* ---------- ENTRÉES ---------- */
 RECIPES.push(
 {
@@ -4653,13 +5500,29 @@ const RECIPE_META = {
   f31: { waitTime: 40, ahead: "Si le poisson n'est pas vendu pour être mangé cru, le congeler au moins 7 jours avant." },
   f32: { waitTime: 90, ahead: "Braiser le porc la veille : froid, il se tranche proprement." },
   e44: { waitTime: 30 },
+  w01: { ahead: "Les roulades se préparent la veille : elles sont meilleures réchauffées." },
+  w11: { ahead: "Monter le pastitsio la veille et le cuire le jour même." },
+  w12: { ahead: "Encore meilleur préparé la veille, une fois dégraissé à froid." },
+  w17: { ahead: "Préparer le bigos la veille, voire l'avant-veille." },
+  w19: { ahead: "Les sarmale peuvent se rouler et se cuire la veille." },
+  w20: { waitTime: 60, ahead: "Préparer la viande et l'ajvar la veille." },
+  w24: { waitTime: 15 },
+  w28: { ahead: "Préparer le bouillon la veille et le dégraisser à froid." },
+  w34: { ahead: "Le fesenjan gagne à être préparé la veille." },
+  w35: { waitTime: 60, ahead: "Mettre le poulet à mariner la veille au soir." },
+  w43: { ahead: "Si le poisson n'est pas vendu pour être mangé cru, le congeler au moins 7 jours avant." },
+  w44: { ahead: "Préparer la feijoada la veille : elle épaissit et se parfume." },
+  w47: { waitTime: 120, ahead: "Mettre le poulet à mariner la veille au soir." },
+  w48: { ahead: "Cuire le porc la veille et le réchauffer dans son jus." },
+  w50: { ahead: "Si le saumon n'est pas vendu pour être mangé cru, le congeler au moins 7 jours avant." },
   d10: { waitTime: 30 }, d12: { waitTime: 60, ahead: "Préparer la pâte du far la veille au soir." },
   a01: { waitTime: 60 }, d01: { waitTime: 30 }, d02: { waitTime: 240 }, d08: { waitTime: 120 },
   d03: { waitTime: 360, ahead: "Monter le tiramisu la veille : il doit reposer au moins 6 heures." }
 };
 const NO_LEFTOVER = ["p09", "p16", "f01", "f02", "f03", "f04", "f05", "f06", "f08", "f10", "f11", "f12", "f13", "f14", "s09", "v08", "x01", "x02", "x06", "x07", "x13", "x15", "e06", "e07", "e14", "m07", "g03", "g04", "g05", "g09", "g10", "g13", "g14", "g15", "x18", "e21", "e22",
   "e23", "m19", "x19", "f18", "x20", "x21", "x22", "s21", "x23", "f22", "s25", "f23",
-  "x24", "x26", "p30", "x27", "s27", "s28", "x28", "f24", "f25", "e39", "e40", "m26", "m27", "p37", "f26", "e43", "p39", "g19", "g23", "g24", "g25", "g27", "g28", "g29", "g30", "g31", "g32", "m31", "f31"];
+  "x24", "x26", "p30", "x27", "s27", "s28", "x28", "f24", "f25", "e39", "e40", "m26", "m27", "p37", "f26", "e43", "p39", "g19", "g23", "g24", "g25", "g27", "g28", "g29", "g30", "g31", "g32", "m31", "f31",
+  "w02", "w03", "w04", "w05", "w06", "w08", "w15", "w16", "w21", "w23", "w24", "w25", "w37", "w41", "w42", "w43", "w45", "w49", "w50", "w52"];
 
 /* ---------- VARIANTES ET SUBSTITUTIONS ----------
    Affichées sous les astuces dans la fiche recette. Une variante qui change un régime
@@ -4857,6 +5720,62 @@ const VARIANTS = {
   f31: ["Sans poisson cru : saumon cuit, thon en boîte ou omelette japonaise.", "Végétariens : avocat, concombre et patate douce rôtie."],
   f32: ["Au poulet croustillant, ou aux champignons laqués.", "Avec des baos surgelés d'épicerie asiatique : le plat devient facile."],
   e44: ["À la choucroute et aux champignons, la garniture de Noël en Pologne.", "À la viande hachée et à l'oignon (ils ne sont alors plus végétariens)."],
+  w01: ["La recette allemande ajoute une tranche de lard fumé dans la roulade (elle n'est alors plus sans porc)."],
+  w02: ["Avec des lardons ou du speck (ils ne sont alors plus végétariens ni sans porc)."],
+  w03: ["À la dinde ou au poulet, plus économique, 3 minutes par face."],
+  w04: ["Au filet de poulet ou de dinde, même méthode."],
+  w05: ["Avec des lardons, version fréquente en Suisse (il n'est alors plus végétarien ni sans porc)."],
+  w06: ["Avec des pommes paille du commerce : le plat se fait en 20 minutes."],
+  w07: ["Vegan : sans chorizo, avec une pincée de paprika fumé dans l'huile."],
+  w08: ["Aux seiches et aux moules, plus proche de la version de Gandia."],
+  w09: ["Avec du thon ou du manchego en copeaux."],
+  w10: ["En petits triangles à partager, 18 minutes de cuisson."],
+  w11: ["À l'agneau haché, plus typé."],
+  w12: ["À la bière brune et au bœuf : le beef and Guinness stew (il n'est alors plus halal ni sans gluten)."],
+  w13: ["Au bœuf et à la bière brune : la steak and ale pie."],
+  w14: ["Moitié bœuf, moitié porc, la version la plus courante en Suède (elles ne sont alors plus sans porc ni halal)."],
+  w15: ["Au cabillaud ou au haddock fumé, proche du cullen skink écossais."],
+  w16: ["Au hareng mariné et oignon rouge, le grand classique."],
+  w17: ["Sans porc : bœuf et saucisses de volaille."],
+  w18: ["Végétarien : sans viande, avec des haricots rouges et un bouillon de légumes."],
+  w19: ["Moitié porc, moitié bœuf, la recette de fête (ils ne sont alors plus sans porc ni halal)."],
+  w20: ["Avec de l'ajvar du commerce : le plat est prêt en 20 minutes, hors repos."],
+  w21: ["Rond et fermé (imeretien), sans œuf dessus."],
+  w22: ["Au poisson, la version d'origine : cabillaud, saumon et crevettes, 6 minutes de cuisson."],
+  w23: ["Végétarien : champignons hachés à la place du bœuf."],
+  w24: ["Aux crevettes, 2 minutes de cuisson (il n'est alors plus halal)."],
+  w25: ["Végétariennes : tofu émietté et champignons."],
+  w26: ["Végétarien : plus de champignons, sans viande."],
+  w27: ["Au thon en boîte, version rapide très courante en Corée."],
+  w28: ["Au poulet (phở gà), 1 heure de bouillon."],
+  w29: ["Au curry rouge et au bœuf, ou au poisson blanc."],
+  w30: ["Avec du poulet et un œuf dur."],
+  w31: ["Moitié porc, moitié poulet, version familiale (il n'est alors plus sans porc ni halal)."],
+  w32: ["Avec des petits pois ou des pois chiches, plus protéiné."],
+  w33: ["Au bœuf, avec 30 minutes de mijotage en plus."],
+  w34: ["Au canard, la version de fête."],
+  w35: ["En sandwich roulé avec des cornichons et quelques frites."],
+  w36: ["Sans gluten : plus de riz à la place des macaronis."],
+  w37: ["Aux crevettes, à la place des merguez (elle n'est alors plus halal)."],
+  w38: ["Servi en Éthiopie sur l'injera, une galette fermentée de teff, sans gluten."],
+  w39: ["À l'agneau haché, ou aux lentilles pour une version végétarienne."],
+  w40: ["Végétarien : sans poulet, avec du plantain frit et un bouillon de légumes."],
+  w41: ["Avec du manioc et du gombo, plus proche de la recette de Saint-Louis."],
+  w42: ["Au poulet (pollo saltado)."],
+  w43: ["Aux crevettes déjà cuites : sans risque lié au poisson cru, mais il n'est alors plus halal."],
+  w44: ["Sans porc : bœuf séché ou paleron, et saucisses de volaille fumées."],
+  w45: ["Aux haricots noirs et au fromage (dominó), version végétarienne."],
+  w46: ["Avec des bananes plantains frites à côté."],
+  w47: ["Sur des travers de porc, 2 heures à 160 °C (il n'est alors plus sans porc ni halal)."],
+  w48: ["Sans porc : hauts de cuisse de poulet, 1 heure 30 à 150 °C."],
+  w49: ["Avec du poulet et des petits pois (la galvaude), ou du porc effiloché."],
+  w50: ["Sans poisson cru : saumon rôti, tofu mariné ou crevettes cuites."],
+  w51: ["À la pintade, 1 heure 30 de cuisson."],
+  w52: ["Avec des plantains rôtis au four 25 minutes à 200 °C, plus léger."],
+  w53: ["Avec l'injera, la galette de teff éthiopienne."],
+  w54: ["Aux haricots rouges ou aux pois chiches, la première version, végétarienne."],
+  w55: ["Aux crevettes, ou au thon frais."],
+  w56: ["Avec du poulet ou un mélange de viandes, pour les fêtes."],
   a08: ["Sans gluten : flocons d'avoine certifiés sans gluten ou un peu plus de noix à la place de la chapelure, servie avec des bâtonnets de légumes.", "Plus rapide : poivrons grillés en bocal, bien égouttés."],
   a09: ["Plus riche : beurre mou ou fromage frais à la place du fromage blanc.", "Sans lactose : avocat écrasé à la place du fromage blanc."],
   a10: ["Au saumon fumé ou au jambon de dinde en dés à la place des champignons.", "Sans gluten : mouillettes de légumes (asperges, bâtonnets de carotte)."],
@@ -4872,7 +5791,8 @@ const VARIANTS = {
 const BATCH = ["p08", "p15", "f16", "v01", "v02", "v04", "v05", "v07", "v13", "v18", "s07", "m03", "e03", "e13", "g08", "g12",
   "p17", "p18", "s17", "m17", "m18", "a04", "b03", "b05", "d09",
   "e25", "p21", "s20", "a08", "d12", "e26", "f19", "v19", "s22", "p23", "p24", "s24", "e31", "p25", "p26", "p27", "p28", "m22", "m23",
-  "p29", "e38", "v20", "p31", "s30", "p34", "e41", "e42", "s31", "m25", "m28", "m29", "m30", "p36", "p38", "p40", "p41", "g20", "s32"];
+  "p29", "e38", "v20", "p31", "s30", "p34", "e41", "e42", "s31", "m25", "m28", "m29", "m30", "p36", "p38", "p40", "p41", "g20", "s32",
+  "w01", "w09", "w11", "w12", "w14", "w17", "w18", "w19", "w27", "w31", "w32", "w33", "w34", "w36", "w38", "w39", "w40", "w44", "w46", "w48", "w51", "w53", "w54", "w55", "w56"];
 
 /* course : plat (par défaut), entree, dessert, petit-dejeuner.
    Seuls les plats entrent dans la génération du planning (déjeuner, dîner). */

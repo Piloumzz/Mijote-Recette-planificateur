@@ -67,7 +67,7 @@ function starsHTML(rid) {
 }
 function openRecipe(rid, opener, slotIdx) {
   const { r, P, portions, sl, double, leftoverSlot } = recipeContext(rid, slotIdx);
-  const tags = `<span class="tag tag-cat">${esc(isMain(r) ? STYLE_LABEL[r.category] : COURSE_LABEL[r.course])}</span>` + (r.batch ? `<span class="tag">Batch cooking</span>` : "") + r.diet.map(t => `<span class="tag">${DIET_LABEL[t]}</span>`).join("");
+  const tags = `<span class="tag tag-cat">${esc(isMain(r) ? STYLE_LABEL[r.category] : COURSE_LABEL[r.course])}</span>` + (r.country ? `<span class="tag">${esc(r.country)}</span>` : "") + (r.batch ? `<span class="tag">Batch cooking</span>` : "") + r.diet.map(t => `<span class="tag">${DIET_LABEL[t]}</span>`).join("");
   const ing = r.ingredients.map(g => { const l = recipeIngredientLine(g, portions); return `<li><span class="ing-q">${esc(l.qty)}</span><span>${esc(l.name)}</span></li>`; }).join("");
   const equip = r.equipments.length ? r.equipments.map(e => EQUIP_LABEL[e]).join(", ") : "Aucun matériel de cuisson";
   const facts = [[fmtDur(totalTime(r)), "temps total"], [`${r.prepTime} min`, "préparation"], [r.cookTime ? fmtDur(r.cookTime) : "Aucune", "cuisson"]];
