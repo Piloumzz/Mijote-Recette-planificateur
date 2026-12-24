@@ -33,7 +33,7 @@ function openCook(rid, portions) {
   $("main").inert = true; $("#topbar").inert = true;
   const el = $(".cook", root);
   anim(el, [{ opacity: 0, transform: "scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: E_OUT });
-  requestWake().then(() => { $("#cook-wake").textContent = cook.wake ? "Écran maintenu allumé" : ""; });
+  requestWake().then(() => { const w = $("#cook-wake"); if (w) w.textContent = cook.wake ? "Écran maintenu allumé" : ""; });
   drawCookStep(0);
   bindCookSwipe($("#cook-stage"));
   $("[data-cook-next]", root).focus({ preventScroll: true });

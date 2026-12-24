@@ -2588,6 +2588,318 @@ RECIPES.push(
 }
 );
 
+/* ---------- LOT 3 : CLASSIQUES DU QUOTIDIEN, LÉGUMES D'HIVER ET PLATS MIJOTÉS ---------- */
+RECIPES.push(
+{
+  id: "e26", name: "Spaghetti bolognaise au bœuf, sauce mijotée et parmesan", category: "economique", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 15, cookTime: 50, difficulty: 1,
+  costPerPerson: 3, calories: 720, protein: 38,
+  skills: ["Réussir un soffritto", "Colorer une viande hachée", "Lier des pâtes à leur sauce"],
+  ingredients: [i("Spaghetti", 90), i("Bœuf haché 15 % MG", 110), i("Oignon", 0.5, "pièce"), i("Carotte", 40), i("Céleri branche", 25), i("Ail", 1, "gousse"), i("Tomates concassées", 180), i("Concentré de tomate", 1, "càs"), i("Laurier", 1, "feuille"), i("Origan", 0.5, "càc"), i("Huile d'olive", 10, "ml"), i("Parmesan", 12)],
+  instructions: [
+    "Soffritto|Hacher très finement l'oignon, la carotte et le céleri. Les faire suer 8 minutes dans l'huile à feu doux : ils doivent fondre sans brunir, c'est la base sucrée de la sauce. Ajouter l'ail haché 1 minute.",
+    "Colorer la viande|Monter à feu vif, ajouter le bœuf et l'étaler. Le laisser 2 minutes sans y toucher, puis l'émietter et poursuivre jusqu'à ce que son eau soit évaporée et qu'il accroche légèrement. Saler et poivrer.",
+    "Mijoter|Ajouter le concentré et le cuire 1 minute, puis les tomates, le laurier, l'origan et {80 ml} d'eau. Laisser frémir 35 minutes à feu doux, à demi couvert, en remuant de temps en temps.",
+    "Pâtes|Cuire les spaghetti dans une grande eau salée, 1 minute de moins que le temps du paquet. Garder une tasse d'eau de cuisson.",
+    "Lier|Retirer le laurier. Verser les pâtes dans la sauce avec un peu d'eau de cuisson et mélanger 1 minute à feu vif : la sauce doit enrober chaque spaghetti. Servir avec le parmesan râpé."
+  ],
+  tips: ["Une viande grise a bouilli, une viande brune a du goût : attendez que l'eau s'évapore avant d'ajouter la tomate.", "Doublez la quantité : la sauce se congèle très bien pendant 3 mois."]
+},
+{
+  id: "x22", name: "One pot pasta aux tomates cerises, basilic et parmesan", category: "express", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 5, cookTime: 12, difficulty: 1,
+  costPerPerson: 2, calories: 560, protein: 19,
+  skills: ["Cuire des pâtes par absorption", "Sauce liée à l'amidon"],
+  ingredients: [i("Linguine", 100), i("Tomates cerises", 150), i("Oignon", 0.25, "pièce"), i("Ail", 2, "gousse"), i("Bouillon de légumes (cube)", 0.25, "pièce"), i("Basilic frais", 5), i("Huile d'olive", 12, "ml"), i("Parmesan", 15)],
+  instructions: [
+    "Réunir|Couper les tomates en deux, émincer finement l'oignon et l'ail. Mettre les linguine à plat dans une grande sauteuse avec les légumes, la moitié du basilic, l'huile, le bouillon émietté et une pincée de sel.",
+    "Cuire|Verser {300 ml} d'eau bouillante et porter à ébullition. Cuire 9 à 11 minutes à feu vif en remuant très souvent : l'eau s'évapore et l'amidon des pâtes la transforme en sauce.",
+    "Finir|Arrêter quand il reste un fond de sauce brillante et que les pâtes sont al dente. Couper le feu, incorporer le parmesan et le reste du basilic, puis laisser reposer 1 minute avant de servir."
+  ],
+  tips: ["Une sauteuse large, où les pâtes tiennent à plat, évite qu'elles collent ou cuisent inégalement.", "S'il manque de l'eau avant la fin, ajoutez-en un peu, toujours bouillante."]
+},
+{
+  id: "p22", name: "Escalope de poulet à la crème et aux champignons, riz blanc", category: "proteine", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 10, cookTime: 25, difficulty: 1,
+  costPerPerson: 3.6, calories: 640, protein: 44,
+  skills: ["Garder un blanc de poulet moelleux", "Faire dorer des champignons", "Sauce crème déglacée"],
+  ingredients: [i("Blanc de poulet", 150), i("Champignons de Paris", 130), i("Échalote", 1, "pièce"), i("Crème fraîche épaisse", 45), i("Moutarde", 1, "càc"), i("Bouillon de volaille (cube)", 0.25, "pièce"), i("Beurre", 10), i("Huile neutre", 5, "ml"), i("Persil plat", 5), i("Riz basmati", 70)],
+  instructions: [
+    "Préparer|Ouvrir le blanc de poulet en deux dans l'épaisseur pour obtenir une escalope régulière, l'éponger et la saler. Couper les champignons en lamelles, ciseler l'échalote.",
+    "Riz|Cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes à feu très doux, puis 5 minutes de repos.",
+    "Dorer le poulet|Chauffer l'huile et la moitié du beurre à feu moyen-vif. Cuire l'escalope 3 à 4 minutes par face, jusqu'à ce qu'elle soit dorée. Réserver sur une assiette.",
+    "Champignons|Dans la même poêle, ajouter le reste du beurre et les champignons en une seule couche. Les laisser dorer 5 minutes, sans saler au début, puis ajouter l'échalote 2 minutes.",
+    "Sauce|Verser le bouillon dissous dans {70 ml} d'eau chaude en grattant les sucs, réduire de moitié, puis ajouter la crème et la moutarde. Laisser épaissir 2 minutes.",
+    "Finir|Remettre le poulet et son jus dans la sauce 2 minutes à feu doux : il doit être cuit à cœur (74 °C), sans trace rosée. Parsemer de persil et servir avec le riz."
+  ],
+  tips: ["Salés trop tôt, les champignons rendent leur eau et bouillent au lieu de dorer.", "Des escalopes de même épaisseur cuisent en même temps : aplatissez les plus épaisses."]
+},
+{
+  id: "f19", name: "Boulettes de bœuf moelleuses à la sauce tomate, penne et parmesan", category: "fastfood", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 20, cookTime: 30, difficulty: 1,
+  costPerPerson: 3.4, calories: 740, protein: 41,
+  skills: ["Panade pour une farce moelleuse", "Façonner des boulettes régulières", "Mijoter dans la sauce"],
+  ingredients: [i("Bœuf haché 15 % MG", 120), i("Pain de mie", 1, "tranche"), i("Lait", 25, "ml"), i("Œuf", 0.25, "pièce"), i("Oignon", 0.5, "pièce"), i("Ail", 2, "gousse"), i("Persil plat", 5), i("Tomates concassées", 200), i("Origan", 0.5, "càc"), i("Huile d'olive", 12, "ml"), i("Penne", 75), i("Parmesan", 10)],
+  instructions: [
+    "Panade|Émietter le pain dans le lait et laisser gonfler 5 minutes, puis écraser à la fourchette. Ce mélange retient le jus de la viande et rend les boulettes tendres.",
+    "Façonner|Mélanger rapidement la panade, le bœuf, l'œuf, la moitié de l'ail haché, le persil, du sel et du poivre. Former des boulettes de la taille d'une balle de ping-pong avec les mains humides, sans trop serrer.",
+    "Dorer|Chauffer la moitié de l'huile à feu moyen-vif et colorer les boulettes 6 minutes sur toutes leurs faces. Réserver.",
+    "Sauce|Baisser le feu, ajouter le reste d'huile et l'oignon ciselé 5 minutes, puis le reste de l'ail 30 secondes. Verser les tomates et l'origan, saler et laisser frémir 5 minutes.",
+    "Mijoter|Remettre les boulettes, couvrir à demi et cuire 12 minutes à feu doux. Elles doivent être cuites à cœur, sans partie rosée.",
+    "Servir|Cuire les penne al dente, les mélanger à la sauce et servir avec les boulettes et le parmesan."
+  ],
+  tips: ["Plus on pétrit la viande, plus les boulettes durcissent : arrêtez dès que le mélange est homogène.", "Les boulettes crues se congèlent bien : cuisez-les ensuite directement dans la sauce, 20 minutes."]
+},
+{
+  id: "e27", name: "Tomates farcies au bœuf, riz cuit dans le jus des tomates", category: "economique", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base", "four"], prepTime: 25, cookTime: 50, difficulty: 1,
+  costPerPerson: 3.1, calories: 610, protein: 32,
+  skills: ["Évider et faire dégorger des tomates", "Farce moelleuse", "Riz cuit au four dans un jus"],
+  ingredients: [i("Tomate", 320), i("Bœuf haché 15 % MG", 115), i("Pain de mie", 0.5, "tranche"), i("Œuf", 0.25, "pièce"), i("Oignon", 0.5, "pièce"), i("Ail", 1, "gousse"), i("Persil plat", 6), i("Thym", 0.5, "càc"), i("Huile d'olive", 10, "ml"), i("Riz rond", 60)],
+  instructions: [
+    "Évider|Choisir de grosses tomates fermes. Couper un chapeau, retirer la pulpe à la cuillère et la garder. Saler l'intérieur et retourner les tomates 10 minutes sur une grille : elles rendent leur eau et ne détrempent pas la farce.",
+    "Farce|Faire fondre l'oignon ciselé 5 minutes dans la moitié de l'huile. Mélanger le bœuf, l'oignon tiédi, le pain émietté, l'œuf, l'ail haché, le persil, du sel et du poivre.",
+    "Riz|Préchauffer le four à 180 °C. Hacher la pulpe des tomates, la verser dans un plat avec le riz, le thym, {110 ml} d'eau chaude et du sel, puis mélanger.",
+    "Garnir|Remplir les tomates sans tasser, poser les chapeaux et les installer sur le riz. Arroser du reste d'huile.",
+    "Cuire|Enfourner 45 minutes. À mi-cuisson, vérifier le riz et ajouter un peu d'eau chaude s'il sèche. La farce doit être cuite à cœur, les tomates fondantes et légèrement fripées."
+  ],
+  tips: ["C'est un plat d'été : hors saison, des poivrons ou des oignons évidés donnent un meilleur résultat que des tomates fades.", "Le riz rond absorbe le jus des tomates et de la viande : c'est souvent la meilleure partie du plat."]
+},
+{
+  id: "s21", name: "Salade César au poulet grillé, croûtons à l'ail et parmesan", category: "sain", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 20, cookTime: 15, difficulty: 1,
+  costPerPerson: 4, calories: 560, protein: 43,
+  skills: ["Monter une émulsion à la main", "Griller un blanc de poulet", "Croûtons à la poêle"],
+  ingredients: [i("Blanc de poulet", 140), i("Salade verte", 120), i("Pain de campagne", 1, "tranche"), i("Parmesan", 18), i("Jaune d'œuf", 0.5, "pièce"), i("Anchois à l'huile", 1, "pièce"), i("Moutarde", 0.5, "càc"), i("Ail", 0.5, "gousse"), i("Citron", 0.25, "pièce"), i("Huile d'olive", 25, "ml")],
+  instructions: [
+    "Poulet|Aplatir légèrement le blanc de poulet pour qu'il soit régulier, le saler et le badigeonner d'un filet d'huile. Le griller 5 à 6 minutes par face à feu moyen-vif, jusqu'à 74 °C à cœur, puis le laisser reposer 5 minutes.",
+    "Croûtons|Couper le pain en cubes et les dorer 4 minutes dans la même poêle avec un filet d'huile. Les frotter d'ail hors du feu.",
+    "Sauce|Écraser l'anchois et le reste d'ail en purée. Ajouter le jaune d'œuf, la moutarde et le jus de citron, puis verser le reste d'huile en filet en fouettant : la sauce épaissit comme une mayonnaise. Incorporer un tiers du parmesan et une cuillère d'eau pour l'assouplir.",
+    "Assembler|Essorer soigneusement la salade et l'enrober de sauce à la main, feuille par feuille. Ajouter le poulet tranché, les croûtons et le reste du parmesan en copeaux. Servir aussitôt."
+  ],
+  tips: ["La sauce contient un jaune d'œuf cru : utilisez un œuf extra-frais et consommez-la dans la journée. Pour une femme enceinte, un jeune enfant ou une personne fragile, remplacez-le par une cuillère de mayonnaise du commerce.", "Une salade mal essorée dilue la sauce, qui glisse au fond du plat."]
+},
+{
+  id: "e28", name: "Tarte à la tomate et à la moutarde, salade verte", category: "economique", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 15, cookTime: 35, difficulty: 1,
+  costPerPerson: 2.2, calories: 480, protein: 15,
+  skills: ["Garder une pâte croustillante", "Faire dégorger des tomates"],
+  ingredients: [i("Pâte feuilletée", 0.25, "pièce"), i("Tomate", 200), i("Moutarde", 2, "càc"), i("Emmental râpé", 35), i("Thym", 0.5, "càc"), i("Huile d'olive", 10, "ml"), i("Salade verte", 50), i("Vinaigre de cidre", 1, "càc")],
+  instructions: [
+    "Tomates|Couper les tomates en rondelles de 5 mm, les saler et les laisser 15 minutes sur du papier absorbant : moins elles contiennent d'eau, plus la pâte sera croustillante.",
+    "Fond|Préchauffer le four à 200 °C. Dérouler la pâte dans un moule de 28 cm (un rouleau pour 4 personnes), piquer le fond à la fourchette et l'enfourner 8 minutes à blanc.",
+    "Garnir|Étaler la moutarde sur le fond, parsemer d'emmental : il forme une barrière contre le jus. Disposer les tomates en rosace, ajouter le thym, du poivre et la moitié de l'huile.",
+    "Cuire|Enfourner 25 minutes, dans le bas du four, jusqu'à ce que les bords soient bien dorés et les tomates légèrement confites.",
+    "Servir|Laisser tiédir 5 minutes. Servir avec la salade assaisonnée du reste d'huile et du vinaigre."
+  ],
+  tips: ["Pas besoin de saler la garniture : la moutarde et le fromage s'en chargent.", "Au four, la moutarde perd son piquant et ne garde que son parfum : n'hésitez pas sur la quantité."]
+},
+{
+  id: "e29", name: "Quiche aux poireaux fondants et au chèvre, salade verte", category: "economique", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 20, cookTime: 50, difficulty: 1,
+  costPerPerson: 2.6, calories: 610, protein: 21,
+  skills: ["Fondue de poireaux", "Appareil à quiche", "Cuisson à blanc"],
+  ingredients: [i("Pâte brisée", 0.25, "pièce"), i("Poireau", 170), i("Fromage de chèvre", 40), i("Œuf", 0.75, "pièce"), i("Crème liquide 30 %", 50, "ml"), i("Lait", 40, "ml"), i("Beurre", 8), i("Muscade", 0.1, "càc"), i("Salade verte", 50), i("Huile d'olive", 5, "ml"), i("Vinaigre de cidre", 1, "càc")],
+  instructions: [
+    "Fondue de poireaux|Fendre les poireaux et les laver soigneusement, puis les émincer. Les cuire 15 minutes à feu doux dans le beurre avec une pincée de sel, à couvert, puis 3 minutes à découvert pour évaporer l'eau.",
+    "Fond|Préchauffer le four à 180 °C. Garnir un moule de 28 cm avec la pâte (un rouleau pour 4 personnes), la piquer et la précuire 10 minutes.",
+    "Appareil|Battre les œufs avec la crème, le lait, la muscade, du sel et du poivre, sans faire mousser.",
+    "Cuire|Répartir les poireaux, puis le chèvre en rondelles, et verser l'appareil. Enfourner 30 minutes : la quiche est prête quand le centre tremble à peine.",
+    "Servir|Laisser reposer 10 minutes pour que l'appareil se raffermisse. Servir avec la salade assaisonnée d'huile et de vinaigre."
+  ],
+  tips: ["Des poireaux encore humides détrempent la pâte : terminez toujours leur cuisson à découvert.", "Gardez le vert tendre des poireaux, il a autant de goût. Seules les extrémités dures partent dans un bouillon."]
+},
+{
+  id: "e30", name: "Gratin de chou-fleur à la béchamel et à l'emmental", category: "economique", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 15, cookTime: 40, difficulty: 1,
+  costPerPerson: 2.1, calories: 510, protein: 24,
+  skills: ["Béchamel sans grumeaux", "Gratiner sans dessécher"],
+  ingredients: [i("Chou-fleur", 320), i("Beurre", 15), i("Farine de blé", 15), i("Lait", 200, "ml"), i("Emmental râpé", 40), i("Moutarde", 0.5, "càc"), i("Muscade", 0.1, "càc"), i("Chapelure", 6), i("Pain complet", 1, "tranche")],
+  instructions: [
+    "Chou-fleur|Détailler le chou-fleur en bouquets et les cuire 8 minutes dans l'eau bouillante salée : ils doivent rester fermes. Les égoutter puis les laisser sécher 5 minutes dans la passoire.",
+    "Béchamel|Faire fondre le beurre, ajouter la farine d'un coup et remuer 2 minutes sans coloration. Verser le lait froid en trois fois en fouettant, puis cuire 5 minutes à feu doux jusqu'à ce que la sauce nappe la cuillère.",
+    "Assaisonner|Hors du feu, ajouter la moutarde, la muscade, du poivre et la moitié de l'emmental. Goûter avant de saler.",
+    "Gratiner|Préchauffer le four à 200 °C. Mettre le chou-fleur dans un plat, napper de sauce, parsemer du reste d'emmental et de chapelure. Enfourner 20 minutes, jusqu'à ce que le dessus soit doré.",
+    "Servir|Laisser reposer 5 minutes et servir avec le pain grillé."
+  ],
+  tips: ["Un chou-fleur mal égoutté rend la béchamel liquide : c'est la première cause de gratin raté.", "Les feuilles et le tronc se mangent aussi : émincés, ils cuisent en même temps que les bouquets."]
+},
+{
+  id: "f20", name: "Gratin de gnocchis à la courge butternut, sauge et mozzarella", category: "fastfood", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 15, cookTime: 40, difficulty: 1,
+  costPerPerson: 3.1, calories: 700, protein: 22,
+  skills: ["Rôtir une courge", "Sauce crémeuse aux légumes", "Gratiner"],
+  ingredients: [i("Gnocchis", 160), i("Courge butternut", 200), i("Ail", 1, "gousse"), i("Crème liquide 30 %", 50, "ml"), i("Mozzarella", 45), i("Parmesan", 10), i("Sauge", 2), i("Noisettes", 8), i("Huile d'olive", 10, "ml")],
+  instructions: [
+    "Rôtir la courge|Préchauffer le four à 210 °C. Éplucher la courge et la couper en cubes de 2 cm. Les enrober d'huile et de sel avec la gousse d'ail entière, puis les rôtir 25 minutes en les retournant une fois.",
+    "Sauce|Écraser à la fourchette la moitié de la courge avec l'ail pelé, la crème et {40 ml} d'eau chaude, jusqu'à obtenir une sauce souple. Saler et poivrer.",
+    "Gnocchis|Plonger les gnocchis dans l'eau bouillante salée et les retirer dès qu'ils remontent, 2 minutes environ. Bien les égoutter.",
+    "Monter|Mélanger gnocchis, sauce, cubes de courge restants et sauge ciselée dans un plat. Couvrir de mozzarella égouttée et déchirée, puis de parmesan.",
+    "Gratiner|Enfourner 12 minutes, puis passer 2 minutes sous le gril. Parsemer de noisettes concassées au moment de servir."
+  ],
+  tips: ["Ne laissez pas les gnocchis dans l'eau après leur remontée : ils continuent de cuire dans le plat.", "Avec un potimarron, inutile d'éplucher : la peau fond à la cuisson."]
+},
+{
+  id: "v19", name: "Minestrone aux légumes d'hiver, haricots blancs et petites pâtes", category: "vegan", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.VG, T.VN], equipments: ["base"], prepTime: 20, cookTime: 40, difficulty: 1,
+  costPerPerson: 2, calories: 470, protein: 17,
+  skills: ["Construire une soupe par étapes", "Lier une soupe avec des haricots"],
+  ingredients: [i("Oignon", 0.5, "pièce"), i("Carotte", 70), i("Céleri branche", 40), i("Poireau", 60), i("Chou blanc", 50), i("Pomme de terre", 80), i("Haricots blancs (boîte)", 90), i("Tomates concassées", 100), i("Ditalini", 35), i("Ail", 1, "gousse"), i("Bouillon de légumes (cube)", 0.5, "pièce"), i("Romarin", 0.5, "càc"), i("Huile d'olive", 15, "ml")],
+  instructions: [
+    "Base|Couper tous les légumes en petits dés de même taille. Faire suer l'oignon, la carotte, le céleri et le poireau 10 minutes dans les deux tiers de l'huile, à feu doux, avec une pincée de sel.",
+    "Mouiller|Ajouter l'ail et le romarin 1 minute, puis les tomates, le chou, la pomme de terre, le bouillon et {400 ml} d'eau. Laisser frémir 20 minutes.",
+    "Lier|Écraser un tiers des haricots à la fourchette et les ajouter avec les haricots entiers : leur amidon épaissit le bouillon sans crème.",
+    "Pâtes|Ajouter les pâtes et cuire le temps indiqué sur le paquet, en remuant pour qu'elles n'accrochent pas. Rallonger d'un peu d'eau si la soupe épaissit trop.",
+    "Servir|Laisser reposer 5 minutes hors du feu, poivrer et arroser du reste d'huile."
+  ],
+  tips: ["Pour en préparer d'avance, cuisez les pâtes à part et ajoutez-les au service : elles gonflent et boivent tout le bouillon.", "Le minestrone suit les saisons : courgettes, haricots verts et basilic en été."]
+},
+{
+  id: "s22", name: "Velouté de potimarron et châtaignes, graines grillées et pain de campagne", category: "sain", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "mixeur"], prepTime: 15, cookTime: 30, difficulty: 1,
+  costPerPerson: 3, calories: 480, protein: 12,
+  skills: ["Velouté lisse", "Torréfier des graines", "Équilibrer une soupe sucrée"],
+  ingredients: [i("Potimarron", 280), i("Châtaignes cuites", 70), i("Oignon", 0.5, "pièce"), i("Bouillon de légumes (cube)", 0.5, "pièce"), i("Crème liquide 30 %", 30, "ml"), i("Muscade", 0.1, "càc"), i("Graines de courge", 8), i("Huile d'olive", 10, "ml"), i("Pain de campagne", 1, "tranche")],
+  instructions: [
+    "Préparer|Laver et brosser le potimarron, le couper en deux et retirer les graines. Le détailler en cubes sans l'éplucher : la peau fond à la cuisson.",
+    "Suer|Faire revenir l'oignon émincé 5 minutes dans l'huile, ajouter le potimarron et cuire 5 minutes en remuant pour concentrer son goût.",
+    "Cuire|Ajouter les trois quarts des châtaignes, le bouillon et {350 ml} d'eau. Laisser frémir 20 minutes, jusqu'à ce que le potimarron s'écrase sans résistance.",
+    "Graines|Pendant ce temps, griller les graines de courge 3 minutes à sec dans une poêle, jusqu'à ce qu'elles commencent à éclater. Ajouter le reste des châtaignes émiettées 1 minute.",
+    "Mixer|Mixer longuement avec la crème et la muscade. Ajuster la texture avec un peu d'eau chaude, puis saler et poivrer.",
+    "Servir|Verser dans des bols, parsemer de graines et d'éclats de châtaigne, et servir avec le pain grillé."
+  ],
+  tips: ["Potimarron et châtaigne sont doux : un peu de poivre et quelques gouttes de citron ou de vinaigre évitent l'effet dessert.", "Laissez toujours la vapeur s'échapper en mixant une soupe chaude, pour éviter les projections."]
+},
+{
+  id: "p23", name: "Pot-au-feu au paleron, légumes d'hiver, moutarde et cornichons", category: "proteine", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 25, cookTime: 210, difficulty: 1,
+  costPerPerson: 5, calories: 610, protein: 48,
+  skills: ["Démarrer une viande à l'eau froide", "Écumer un bouillon", "Cuire les légumes par étapes"],
+  ingredients: [i("Paleron de bœuf", 210), i("Carotte", 120), i("Poireau", 100), i("Navet", 100), i("Pomme de terre", 180), i("Céleri branche", 30), i("Oignon", 0.25, "pièce"), i("Clou de girofle", 1, "pièce"), i("Laurier", 1, "feuille"), i("Thym", 0.25, "càc"), i("Poivre noir", 0.25, "càc"), i("Moutarde à l'ancienne", 1, "càc"), i("Cornichons", 15)],
+  instructions: [
+    "Démarrer à froid|Mettre la viande en gros morceaux dans une grande marmite et la couvrir largement d'eau froide. Porter doucement à frémissement et retirer l'écume pendant 10 minutes : c'est ce qui donne un bouillon clair.",
+    "Parfumer|Ajouter l'oignon piqué du clou de girofle, le céleri, le laurier, le thym, le poivre et du sel. Laisser frémir 2 heures 15 à demi couvert. Le bouillon doit à peine trembler.",
+    "Légumes|Ajouter les carottes et les navets en gros tronçons et cuire 25 minutes, puis les poireaux ficelés pour 20 minutes de plus.",
+    "Pommes de terre|Cuire les pommes de terre à part, 20 à 25 minutes, dans un peu de bouillon prélevé : elles le troubleraient dans la marmite.",
+    "Vérifier|La viande est prête quand une fourchette s'y enfonce sans effort. Sinon, prolonger de 20 à 30 minutes.",
+    "Servir|Servir d'abord une tasse de bouillon, puis la viande et les légumes avec la moutarde, les cornichons et du gros sel."
+  ],
+  tips: ["Un bouillon qui bout fort durcit la viande et se trouble : gardez un simple frémissement.", "Les restes font un excellent hachis parmentier, et le bouillon se garde 3 jours au frais ou se congèle."]
+},
+{
+  id: "p24", name: "Navarin d'agneau aux carottes, navets et petits pois", category: "proteine", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 25, cookTime: 100, difficulty: 2,
+  costPerPerson: 5.6, calories: 680, protein: 42,
+  skills: ["Singer une viande", "Braiser à couvert", "Ajouter les légumes par temps de cuisson"],
+  ingredients: [i("Épaule d'agneau", 190), i("Carotte", 100), i("Navet", 100), i("Pomme de terre grenaille", 150), i("Petits pois surgelés", 50), i("Oignon", 0.5, "pièce"), i("Ail", 1, "gousse"), i("Farine de blé", 5), i("Concentré de tomate", 1, "càs"), i("Thym", 0.5, "càc"), i("Laurier", 1, "feuille"), i("Huile neutre", 10, "ml"), i("Persil plat", 4)],
+  instructions: [
+    "Colorer|Couper l'agneau en cubes de 4 cm, les éponger et les saler. Les dorer dans l'huile à feu vif, en plusieurs fois, 8 minutes environ. Retirer l'excès de gras.",
+    "Singer|Ajouter l'oignon émincé 4 minutes, puis saupoudrer de farine et remuer 2 minutes : elle blondit et liera la sauce. Ajouter le concentré et l'ail, 1 minute.",
+    "Braiser|Verser {250 ml} d'eau chaude en grattant les sucs, ajouter le thym et le laurier. Couvrir et laisser mijoter 50 minutes à feu très doux.",
+    "Légumes|Ajouter les carottes et les navets en tronçons ainsi que les pommes de terre entières. Poursuivre 30 minutes à couvert, en ajoutant un peu d'eau si nécessaire.",
+    "Petits pois|Ajouter les petits pois pour les 5 dernières minutes : ils restent verts et fermes.",
+    "Finir|Dégraisser la surface à la cuillère, rectifier l'assaisonnement et parsemer de persil."
+  ],
+  tips: ["L'épaule est un peu grasse et supporte bien les longues cuissons ; le gigot, plus maigre, serait sec.", "Préparé la veille, le navarin se dégraisse tout seul : le gras fige en surface au froid."]
+},
+{
+  id: "f21", name: "Tartiflette au reblochon, lardons et oignons fondants, salade verte", category: "fastfood", course: "plat",
+  diet: [T.SG], equipments: ["base", "four"], prepTime: 20, cookTime: 45, difficulty: 1,
+  costPerPerson: 3.3, calories: 830, protein: 34,
+  skills: ["Cuire des pommes de terre sans les défaire", "Compoter des oignons", "Gratiner un fromage à croûte"],
+  ingredients: [i("Pomme de terre", 280), i("Reblochon", 110), i("Lardons", 50), i("Oignon", 0.75, "pièce"), i("Vin blanc", 25, "ml"), i("Crème fraîche épaisse", 20), i("Salade verte", 50), i("Huile neutre", 5, "ml"), i("Vinaigre de cidre", 1, "càc")],
+  instructions: [
+    "Pommes de terre|Cuire les pommes de terre entières avec leur peau 20 minutes à l'eau salée : un couteau doit y entrer avec une légère résistance. Les éplucher tièdes et les couper en rondelles épaisses.",
+    "Garniture|Faire dorer les lardons 5 minutes sans matière grasse. Ajouter les oignons émincés et les cuire 12 minutes à feu moyen, jusqu'à ce qu'ils soient fondants. Verser le vin et le laisser s'évaporer entièrement.",
+    "Monter|Préchauffer le four à 200 °C. Alterner pommes de terre et garniture dans un plat, puis répartir la crème et du poivre. Ne pas saler : lardons et fromage suffisent.",
+    "Reblochon|Couper le reblochon en deux dans l'épaisseur, puis en morceaux, et les poser sur le plat, croûte vers le haut.",
+    "Gratiner|Enfourner 20 minutes, jusqu'à ce que le fromage ait coulé et que la croûte dore. Servir avec la salade assaisonnée d'huile et de vinaigre."
+  ],
+  tips: ["Choisissez des pommes de terre à chair ferme (charlotte, amandine) : les autres s'écrasent.", "Le reblochon est au lait cru : déconseillé aux femmes enceintes, aux jeunes enfants et aux personnes fragiles, même en gratin si le cœur n'est pas bien chaud."]
+},
+{
+  id: "s23", name: "Risotto au potimarron, sauge croustillante et parmesan", category: "sain", course: "plat",
+  diet: [T.SP, T.SG, T.VG], equipments: ["base"], prepTime: 15, cookTime: 35, difficulty: 2,
+  costPerPerson: 3.1, calories: 640, protein: 16,
+  skills: ["Nacrer un riz", "Mouiller louche par louche", "Mantecare au beurre froid"],
+  ingredients: [i("Riz arborio", 80), i("Potimarron", 200), i("Échalote", 1, "pièce"), i("Vin blanc", 40, "ml"), i("Bouillon de légumes (cube)", 0.5, "pièce"), i("Beurre", 15), i("Parmesan", 20), i("Sauge", 3), i("Huile d'olive", 10, "ml")],
+  instructions: [
+    "Potimarron|Couper le potimarron non épluché en dés de 1 cm. Les cuire 12 minutes dans la moitié de l'huile avec 3 cuillères d'eau, à couvert. En écraser la moitié et garder le reste en morceaux.",
+    "Sauge|Faire mousser un tiers du beurre dans une petite poêle et y frire les feuilles de sauge 1 minute. Les égoutter sur du papier absorbant et garder ce beurre parfumé.",
+    "Nacrer|Maintenir au chaud le bouillon dissous dans {350 ml} d'eau. Faire suer l'échalote ciselée 3 minutes dans le reste d'huile, ajouter le riz et remuer 2 minutes, jusqu'à ce que les grains soient translucides.",
+    "Mouiller|Verser le vin et le laisser s'évaporer. Ajouter le bouillon chaud louche par louche, en remuant souvent et en attendant que chaque ajout soit absorbé, 17 minutes environ. Incorporer la purée de potimarron à mi-cuisson.",
+    "Mantecare|Hors du feu, ajouter le reste du beurre bien froid et le parmesan. Remuer vivement puis couvrir 2 minutes : le risotto doit couler lentement dans l'assiette.",
+    "Servir|Ajouter les dés de potimarron, la sauge croustillante et un filet de beurre parfumé."
+  ],
+  tips: ["Un bouillon froid arrête la cuisson à chaque louche : gardez-le frémissant à côté.", "Le riz doit garder un cœur légèrement ferme. Trop épais, il se détend avec un peu de bouillon."]
+},
+{
+  id: "s24", name: "Colombo de poulet aux patates douces et citron vert, riz blanc", category: "sain", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 20, cookTime: 45, difficulty: 1,
+  costPerPerson: 3.8, calories: 690, protein: 39,
+  skills: ["Mariner aux épices", "Torréfier un mélange d'épices", "Mijoter une volaille"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Épices à colombo", 2, "càc"), i("Citron vert", 0.5, "pièce"), i("Oignon", 0.5, "pièce"), i("Ail", 2, "gousse"), i("Patate douce", 130), i("Carotte", 60), i("Thym", 0.5, "càc"), i("Piment d'Espelette", 0.25, "càc"), i("Huile neutre", 15, "ml"), i("Persil plat", 4), i("Riz basmati", 65)],
+  instructions: [
+    "Mariner|Mélanger le poulet avec la moitié du jus de citron vert, la moitié des épices, l'ail écrasé, du sel et du poivre. Laisser 30 minutes au frais, ou une nuit.",
+    "Dorer|Égoutter le poulet et le dorer dans l'huile 8 minutes côté peau, puis 3 minutes de l'autre côté. Réserver.",
+    "Épices|Dans la même cocotte, faire revenir l'oignon émincé 5 minutes. Ajouter le reste des épices et remuer 30 secondes à feu doux : la chaleur réveille leurs arômes, mais elles brûlent vite.",
+    "Mijoter|Remettre le poulet et la marinade, ajouter la carotte en rondelles, le thym, le piment et {200 ml} d'eau. Couvrir et laisser mijoter 15 minutes, puis ajouter la patate douce en gros cubes pour 20 minutes.",
+    "Riz|Pendant ce temps, cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes à feu très doux, puis 5 minutes de repos.",
+    "Finir|Le poulet doit être cuit jusqu'à l'os, avec un jus clair. Ajouter le reste de citron vert et le persil, et servir avec le riz."
+  ],
+  tips: ["Le mélange à colombo réunit souvent curcuma, coriandre, cumin, fenugrec et moutarde : lisez l'étiquette en cas d'allergie.", "Aux Antilles, on ajoute volontiers aubergine, courgette ou christophine selon la saison."]
+},
+{
+  id: "e31", name: "Rougail saucisse à la tomate et au gingembre, riz et haricots rouges", category: "economique", course: "plat",
+  diet: [T.SL, T.SG], equipments: ["base"], prepTime: 15, cookTime: 45, difficulty: 1,
+  costPerPerson: 3, calories: 780, protein: 31,
+  skills: ["Dégraisser des saucisses", "Compoter une base tomate-oignon", "Doser le piment"],
+  ingredients: [i("Saucisse de Toulouse", 1.5, "pièce"), i("Tomates concassées", 160), i("Oignon", 0.75, "pièce"), i("Ail", 2, "gousse"), i("Gingembre frais", 5), i("Curcuma", 0.25, "càc"), i("Thym", 0.5, "càc"), i("Piment d'Espelette", 0.5, "càc"), i("Huile neutre", 5, "ml"), i("Riz basmati", 70), i("Haricots rouges (boîte)", 70)],
+  instructions: [
+    "Pocher|Piquer les saucisses et les plonger 10 minutes dans l'eau frémissante : elles perdent une partie de leur gras. Les égoutter et les couper en tronçons de 2 cm.",
+    "Dorer|Saisir les tronçons 5 minutes dans l'huile à feu moyen-vif, puis les réserver et ne garder qu'une cuillère de gras.",
+    "Base|Faire revenir les oignons émincés 8 minutes. Ajouter l'ail et le gingembre râpés, le curcuma, le thym et le piment, 1 minute.",
+    "Mijoter|Verser les tomates et {60 ml} d'eau, remettre les saucisses et laisser mijoter 20 minutes à feu doux, à demi couvert, jusqu'à ce que la sauce soit épaisse.",
+    "Riz et haricots|Cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes, puis 5 minutes de repos. Réchauffer les haricots 5 minutes avec un peu de sauce.",
+    "Servir|Servir le rougail sur le riz, avec les haricots à côté."
+  ],
+  tips: ["À La Réunion, le plat se fait avec des saucisses fumées : si vous en trouvez, pochez-les deux fois pour les dessaler.", "Le piment se dose à table autant qu'à la cuisson : commencez doucement."]
+},
+{
+  id: "p25", name: "Mafé de bœuf à la sauce cacahuète, patate douce et riz blanc", category: "proteine", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 20, cookTime: 120, difficulty: 2,
+  costPerPerson: 4.2, calories: 820, protein: 47,
+  skills: ["Braiser un morceau à collagène", "Lier une sauce à la cacahuète", "Cuire jusqu'à ce que l'huile remonte"],
+  ingredients: [i("Paleron de bœuf", 160), i("Beurre de cacahuète", 35), i("Concentré de tomate", 1, "càs"), i("Oignon", 0.5, "pièce"), i("Ail", 1, "gousse"), i("Carotte", 80), i("Patate douce", 100), i("Chou blanc", 60), i("Laurier", 1, "feuille"), i("Piment d'Espelette", 0.25, "càc"), i("Huile neutre", 10, "ml"), i("Riz basmati", 65)],
+  instructions: [
+    "Colorer|Couper le bœuf en cubes de 4 cm, les éponger, les saler et les dorer dans l'huile à feu vif, en plusieurs fois.",
+    "Base|Baisser le feu, ajouter l'oignon émincé 5 minutes, puis l'ail et le concentré. Remuer 2 minutes : le concentré fonce et perd son acidité.",
+    "Braiser|Verser {300 ml} d'eau chaude, ajouter le laurier et le piment. Couvrir et laisser mijoter 1 heure 15 à feu doux.",
+    "Cacahuète|Délayer le beurre de cacahuète dans une louche de bouillon chaud pour éviter les grumeaux, puis le verser dans la cocotte.",
+    "Légumes|Ajouter la carotte et le chou en gros morceaux, puis la patate douce 10 minutes plus tard. Cuire 30 minutes en remuant le fond, car la sauce accroche. Elle est prête quand une fine couche d'huile remonte en surface.",
+    "Servir|Cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes, puis 5 minutes de repos. Servir la viande et les légumes nappés de sauce."
+  ],
+  tips: ["Prenez un beurre de cacahuète sans sucre ni huile ajoutés : la liste d'ingrédients doit se limiter à l'arachide, avec éventuellement du sel.", "L'arachide est un allergène majeur : prévenez vos invités."]
+},
+{
+  id: "p26", name: "Coq au vin, lardons, champignons et petits oignons, pommes vapeur", category: "proteine", course: "plat",
+  diet: [], equipments: ["base"], prepTime: 35, cookTime: 100, difficulty: 3,
+  costPerPerson: 6.1, calories: 760, protein: 44,
+  skills: ["Mariner au vin et le réduire", "Lier au beurre manié", "Cuire une garniture à part"],
+  ingredients: [i("Cuisse de poulet", 1, "pièce"), i("Vin rouge", 200, "ml"), i("Lardons", 30), i("Champignons de Paris", 80), i("Petits oignons grelots", 60), i("Carotte", 60), i("Ail", 1, "gousse"), i("Fond de volaille (déshydraté)", 0.5, "càc"), i("Farine de blé", 6), i("Beurre", 12), i("Thym", 0.5, "càc"), i("Laurier", 1, "feuille"), i("Pomme de terre", 200), i("Persil plat", 4), i("Huile neutre", 5, "ml")],
+  instructions: [
+    "Mariner|La veille, couvrir le poulet de vin avec la carotte en rondelles, l'ail, le thym et le laurier. Laisser au réfrigérateur 12 heures : la viande se colore et se parfume.",
+    "Colorer|Égoutter et bien éponger le poulet, en gardant la marinade. Dorer les lardons, les réserver, puis colorer le poulet 10 minutes dans leur gras avec l'huile. Ajouter les carottes 3 minutes.",
+    "Réduire le vin|Verser la marinade et la faire bouillir 8 minutes à découvert, en écumant : l'alcool s'évapore et l'acidité s'adoucit.",
+    "Mijoter|Ajouter le fond dissous dans {100 ml} d'eau. Couvrir et laisser frémir 1 heure à feu très doux. La chair doit se détacher facilement de l'os.",
+    "Garniture|Glacer les petits oignons épluchés 15 minutes avec un quart du beurre et un fond d'eau. Dorer les champignons à part 6 minutes à feu vif dans un autre quart du beurre.",
+    "Lier|Retirer le poulet et réduire la sauce 5 minutes. Pétrir le reste du beurre avec la farine et l'incorporer par petits morceaux en fouettant : la sauce devient brillante et nappe la cuillère. Cuire 3 minutes.",
+    "Finir|Remettre le poulet, les lardons et la garniture 5 minutes. Servir avec les pommes de terre cuites 20 minutes à l'eau ou à la vapeur, et le persil."
+  ],
+  tips: ["Un vrai coq, plus ferme, demande 2 h 30 à 3 heures de cuisson ; avec du poulet, une heure suffit.", "Le vin n'a pas besoin d'être cher, mais un vin que vous ne boiriez pas donnera une sauce que vous n'aimerez pas."]
+}
+);
+
 /* ---------- ENTRÉES ---------- */
 RECIPES.push(
 {
@@ -3051,12 +3363,19 @@ const RECIPE_META = {
   f17: { waitTime: 15 }, m20: { waitTime: 20 }, s18: { waitTime: 15 }, f18: { waitTime: 10 }, m21: { waitTime: 10 },
   e25: { waitTime: 60, ahead: "Mettre le poulet et les oignons à mariner la veille au soir." },
   p21: { ahead: "Préparer la carbonade la veille : réchauffée, elle est meilleure et la sauce plus liée." },
+  e26: { ahead: "La sauce bolognaise peut se préparer la veille : elle est meilleure réchauffée." },
+  e27: { waitTime: 10 }, e28: { waitTime: 15 },
+  s24: { waitTime: 30, ahead: "Mettre le poulet à mariner la veille au soir." },
+  p23: { ahead: "Cuire le pot-au-feu la veille : le gras fige au froid et se retire facilement." },
+  p24: { ahead: "Préparer le navarin la veille : il se dégraisse facilement et gagne en goût." },
+  p25: { ahead: "Le mafé peut se préparer la veille : la sauce épaissit et se parfume." },
+  p26: { ahead: "Mettre le poulet à mariner dans le vin la veille au soir (12 heures)." },
   d10: { waitTime: 30 }, d12: { waitTime: 60, ahead: "Préparer la pâte du far la veille au soir." },
   a01: { waitTime: 60 }, d01: { waitTime: 30 }, d02: { waitTime: 240 }, d08: { waitTime: 120 },
   d03: { waitTime: 360, ahead: "Monter le tiramisu la veille : il doit reposer au moins 6 heures." }
 };
 const NO_LEFTOVER = ["p09", "p16", "f01", "f02", "f03", "f04", "f05", "f06", "f08", "f10", "f11", "f12", "f13", "f14", "s09", "v08", "x01", "x02", "x06", "x07", "x13", "x15", "e06", "e07", "e14", "m07", "g03", "g04", "g05", "g09", "g10", "g13", "g14", "g15", "x18", "e21", "e22",
-  "e23", "m19", "x19", "f18", "x20", "x21"];
+  "e23", "m19", "x19", "f18", "x20", "x21", "x22", "s21"];
 
 /* ---------- VARIANTES ET SUBSTITUTIONS ----------
    Affichées sous les astuces dans la fiche recette. Une variante qui change un régime
@@ -3154,6 +3473,26 @@ const VARIANTS = {
   m21: ["Sans gluten : farine de pois chiches à la place de la farine de blé, sans pita.", "Au four : galettes posées sur une plaque huilée, 20 minutes à 210 °C en les retournant à mi-cuisson."],
   x20: ["Plus copieux : épinards tombés à l'ail sous le yaourt.", "Sans lactose : yaourt de soja nature et huile d'olive pimentée à la place du beurre."],
   x21: ["Avec de la feta émiettée, proche du queso fresco mexicain (la recette n'est alors plus sans lactose).", "Plus relevé : un piment jalapeño frais émincé dans la sauce."],
+  e26: ["Moitié bœuf, moitié porc haché, proche du ragù italien (la recette n'est alors plus sans porc ni halal).", "Avec un petit verre de vin rouge évaporé avant la tomate (elle n'est alors plus halal)."],
+  x22: ["Sans tomates cerises : tomates concassées en boîte et une pincée de sucre.", "Plus copieux : épinards frais ou pois chiches ajoutés 2 minutes avant la fin."],
+  p22: ["Avec de l'estragon à la place du persil, façon bistrot.", "Sans gluten : bouillon certifié sans gluten."],
+  f19: ["Au four : boulettes sur une plaque, 15 minutes à 200 °C, puis dans la sauce.", "Végétarien : boulettes de lentilles et de flocons d'avoine."],
+  e27: ["Courgettes ou poivrons farcis avec la même farce, 10 minutes de cuisson en plus.", "Végétarien : farce au riz, champignons et feta (la recette n'est alors plus sans lactose)."],
+  s21: ["Sans œuf cru : yaourt grec, moutarde, citron, anchois et parmesan.", "En wrap, pour un déjeuner à emporter : sauce à part jusqu'au dernier moment."],
+  e28: ["Au chèvre frais à la place de l'emmental.", "En hiver : oignons fondus et champignons à la place des tomates."],
+  e29: ["Au saumon fumé à la place du chèvre (la quiche n'est alors plus végétarienne).", "Sans pâte : l'appareil cuit seul dans un plat beurré, 30 minutes."],
+  e30: ["Avec des dés de jambon de dinde (le gratin n'est alors plus végétarien).", "Moitié chou-fleur, moitié brocoli."],
+  f20: ["Au potimarron, sans l'éplucher.", "Avec du bleu à la place de la mozzarella, plus corsé."],
+  v19: ["Avec des copeaux de parmesan au service (la soupe n'est alors plus vegan).", "Sans gluten : riz à la place des pâtes et bouillon certifié sans gluten."],
+  s22: ["Vegan : crème de coco à la place de la crème liquide.", "Avec de la courge butternut, à éplucher."],
+  p23: ["Avec du plat de côtes ou du jarret, moitié-moitié avec le paleron.", "Avec un os à moelle ajouté 20 minutes avant la fin, extrémités salées."],
+  p24: ["Sans gluten : fécule de maïs délayée en fin de cuisson à la place de la farine.", "Au printemps : carottes fanes, navets nouveaux et petits pois frais."],
+  f21: ["Sans porc : dés de dinde fumée, et bouillon de légumes à la place du vin.", "Végétarienne : champignons poêlés à la place des lardons."],
+  s23: ["Sans alcool : un trait de citron dans le bouillon à la place du vin.", "Plus gourmand : gorgonzola et noix à la place d'une partie du parmesan."],
+  s24: ["Au porc, version très courante aux Antilles (la recette n'est alors plus sans porc ni halal).", "Végétarien : pois chiches et aubergine à la place du poulet, 25 minutes de cuisson."],
+  e31: ["Sans porc : saucisses de volaille, sans les pocher.", "Végétarien : tofu fumé et haricots rouges doublés."],
+  p25: ["Au poulet : hauts de cuisse, 45 minutes de cuisson au total.", "Végétarien : sans viande, avec plus de légumes et des haricots rouges."],
+  p26: ["Sans porc : champignons doublés, une pincée de paprika fumé à la place des lardons.", "Au vin blanc, façon riesling, avec un peu de crème en fin de cuisson."],
   a08: ["Sans gluten : flocons d'avoine certifiés sans gluten ou un peu plus de noix à la place de la chapelure, servie avec des bâtonnets de légumes.", "Plus rapide : poivrons grillés en bocal, bien égouttés."],
   a09: ["Plus riche : beurre mou ou fromage frais à la place du fromage blanc.", "Sans lactose : avocat écrasé à la place du fromage blanc."],
   a10: ["Au saumon fumé ou au jambon de dinde en dés à la place des champignons.", "Sans gluten : mouillettes de légumes (asperges, bâtonnets de carotte)."],
@@ -3168,7 +3507,7 @@ const VARIANTS = {
    ou se congèlent sans perdre en qualité.                                          */
 const BATCH = ["p08", "p15", "f16", "v01", "v02", "v04", "v05", "v07", "v13", "v18", "s07", "m03", "e03", "e13", "g08", "g12",
   "p17", "p18", "s17", "m17", "m18", "a04", "b03", "b05", "d09",
-  "e25", "p21", "s20", "a08", "d12"];
+  "e25", "p21", "s20", "a08", "d12", "e26", "f19", "v19", "s22", "p23", "p24", "s24", "e31", "p25", "p26"];
 
 /* course : plat (par défaut), entree, dessert, petit-dejeuner.
    Seuls les plats entrent dans la génération du planning (déjeuner, dîner). */

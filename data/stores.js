@@ -34,7 +34,7 @@ const STORE_STOCK = {
       "Huile de sésame", "Moules", "Noix de Saint-Jacques", "Nouilles ramen", "Orzo", "Paleron de bœuf", "Panais", "Panko", "Pavé de thon",
       "Pecorino", "Petits oignons grelots", "Piment d'Espelette", "Pois gourmands", "Polenta", "Pousses de soja", "Ras el hanout",
       "Ravioles du Dauphiné", "Safran", "Sauce nuoc-mâm", "Suprême de volaille fermière", "Tofu ferme", "Tortilla de maïs",
-      "Vinaigre de riz", "Épaule de veau"
+      "Vinaigre de riz", "Épaule d'agneau", "Épaule de veau", "Épices à colombo"
     ]
   },
   lidl: {
@@ -49,7 +49,7 @@ const STORE_STOCK = {
       "Fond de volaille (déshydraté)", "Galettes de riz", "Garam masala", "Girolles", "Graines de coriandre", "Graines de cumin",
       "Graines de moutarde", "Grenade", "Haricots noirs (boîte)", "Huile de sésame", "Moules", "Nouilles ramen", "Orecchiette", "Orzo",
       "Paleron de bœuf", "Panko", "Pavé de thon", "Pecorino", "Petits oignons grelots", "Piment d'Espelette", "Pois gourmands", "Polenta",
-      "Ras el hanout", "Safran", "Sauce nuoc-mâm", "Suprême de volaille fermière", "Tortilla de maïs", "Vinaigre de riz", "Épaule de veau"
+      "Ras el hanout", "Safran", "Sauce nuoc-mâm", "Suprême de volaille fermière", "Tortilla de maïs", "Vinaigre de riz", "Épaule d'agneau", "Épaule de veau", "Épices à colombo"
     ]
   },
   carrefour: {
@@ -94,5 +94,5 @@ const SUBSTITUTES = {
   "Petits oignons grelots": "échalotes", "Piment d'Espelette": "paprika doux et une pointe de piment", "Pois gourmands": "haricots verts",
   "Ras el hanout": "cumin, coriandre moulue et cannelle", "Riz carnaroli": "riz arborio", "Safran": "curcuma, pour la couleur seulement",
   "Sauge": "thym", "Sumac": "zeste de citron", "Suprême de volaille fermière": "blanc de poulet", "Vinaigre de riz": "vinaigre de cidre",
-  "Épaule de veau": "sauté de dinde"
+  "Épaule d'agneau": "collier d'agneau", "Épaule de veau": "sauté de dinde", "Épices à colombo": "curry en poudre"
 };
