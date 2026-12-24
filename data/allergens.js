@@ -16,32 +16,32 @@ const ALLERGENS = [
     "Ditalini", "Farine T00", "Farine de blé", "Feuilles de brick", "Feuilles de lasagne", "Feuilles à gyoza", "Flocons d'avoine", "Fond de veau (déshydraté)",
     "Fond de volaille (déshydraté)", "Gnocchis", "Gochujang", "Levure chimique", "Linguine", "Macaroni", "Miso blanc", "Nouilles chinoises", "Nouilles ramen",
     "Orecchiette", "Orzo", "Pain complet", "Pain d'épices", "Pain de campagne", "Pain de mie", "Pain à burger", "Pain à hot-dog", "Panko", "Penne", "Pita",
-    "Pâte brisée", "Pâte feuilletée", "Pâte à pizza", "Ravioles du Dauphiné", "Sauce soja", "Semoule", "Spaghetti", "Tagliatelles", "Tortilla de blé", "Tortilla de maïs"] },
-  { id: "crustaces", label: "Crustacés", aliases: ["crustacé", "crevette", "gambas"], items: ["Crevettes décortiquées", "Gambas crues entières"] },
+    "Pâte brisée", "Pâte feuilletée", "Pâte à pizza", "Ravioles du Dauphiné", "Sauce soja", "Semoule", "Spaghetti", "Tagliatelles", "Tortilla de blé", "Tortilla de maïs", "Croûte de vol-au-vent", "Naan", "Sauce d'huître", "Sauce hoisin"] },
+  { id: "crustaces", label: "Crustacés", aliases: ["crustacé", "crevette", "gambas", "homard"], items: ["Crevettes décortiquées", "Gambas crues entières", "Homard"] },
   { id: "oeufs", label: "Œufs", aliases: ["œuf"], items: [
     "Biscuits cuillère", "Crozets", "Feuilles de lasagne", "Gnocchis", "Jaune d'œuf", "Mayonnaise", "Nouilles chinoises", "Nouilles ramen", "Pain d'épices",
-    "Pain à burger", "Ravioles du Dauphiné", "Tagliatelles", "Œuf"] },
+    "Pain à burger", "Ravioles du Dauphiné", "Tagliatelles", "Œuf", "Croûte de vol-au-vent"] },
   { id: "poissons", label: "Poissons", aliases: ["poisson"], items: [
     "Anchois à l'huile", "Dos de cabillaud", "Filet de bar", "Filet de colin", "Filet de dorade", "Filet de lotte", "Filet de rouget", "Filet de truite",
-    "Pavé de saumon", "Pavé de thon", "Sardines (boîte)", "Sauce nuoc-mâm", "Thon au naturel (boîte)"] },
+    "Pavé de saumon", "Pavé de thon", "Sardines (boîte)", "Sauce nuoc-mâm", "Thon au naturel (boîte)", "Filet de sole", "Maquereau", "Morue dessalée"] },
   { id: "arachides", label: "Arachides", aliases: ["arachide", "cacahuète", "cacahouète"], items: ["Beurre de cacahuète", "Cacahuètes"] },
   { id: "soja", label: "Soja", aliases: ["soja", "soya"], items: [
-    "Bouillon de légumes (cube)", "Bouillon de volaille (cube)", "Chocolat noir pâtissier", "Gochujang", "Miso blanc", "Sauce soja", "Tamari (sauce soja sans gluten)", "Tofu ferme"] },
+    "Bouillon de légumes (cube)", "Bouillon de volaille (cube)", "Chocolat noir pâtissier", "Gochujang", "Miso blanc", "Sauce soja", "Tamari (sauce soja sans gluten)", "Tofu ferme", "Sauce d'huître", "Sauce hoisin"] },
   { id: "lait", label: "Lait", aliases: ["lait", "lactose", "laitage", "produit laitier", "lait de vache", "protéine de lait"], items: [
     "Beurre", "Bouillon de volaille (cube)", "Cheddar", "Chocolat noir pâtissier", "Comté", "Crème fraîche épaisse", "Crème liquide 30 %", "Emmental râpé", "Feta",
     "Fromage blanc", "Fromage de chèvre", "Lait", "Mascarpone", "Mozzarella", "Pain de mie", "Pain à burger", "Paneer", "Parmesan", "Pecorino", "Pâte brisée",
-    "Pâte feuilletée", "Ravioles du Dauphiné", "Reblochon", "Ricotta", "Yaourt grec"] },
+    "Pâte feuilletée", "Ravioles du Dauphiné", "Reblochon", "Ricotta", "Yaourt grec", "Chorizo", "Croûte de vol-au-vent", "Gorgonzola", "Naan", "Tomme fraîche"] },
   { id: "fruits-a-coque", label: "Fruits à coque", aliases: ["fruit à coque", "noix", "fruit sec à coque"], items: ["Amandes", "Noisettes", "Noix", "Pistaches", "Poudre d'amande"] },
   { id: "celeri", label: "Céleri", aliases: ["céleri"], items: [
     "Bouillon de légumes (cube)", "Bouillon de volaille (cube)", "Curry en poudre", "Céleri branche", "Céleri-rave", "Fond de veau (déshydraté)",
     "Fond de volaille (déshydraté)", "Ketchup"] },
   { id: "moutarde", label: "Moutarde", aliases: ["moutarde"], items: ["Cornichons", "Curry en poudre", "Graines de moutarde", "Mayonnaise", "Moutarde", "Moutarde à l'ancienne", "Épices à colombo"] },
-  { id: "sesame", label: "Sésame", aliases: ["sésame", "tahin", "tahini"], items: ["Graines de sésame", "Huile de sésame", "Pain à burger", "Tahini"] },
+  { id: "sesame", label: "Sésame", aliases: ["sésame", "tahin", "tahini"], items: ["Graines de sésame", "Huile de sésame", "Pain à burger", "Tahini", "Sauce hoisin"] },
   { id: "sulfites", label: "Sulfites", aliases: ["sulfite", "anhydride sulfureux"], items: [
     "Abricots secs", "Citron confit", "Cornichons", "Crevettes décortiquées", "Gambas crues entières", "Gnocchis", "Moutarde", "Moutarde à l'ancienne", "Vin blanc", "Vin rouge",
-    "Vinaigre de cidre", "Vinaigre de vin blanc"] },
+    "Vinaigre de cidre", "Vinaigre de vin blanc", "Choucroute crue", "Cidre brut", "Homard", "Morue dessalée"] },
   { id: "lupin", label: "Lupin", aliases: ["lupin"], items: [] },
-  { id: "mollusques", label: "Mollusques", aliases: ["mollusque", "coquillage", "coquille saint-jacques", "coquilles saint-jacques"], items: ["Moules", "Noix de Saint-Jacques"] }
+  { id: "mollusques", label: "Mollusques", aliases: ["mollusque", "coquillage", "coquille saint-jacques", "coquilles saint-jacques"], items: ["Moules", "Noix de Saint-Jacques", "Sauce d'huître"] }
 ];
 
 const NO_ALLERGEN = [
@@ -60,24 +60,28 @@ const NO_ALLERGEN = [
   "Pois gourmands", "Poivre noir", "Poivron rouge", "Polenta", "Pomme", "Pomme de terre", "Pomme de terre grenaille", "Potimarron", "Pousses de soja", "Pruneaux", "Quinoa", "Radis",
   "Ras el hanout", "Riz arborio", "Riz basmati", "Riz carnaroli", "Riz complet", "Riz jasmin", "Riz rond", "Romarin", "Roquette", "Safran", "Salade verte",
   "Saucisse de Toulouse", "Saucisse de volaille", "Sauge", "Sirop d'érable", "Sucre", "Sumac", "Suprême de volaille fermière", "Thym", "Tomate", "Tomates cerises",
-  "Tomates concassées", "Vinaigre de riz", "Zeste d'orange", "Échalote", "Épaule d'agneau", "Épaule de veau", "Épinards frais"
+  "Tomates concassées", "Vinaigre de riz", "Zeste d'orange", "Échalote", "Épaule d'agneau", "Épaule de veau", "Épinards frais",
+  "Ananas", "Bavette de bœuf", "Côte de porc", "Pois cassés", "Escalope de veau", "Cuisse de lapin", "Petit salé", "Chou vert", "Jarret de veau",
+  "Jambon cru", "Échine de porc", "Haricots blancs secs", "Saucisse de Montbéliard", "Saucisse de Strasbourg", "Baies de genièvre", "Gigot d'agneau",
+  "Cuisse de canard", "Graisse de canard", "Filet mignon de porc", "Ris de veau", "Morilles séchées", "Poitrine de porc", "Graines de fenouil",
+  "Os de porc", "Feuille de nori", "Levure boulangère"
 ];
 
 const POULTRY = ["Blanc de poulet", "Bouillon de volaille (cube)", "Cuisse de poulet", "Fond de volaille (déshydraté)", "Haut de cuisse de poulet", "Haut de cuisse de poulet désossé", "Pilon de poulet", "Saucisse de volaille", "Suprême de volaille fermière"];
-const PORK = ["Jambon blanc", "Lardons", "Pancetta", "Saucisse de Toulouse"];
-const BEEF = ["Bœuf haché 15 % MG", "Bœuf à sauter", "Entrecôte", "Filet de bœuf", "Joue de bœuf", "Paleron de bœuf"];
+const PORK = ["Jambon blanc", "Lardons", "Pancetta", "Saucisse de Toulouse", "Chorizo", "Côte de porc", "Échine de porc", "Filet mignon de porc", "Jambon cru", "Os de porc", "Petit salé", "Poitrine de porc", "Saucisse de Montbéliard", "Saucisse de Strasbourg"];
+const BEEF = ["Bavette de bœuf", "Bœuf haché 15 % MG", "Bœuf à sauter", "Entrecôte", "Filet de bœuf", "Joue de bœuf", "Paleron de bœuf"];
 const TURKEY = ["Dinde hachée", "Dés de dinde fumée", "Escalope de dinde", "Jambon de dinde"];
 const FAMILIES = [
   { label: "Porc", aliases: ["porc", "cochon"], items: PORK },
   { label: "Bœuf", aliases: ["bœuf"], items: BEEF },
   { label: "Poulet", aliases: ["poulet"], items: POULTRY },
-  { label: "Volaille", aliases: ["volaille"], items: [...POULTRY, ...TURKEY, "Confit de canard", "Magret de canard"] },
-  { label: "Viande", aliases: ["viande"], items: [...POULTRY, ...TURKEY, ...PORK, ...BEEF, "Agneau haché", "Carré d'agneau", "Confit de canard", "Fond de veau (déshydraté)", "Magret de canard", "Épaule d'agneau", "Épaule de veau"] },
-  { label: "Viande rouge", aliases: ["viande rouge"], items: [...BEEF, "Agneau haché", "Carré d'agneau", "Confit de canard", "Magret de canard", "Épaule d'agneau"] },
-  { label: "Fruits de mer", aliases: ["fruit de mer"], items: ["Crevettes décortiquées", "Gambas crues entières", "Moules", "Noix de Saint-Jacques"] },
-  { label: "Fromage", aliases: ["fromage"], items: ["Cheddar", "Comté", "Emmental râpé", "Feta", "Fromage blanc", "Fromage de chèvre", "Mascarpone", "Mozzarella", "Paneer", "Parmesan", "Pecorino", "Ravioles du Dauphiné", "Reblochon", "Ricotta"] },
-  { label: "Champignons", aliases: ["champignon"], items: ["Champignons de Paris", "Cèpes séchés", "Girolles"] },
-  { label: "Alcool", aliases: ["alcool"], items: ["Bière brune", "Vin blanc", "Vin rouge"] },
+  { label: "Volaille", aliases: ["volaille"], items: [...POULTRY, ...TURKEY, "Confit de canard", "Cuisse de canard", "Graisse de canard", "Magret de canard"] },
+  { label: "Viande", aliases: ["viande"], items: [...POULTRY, ...TURKEY, ...PORK, ...BEEF, "Agneau haché", "Carré d'agneau", "Confit de canard", "Fond de veau (déshydraté)", "Magret de canard", "Épaule d'agneau", "Épaule de veau", "Cuisse de canard", "Cuisse de lapin", "Escalope de veau", "Gigot d'agneau", "Graisse de canard", "Jarret de veau", "Ris de veau"] },
+  { label: "Viande rouge", aliases: ["viande rouge"], items: [...BEEF, "Agneau haché", "Carré d'agneau", "Confit de canard", "Cuisse de canard", "Gigot d'agneau", "Magret de canard", "Épaule d'agneau"] },
+  { label: "Fruits de mer", aliases: ["fruit de mer"], items: ["Crevettes décortiquées", "Gambas crues entières", "Homard", "Moules", "Noix de Saint-Jacques"] },
+  { label: "Fromage", aliases: ["fromage"], items: ["Cheddar", "Comté", "Emmental râpé", "Feta", "Fromage blanc", "Fromage de chèvre", "Mascarpone", "Mozzarella", "Paneer", "Parmesan", "Pecorino", "Ravioles du Dauphiné", "Reblochon", "Ricotta", "Gorgonzola", "Tomme fraîche"] },
+  { label: "Champignons", aliases: ["champignon"], items: ["Champignons de Paris", "Cèpes séchés", "Girolles", "Morilles séchées"] },
+  { label: "Alcool", aliases: ["alcool"], items: ["Bière brune", "Cidre brut", "Vin blanc", "Vin rouge"] },
   { label: "Agrumes", aliases: ["agrume"], items: ["Citron", "Citron confit", "Citron vert", "Orange", "Zeste d'orange"] },
   { label: "Piment", aliases: ["piment", "épicé"], items: ["Gochujang", "Harissa", "Piment d'Espelette"] },
   { label: "Pâtes", aliases: ["pâtes alimentaires", "pasta"], items: ["Coquillettes", "Crozets", "Ditalini", "Feuilles de lasagne", "Linguine", "Macaroni", "Orecchiette", "Orzo", "Penne", "Ravioles du Dauphiné", "Spaghetti", "Tagliatelles"] }

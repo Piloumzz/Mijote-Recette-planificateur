@@ -22,11 +22,15 @@ const STORES = [
 const STORE_STOCK = {
   aldi: {
     rare: [
+      "Baies de genièvre", "Graines de fenouil", "Morilles séchées", "Os de porc", "Ris de veau", "Sauce hoisin", "Tomme fraîche",
       "Badiane", "Cerfeuil", "Citronnelle", "Crozets", "Cèpes séchés", "Ditalini", "Estragon", "Farine T00", "Farine de pois chiches",
       "Feuilles à gyoza", "Filet de lotte", "Filet de rouget", "Gochujang", "Joue de bœuf", "Miso blanc", "Mélasse de grenade",
       "Orecchiette", "Paneer", "Riz carnaroli", "Sauge", "Sumac", "Tahini", "Tamari (sauce soja sans gluten)"
     ],
     incertain: [
+      "Cuisse de canard", "Cuisse de lapin", "Croûte de vol-au-vent", "Escalope de veau", "Filet de sole", "Gigot d'agneau", "Graisse de canard",
+      "Haricots blancs secs", "Homard", "Jarret de veau", "Maquereau", "Morue dessalée", "Petit salé", "Pois cassés", "Feuille de nori", "Naan",
+      "Sauce d'huître",
       "Citron confit", "Confit de canard",
       "Agar-agar", "Agneau haché", "Aneth", "Betterave crue", "Bière brune", "Boulgour", "Carré d'agneau", "Dinde hachée", "Dés de dinde fumée",
       "Farine de sarrasin", "Fenouil", "Feuilles de brick", "Filet de bar", "Filet de bœuf", "Filet de dorade", "Filet de truite",
@@ -40,11 +44,15 @@ const STORE_STOCK = {
   },
   lidl: {
     rare: [
+      "Baies de genièvre", "Graines de fenouil", "Morilles séchées", "Os de porc", "Ris de veau", "Sauce hoisin", "Tomme fraîche",
       "Badiane", "Cerfeuil", "Citronnelle", "Crozets", "Ditalini", "Estragon", "Farine T00", "Farine de pois chiches", "Feuilles à gyoza",
       "Filet de lotte", "Filet de rouget", "Gochujang", "Joue de bœuf", "Miso blanc", "Mélasse de grenade", "Paneer", "Riz carnaroli",
       "Sauge", "Sumac", "Tamari (sauce soja sans gluten)"
     ],
     incertain: [
+      "Cuisse de canard", "Cuisse de lapin", "Croûte de vol-au-vent", "Escalope de veau", "Filet de sole", "Gigot d'agneau", "Graisse de canard",
+      "Haricots blancs secs", "Homard", "Jarret de veau", "Maquereau", "Morue dessalée", "Petit salé", "Pois cassés", "Feuille de nori", "Naan",
+      "Sauce d'huître",
       "Citron confit", "Confit de canard",
       "Agar-agar", "Agneau haché", "Aneth", "Bière brune", "Carré d'agneau", "Cèpes séchés", "Dinde hachée", "Dés de dinde fumée",
       "Farine de sarrasin", "Feuilles de brick", "Filet de bar", "Filet de bœuf", "Filet de dorade", "Fond de veau (déshydraté)",
@@ -57,6 +65,7 @@ const STORE_STOCK = {
   carrefour: {
     rare: ["Mélasse de grenade"],
     incertain: [
+      "Homard", "Morilles séchées", "Os de porc", "Ris de veau", "Sauce hoisin", "Tomme fraîche", "Cuisse de lapin",
       "Carré d'agneau", "Cerfeuil", "Citronnelle", "Dés de dinde fumée", "Farine de pois chiches", "Feuilles à gyoza", "Filet de lotte",
       "Filet de rouget", "Galettes de riz", "Girolles", "Gochujang", "Joue de bœuf", "Miso blanc", "Paneer", "Pavé de thon", "Petits oignons grelots",
       "Pois gourmands", "Riz carnaroli", "Sumac", "Suprême de volaille fermière"
@@ -65,6 +74,7 @@ const STORE_STOCK = {
   auchan: {
     rare: ["Mélasse de grenade"],
     incertain: [
+      "Homard", "Morilles séchées", "Os de porc", "Ris de veau", "Sauce hoisin", "Tomme fraîche", "Cuisse de lapin",
       "Carré d'agneau", "Cerfeuil", "Citronnelle", "Dés de dinde fumée", "Farine de pois chiches", "Feuilles à gyoza", "Filet de lotte",
       "Filet de rouget", "Galettes de riz", "Girolles", "Gochujang", "Joue de bœuf", "Miso blanc", "Paneer", "Pavé de thon", "Petits oignons grelots",
       "Pois gourmands", "Riz carnaroli", "Sumac", "Suprême de volaille fermière"
@@ -73,6 +83,8 @@ const STORE_STOCK = {
   intermarche: {
     rare: ["Feuilles à gyoza", "Gochujang", "Mélasse de grenade", "Paneer", "Sumac"],
     incertain: [
+      "Homard", "Morilles séchées", "Os de porc", "Ris de veau", "Sauce hoisin", "Tomme fraîche", "Cuisse de lapin", "Croûte de vol-au-vent",
+      "Filet de sole", "Graines de fenouil",
       "Badiane", "Carré d'agneau", "Cerfeuil", "Citronnelle", "Dinde hachée", "Ditalini", "Dés de dinde fumée", "Estragon", "Farine T00",
       "Farine de pois chiches", "Filet de bar", "Filet de lotte", "Filet de rouget", "Galettes de riz", "Girolles", "Joue de bœuf", "Miso blanc",
       "Orecchiette", "Paleron de bœuf", "Panko", "Pavé de thon", "Petits oignons grelots", "Pois gourmands", "Riz carnaroli", "Sauge",
@@ -82,6 +94,13 @@ const STORE_STOCK = {
 };
 
 const SUBSTITUTES = {
+  "Baies de genièvre": "une feuille de laurier en plus", "Croûte de vol-au-vent": "disques de pâte feuilletée dorés au four",
+  "Cuisse de lapin": "cuisse de poulet", "Escalope de veau": "escalope de dinde", "Filet de sole": "filet de limande",
+  "Gigot d'agneau": "épaule d'agneau", "Graines de fenouil": "graines d'anis", "Haricots blancs secs": "haricots blancs en conserve, sans trempage",
+  "Homard": "grosses gambas crues", "Jarret de veau": "épaule de veau", "Maquereau": "sardines fraîches", "Morilles séchées": "cèpes séchés",
+  "Morue dessalée": "dos de cabillaud salé 1 heure puis rincé", "Naan": "pita", "Os de porc": "pieds de porc, à demander au boucher",
+  "Petit salé": "palette de porc demi-sel", "Sauce d'huître": "sauce soja et une pincée de sucre",
+  "Sauce hoisin": "sauce soja épaissie avec un peu de sucre", "Tomme fraîche": "mozzarella et cantal jeune, moitié-moitié",
   "Agneau haché": "bœuf haché", "Aneth": "ciboulette", "Betterave crue": "betterave cuite sous vide", "Boulgour": "semoule",
   "Carré d'agneau": "côtelettes d'agneau", "Cerfeuil": "persil plat", "Citronnelle": "zeste de citron vert", "Crozets": "coquillettes",
   "Cèpes séchés": "champignons de Paris", "Dinde hachée": "escalope de dinde hachée au couteau", "Ditalini": "coquillettes",

@@ -139,6 +139,11 @@ const RULES = {
   "Tofu ferme|g": { off: ["plain-tofu"], re: /tofu/, raw: true, not: /fume|soyeux/, names: ["tofu natural"] },
   "Yaourt grec|g": { off: ["greek-style-yogurts-plain"], re: /grec/, raw: true, names: ["yaourt a la grecque"] },
   /* motifs seulement */
+  "Gorgonzola|g": { re: /^gorgonzola/, not: /gnocchi|noix/ },
+  "Pois cassés|g": { re: /^pois casses/, minQ: 400 },
+  "Chorizo|g": { re: /^chorizo/, not: /volaille|dinde|poulet/ },
+  "Cidre brut|ml": { re: /cidre.*brut/, not: /vinaigre/, minQ: 700 },
+  "Graisse de canard|g": { re: /^graisse de canard/ },
   "Boulgour|g": { off: ["bulgur"], re: /boulgour/, not: /quinoa|comte|legume/ },
   "Chapelure|g": { re: /^chapelure/ },
   "Chocolat noir pâtissier|g": { off: ["dark-chocolate-bars-for-cooking"], re: /noir|dessert|patiss|corse/, raw: true, not: /lait|blanc|pepite/, minQ: 150 },
