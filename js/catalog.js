@@ -10,9 +10,10 @@ function catalogFilter() {
       if (!isMain(r) || !eligible(r, { ...cfg, styles: cfg.styles.concat("gastronomique") })) return false;
       if (sl.feeds !== undefined && !r.leftover) return false;
     } else if (c.compatible && !eligible(r, { ...cfg, styles: cfg.styles.concat("gastronomique") })) return false;
-    if (q && !norm(r.name + " " + r.ingredients.map(g => g.item).join(" ") + " " + (r.skills || []).join(" ")).includes(q)) return false;
+    if (q && !norm(r.name + " " + r.ingredients.map(g => g.item).join(" ") + " " + (r.skills || []).join(" ") + " " + (r.country || "") + " " + (isMain(r) ? REGION_LABEL[r.region] : "")).includes(q)) return false;
     if (c.course.length && !c.course.includes(r.course)) return false;
     if (c.styles.length && !c.styles.some(s => matchesStyle(r, s))) return false;
+    if (c.region.length && !(isMain(r) && c.region.includes(r.region))) return false;
     if (c.diff.length && !c.diff.includes(r.difficulty)) return false;
     if (c.time === "20" && totalTime(r) > 20) return false;
     if (c.time === "45" && totalTime(r) > 45) return false;
@@ -28,7 +29,7 @@ function catCard(r) {
   return `<li class="rcard${inPlan ? " is-used" : ""}" style="--c:${STYLE_COLOR[r.category]}">
     <button type="button" class="rcard-open" data-recipe="${r.id}" aria-haspopup="dialog">
       <span class="meal-art" aria-hidden="true">${artFor(r)}</span>
-      <span class="meal-body"><span class="meal-kicker"><span class="cat"><i></i>${esc(isMain(r) ? STYLE_LABEL[r.category] : COURSE_LABEL[r.course])}</span>${h && h.n ? `<span class="cooked">${ICON.done.replace('width="20" height="20"', 'width="13" height="13"')} cuisiné${h.rating ? " · " + "★".repeat(h.rating) : ""}</span>` : ""}${inPlan ? `<span class="x2">déjà au planning</span>` : ""}</span>
+      <span class="meal-body"><span class="meal-kicker"><span class="cat"><i></i>${esc(isMain(r) ? STYLE_LABEL[r.category] : COURSE_LABEL[r.course])}${r.country ? " · " + esc(r.country) : ""}</span>${h && h.n ? `<span class="cooked">${ICON.done.replace('width="20" height="20"', 'width="13" height="13"')} cuisiné${h.rating ? " · " + "★".repeat(h.rating) : ""}</span>` : ""}${inPlan ? `<span class="x2">déjà au planning</span>` : ""}</span>
         <span class="meal-name">${esc(r.name)}</span>
         <span class="meal-meta"><span class="pill">${ICON.clock}${fmtDur(totalTime(r))}</span><span class="pill">${eur(r.costPerPerson)} / pers.</span>${diffPill(r.difficulty)}</span></span>
     </button>${favBtn(r.id, " fav-float")}</li>`;
@@ -45,6 +46,7 @@ function renderCatalog({ intro = false } = {}) {
       <div class="filters card">
         ${pk === null ? `<div class="frow"><span class="flabel">Type</span><div class="fchips">${chips(COURSES, "course", x => x.id, x => x.label)}</div></div>` : ""}
         <div class="frow"><span class="flabel">Styles</span><div class="fchips">${chips(STYLES, "styles", s => s.id, s => s.label)}</div></div>
+        <div class="frow"><span class="flabel">Cuisine</span><div class="fchips">${chips(REGION_LIST, "region", x => x.id, x => x.label)}</div></div>
         <div class="frow"><span class="flabel">Difficulté</span><div class="fchips">${chips([1, 2, 3], "diff", d => d, d => DIFF_LABEL[d])}
           <span class="fsep"></span>${[["all", "Tous les temps"], ["45", "45 min max"], ["20", "20 min max"]].map(([v, l]) => `<button type="button" class="chip chip-sm${c.time === v ? " is-active" : ""}" data-ctime="${v}" aria-pressed="${c.time === v}">${l}</button>`).join("")}</div></div>
         <div class="frow"><span class="flabel">Affiner</span><div class="fchips">

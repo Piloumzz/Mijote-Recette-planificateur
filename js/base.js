@@ -98,7 +98,7 @@ const EQUIP_ICON = {
   mixeur: svg('<path d="M7 3h10l-1.5 11h-7Z"/><path d="M8.5 14h7l1 7h-9Z"/><path d="M12 17.5v.01"/>', 22),
   vapeur: svg('<path d="M4 13h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M3 13h18"/><path d="M9 4c-1 1.2 1 2.3 0 3.5M12 4c-1 1.2 1 2.3 0 3.5M15 4c-1 1.2 1 2.3 0 3.5"/>', 22)
 };
-const STYLE_COLOR = { proteine: "#E5533D", fastfood: "#E89B12", sain: "#2F9A63", vegan: "#6FAE2E", mediterraneen: "#2C7BC0", express: "#8A5CF0", economique: "#109C97", gastronomique: "#9B2C4F" };
+const STYLE_COLOR = { proteine: "#E5533D", fastfood: "#E89B12", sain: "#2F9A63", vegan: "#6FAE2E", mediterraneen: "#2C7BC0", monde: "#C06A1B", express: "#8A5CF0", economique: "#109C97", gastronomique: "#9B2C4F" };
 const AISLE_COLOR = { [ELSEWHERE]: "#D9921A", "Fruits & Légumes": "#2F9A63", "Boucherie / Poissonnerie": "#E5533D", "Épicerie": "#E89B12", "Produits frais": "#2C7BC0", "Placard": "#8A8F98" };
 const DIFF_LABEL = ["", "Facile", "Intermédiaire", "Avancé"];
 const diffPill = d => `<span class="pill diff" data-d="${d}" title="Difficulté"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${DIFF_LABEL[d]}</span>`;

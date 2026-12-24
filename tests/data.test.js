@@ -49,7 +49,7 @@ test("le moteur signale un prix manquant au lieu de compter 0 € en silence", (
   vm.runInContext(fs.readFileSync(path.join(ROOT, "data/catalog.js"), "utf8"), ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, "data/recipes.js"), "utf8"), ctx);
   vm.runInContext(`RECIPES[0].ingredients.push({ item: "Ingrédient fantôme", baseQty: 10, unit: "g" });`, ctx);
-  for (const f of ["data/allergens.js", "data/stores.js", "data/store-prices.js", "js/engine.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx);
+  for (const f of ["data/allergens.js", "data/origins.js", "data/stores.js", "data/store-prices.js", "js/engine.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx);
   assert.equal(vm.runInContext("MISSING_PRICES.length", ctx), 1);
   assert.match(warnings.join("\n"), /Ingrédient fantôme/);
 });
@@ -105,7 +105,11 @@ const IMAGES_PENDING = ["e23", "e24", "f17", "m19", "x19", "e25", "s18", "s19", 
   "e37", "e38", "v20", "p31", "p32", "s30", "p33", "p34", "p35", "e39", "e40", "e41", "e42", "m24", "s31", "m25",
   "m26", "m27", "m28", "m29", "m30", "p36", "p37", "p38", "f26", "e43", "p39", "f27", "f28", "f29", "g19", "p40",
   "p41", "g20", "g21", "g22", "g23", "g24", "g25", "g26", "g27", "g28", "g29", "g30", "g31", "g32", "g33", "g34",
-  "m31", "s32", "f30", "f31", "f32", "e44"];
+  "m31", "s32", "f30", "f31", "f32", "e44",
+  "w01", "w02", "w03", "w04", "w05", "w06", "w07", "w08", "w09", "w10", "w11", "w12", "w13", "w14", "w15", "w16",
+  "w17", "w18", "w19", "w20", "w21", "w22", "w23", "w24", "w25", "w26", "w27", "w28", "w29", "w30", "w31", "w32",
+  "w33", "w34", "w35", "w36", "w37", "w38", "w39", "w40", "w41", "w42", "w43", "w44", "w45", "w46", "w47", "w48",
+  "w49", "w50", "w51", "w52", "w53", "w54", "w55", "w56"];
 
 test("chaque recette a ses deux images (hors liste d'attente explicite)", () => {
   const has = (id, size) => fs.existsSync(path.join(ROOT, "img", size, id + ".webp"));
@@ -190,4 +194,13 @@ test("allergènes : cohérents avec les règles des régimes", () => {
   const pairs = { "sans-gluten": "gluten", "sans-lactose": "lait" }, errors = [];
   for (const [diet, id] of Object.entries(pairs)) for (const i of E.INGREDIENTS) if (DIET_RULES[diet](i) && !of(id).has(i)) errors.push(`${i} : interdit en ${diet}, absent de l'allergène ${id}`);
   assert.deepEqual(errors, []);
+});
+
+test("origines : chaque plat classé une seule fois, identifiants existants, monde bien couvert", () => {
+  const listed = [...E.REGIONS].flatMap(g => Object.values(g.countries).flatMap(s => s.split(" ")));
+  assert.equal(new Set(listed).size, listed.length, "plat classé dans deux pays");
+  for (const id of listed) assert.ok(ids.includes(id), `origine : ${id} n'existe pas`);
+  for (const r of E.RECIPES.filter(x => x.category === "monde")) assert.ok(r.country, `${r.id} : catégorie monde sans pays`);
+  for (const r of E.RECIPES.filter(x => x.course === "plat")) assert.equal(E.matchesStyle(r, "monde"), r.region !== E.HOME_REGION.id, r.id);
+  for (const g of E.REGIONS) assert.ok(E.RECIPES.filter(r => r.region === g.id).length >= 5, `${g.label} : trop peu de plats`);
 });

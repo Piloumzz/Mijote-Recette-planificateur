@@ -6,7 +6,7 @@ const defaultCfg = () => ({ days: { 0: "dinner", 1: "dinner", 2: "dinner", 3: "d
 const state = {
   tab: "plan", view: "wizard", step: 0, cfg: defaultCfg(), plan: null,
   checked: new Set(), pantry: new Set(), favorites: new Set(), history: {}, storeFixes: sanitizeFixes(),
-  catalog: { q: "", course: [], styles: [], diff: [], time: "all", fav: false, compatible: false, season: false, batch: false },
+  catalog: { q: "", course: [], styles: [], region: [], diff: [], time: "all", fav: false, compatible: false, season: false, batch: false },
   picker: null, busy: false, shop: null
 };
 const snapshot = () => ({

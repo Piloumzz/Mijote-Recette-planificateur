@@ -47,7 +47,7 @@ view.addEventListener("click", e => {
   }
   if (d.ctime) { state.catalog.time = d.ctime; $$("[data-ctime]").forEach(b => { b.classList.toggle("is-active", b === t); b.setAttribute("aria-pressed", b === t); }); return fillCatalog(); }
   if (d.ctoggle) { const k = d.ctoggle; state.catalog[k] = !state.catalog[k]; t.classList.toggle("is-active", state.catalog[k]); t.setAttribute("aria-pressed", state.catalog[k]); return fillCatalog(); }
-  if (d.action === "reset-filters") { state.catalog = { q: "", course: [], styles: [], diff: [], time: "all", fav: false, compatible: false, season: false, batch: false }; return renderCatalog(); }
+  if (d.action === "reset-filters") { state.catalog = { q: "", course: [], styles: [], region: [], diff: [], time: "all", fav: false, compatible: false, season: false, batch: false }; return renderCatalog(); }
   if (d.action === "export-data") return exportData();
   if (d.action === "reset-history") {
     if (confirm("Effacer toute la progression (recettes cuisinées et notes) ? Cette action est définitive.")) { state.history = {}; persist(); renderProgress(); toast("Progression effacée"); }
