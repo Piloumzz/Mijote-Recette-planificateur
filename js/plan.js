@@ -82,6 +82,11 @@ function renderPlan({ intro = false, prev = null } = {}) {
           <button type="button" id="btn-edit" class="btn btn-ghost">${ICON.sliders}<span>Modifier mes choix</span></button>
         </div>
       </header>
+      <section class="plan-store card" aria-labelledby="plan-store-h">
+        <h2 id="plan-store-h">Où faites-vous vos courses ?</h2>
+        ${storeSeg("plan-store")}
+        <p class="small muted">${esc(storeNote())}</p>
+      </section>
       <section class="stats" aria-label="Résumé du budget et de la nutrition">
         <div class="stat stat-cost" id="stat-cost">
           <div class="stat-row"><p class="eyebrow">Coût estimé${isRealStore() ? " · " + esc(STORE_LABEL[cfg.store]) : ""}</p><span class="level" id="s-level"></span></div>

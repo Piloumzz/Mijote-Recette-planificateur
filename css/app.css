@@ -521,6 +521,8 @@ input:focus-visible + .tick{outline:2.5px solid var(--accent);outline-offset:3px
 .ex-chips svg{width:13px;height:13px}
 .prefs{margin-top:26px}
 .prefs>.eyebrow{margin-bottom:8px}
+.plan-store{margin-top:18px;padding:16px 18px;border-radius:var(--r-lg)}
+.plan-store h2{font-size:1.25rem;margin-bottom:10px}
 .stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px;margin-bottom:10px}
 .stores label{cursor:pointer}
 .stores label span{display:grid;place-items:center;min-height:44px;padding:0 6px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.86rem;font-weight:700;color:var(--ink-2);transition:background-color .25s,color .25s,border-color .25s}
