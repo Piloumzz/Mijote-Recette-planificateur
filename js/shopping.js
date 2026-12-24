@@ -61,7 +61,7 @@ function shopBody() {
       <button type="button" class="x-btn" data-close aria-label="Fermer la liste de courses">${CLOSE}</button>
     </header>
     <section class="shop-store" aria-label="Magasin et total">
-      ${storeSeg("shop-store")}
+      ${storeSeg()}
       <p class="shop-total" role="status"><span>Total estimé${real ? " chez " + esc(STORE_LABEL[state.cfg.store]) : ""}</span><b>${eur(Math.round(planCost(state.plan, P) * 100) / 100)}</b></p>
       <p class="small muted">${real ? `${sum ? Math.round(sure / sum * 100) : 0} % du montant hors placard vient de prix relevés ou saisis par vous, le reste est estimé. Touchez un prix pour le corriger. ` : ""}Calculé sur les quantités utilisées, placard compris : le ticket de caisse sera plus élevé, car les paquets s'achètent entiers.</p>
     </section>

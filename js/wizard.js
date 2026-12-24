@@ -274,8 +274,18 @@ function stepEquip() {
 
 /* ----- choix de l'enseigne (étape budget et liste de courses) ----- */
 const isRealStore = () => STORE_IDS.includes(state.cfg.store);
-const storeSeg = name => `<div class="stores" role="radiogroup" aria-label="Magasin où vous faites vos courses">
-        ${STORES.map(x => `<label><input type="radio" class="vh" name="${name}" value="${x.id}" data-store ${state.cfg.store === x.id ? "checked" : ""}><span>${esc(x.label)}</span></label>`).join("")}</div>`;
+/* De vrais boutons, pas des cases radio masquées : même comportement au doigt dans tous les navigateurs. */
+const storeSeg = () => `<div class="stores" role="group" aria-label="Magasin où vous faites vos courses">${STORES.map(x => `<button type="button" class="store-btn" data-store="${x.id}" aria-pressed="${state.cfg.store === x.id}">${esc(x.label)}</button>`).join("")}</div>`;
+/* Ce que le magasin choisi change pour ce planning : total et articles à trouver ailleurs. */
+function storeResult() {
+  const label = STORE_LABEL[state.cfg.store], total = eur(Math.round(planCost(state.plan, state.cfg.people) * 100) / 100);
+  if (!isRealStore()) return `<p class="store-result"><strong>Prix moyens : ${total}</strong> pour la semaine. Choisissez votre magasin pour utiliser ses prix.</p>`;
+  const groups = buildShopping(state.plan, state.cfg.people, { store: state.cfg.store, fixes: state.storeFixes, exclude: state.cfg.exclude });
+  const items = groups.filter(g => g.aisle !== "Placard").flatMap(g => g.items), known = items.filter(i => i.src !== "estime").length;
+  const check = items.filter(i => i.stock !== "courant").map(i => i.name);
+  return `<p class="store-result"><strong>${esc(label)} : ${total}</strong> pour la semaine. ${known} ${plur(known, "article a un prix", "articles ont un prix")} ${esc(label)} sur ${items.length}, les autres sont au prix moyen.</p>
+    <p class="small muted">${check.length ? `À vérifier ou à acheter ailleurs : ${esc(check.join(", "))}.` : "Tous les articles sont habituellement en rayon."} Vos repas ne changent pas.</p>`;
+}
 function storeNote() {
   if (!isRealStore()) return "Prix moyens en grande surface. Choisissez une enseigne pour utiliser ses prix, dans le budget comme dans la liste de courses.";
   const n = Object.keys(STORE_PRICES[state.cfg.store]).length, all = Object.keys(PRICES).length, mine = Object.values(state.storeFixes[state.cfg.store]).filter(f => !f.out).length;
@@ -312,7 +322,7 @@ function stepBudget() {
     </div>
     <div class="prefs">
       <p class="eyebrow">Magasin</p>
-      ${storeSeg("store")}
+      ${storeSeg()}
       <p class="opt-desc" id="store-desc">${esc(storeNote())}</p>
     </div>
     <div class="prefs">
