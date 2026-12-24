@@ -138,6 +138,10 @@ view.addEventListener("change", e => {
   if (t.id === "sw-season") { state.cfg.seasonal = t.checked; return updateStepValues(); }
   if (d.store !== undefined) {
     setStore(t.value);
+    if ($("#plan")) {
+      refreshPlanPrices();
+      return $(`#plan [data-store][value="${state.cfg.store}"]`).focus({ preventScroll: true });
+    }
     $("#store-desc").textContent = storeNote();
     syncBudget();
     return updateStepValues();

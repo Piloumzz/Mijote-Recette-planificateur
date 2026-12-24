@@ -43,7 +43,7 @@ Le coût de chaque recette est calculé à partir de `PRICES` : modifier un prix
 
 ## Choisir son magasin
 
-À l'étape budget ou dans la liste de courses : « Moyenne » (par défaut), Aldi, Lidl, Carrefour, Auchan ou Intermarché. Le choix change le coût des recettes, donc le budget du planning. Changer de magasin ne modifie pas un planning existant.
+En haut du planning, à l'étape budget ou dans la liste de courses : « Moyenne » (par défaut), Aldi, Lidl, Carrefour, Auchan ou Intermarché. Le choix change le coût des recettes, donc le budget du planning. Changer de magasin ne modifie pas un planning existant.
 
 Chaque prix de la liste indique son origine, par ordre de priorité :
 
