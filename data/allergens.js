@@ -35,7 +35,7 @@ const ALLERGENS = [
   { id: "celeri", label: "Céleri", aliases: ["céleri"], items: [
     "Bouillon de légumes (cube)", "Bouillon de volaille (cube)", "Curry en poudre", "Céleri branche", "Céleri-rave", "Fond de veau (déshydraté)",
     "Fond de volaille (déshydraté)", "Ketchup"] },
-  { id: "moutarde", label: "Moutarde", aliases: ["moutarde"], items: ["Cornichons", "Curry en poudre", "Graines de moutarde", "Mayonnaise", "Moutarde", "Moutarde à l'ancienne"] },
+  { id: "moutarde", label: "Moutarde", aliases: ["moutarde"], items: ["Cornichons", "Curry en poudre", "Graines de moutarde", "Mayonnaise", "Moutarde", "Moutarde à l'ancienne", "Épices à colombo"] },
   { id: "sesame", label: "Sésame", aliases: ["sésame", "tahin", "tahini"], items: ["Graines de sésame", "Huile de sésame", "Pain à burger", "Tahini"] },
   { id: "sulfites", label: "Sulfites", aliases: ["sulfite", "anhydride sulfureux"], items: [
     "Abricots secs", "Cornichons", "Crevettes décortiquées", "Gambas crues entières", "Gnocchis", "Moutarde", "Moutarde à l'ancienne", "Vin blanc", "Vin rouge",
@@ -47,7 +47,7 @@ const ALLERGENS = [
 const NO_ALLERGEN = [
   "Agar-agar", "Agneau haché", "Ail", "Ail en poudre", "Aneth", "Asperges vertes", "Aubergine", "Avocat", "Badiane", "Banane", "Basilic frais", "Betterave crue",
   "Blanc de poulet", "Brocoli", "Bœuf haché 15 % MG", "Bœuf à sauter", "Cacao en poudre", "Café soluble", "Cannelle", "Carotte", "Carré d'agneau", "Cerfeuil", "Cerises",
-  "Champignons de Paris", "Chou blanc", "Chou rouge", "Chou-fleur", "Ciboulette", "Citron", "Citron vert", "Citronnelle", "Clou de girofle", "Concentré de tomate",
+  "Champignons de Paris", "Châtaignes cuites", "Chou blanc", "Chou rouge", "Chou-fleur", "Ciboulette", "Citron", "Citron vert", "Citronnelle", "Clou de girofle", "Concentré de tomate",
   "Concombre", "Coriandre fraîche", "Coriandre moulue", "Courge butternut", "Courgette", "Cuisse de poulet", "Cumin moulu", "Curcuma", "Câpres", "Cèpes séchés",
   "Dinde hachée", "Dés de dinde fumée", "Endive", "Entrecôte", "Escalope de dinde", "Estragon", "Farine de pois chiches", "Farine de sarrasin", "Fenouil",
   "Filet de bœuf", "Fruits rouges surgelés", "Fécule de maïs", "Galettes de riz", "Garam masala", "Gingembre frais", "Girolles", "Gousse de vanille",
@@ -57,10 +57,10 @@ const NO_ALLERGEN = [
   "Maïs (boîte)", "Menthe fraîche", "Miel", "Muscade", "Mélasse de grenade", "Navet", "Nouilles de riz", "Oignon", "Oignon rouge", "Oignon vert", "Olives noires",
   "Olives vertes", "Orange", "Origan", "Paleron de bœuf", "Panais", "Pancetta", "Paprika doux", "Paprika fumé", "Patate douce", "Persil plat", "Petits oignons grelots",
   "Petits pois (boîte)", "Petits pois surgelés", "Pignons de pin", "Pilon de poulet", "Piment d'Espelette", "Poire", "Poireau", "Pois chiches (boîte)",
-  "Pois gourmands", "Poivre noir", "Poivron rouge", "Polenta", "Pomme", "Pomme de terre", "Pomme de terre grenaille", "Pousses de soja", "Pruneaux", "Quinoa", "Radis",
+  "Pois gourmands", "Poivre noir", "Poivron rouge", "Polenta", "Pomme", "Pomme de terre", "Pomme de terre grenaille", "Potimarron", "Pousses de soja", "Pruneaux", "Quinoa", "Radis",
   "Ras el hanout", "Riz arborio", "Riz basmati", "Riz carnaroli", "Riz complet", "Riz jasmin", "Riz rond", "Romarin", "Roquette", "Safran", "Salade verte",
   "Saucisse de Toulouse", "Saucisse de volaille", "Sauge", "Sirop d'érable", "Sucre", "Sumac", "Suprême de volaille fermière", "Thym", "Tomate", "Tomates cerises",
-  "Tomates concassées", "Vinaigre de riz", "Zeste d'orange", "Échalote", "Épaule de veau", "Épinards frais"
+  "Tomates concassées", "Vinaigre de riz", "Zeste d'orange", "Échalote", "Épaule d'agneau", "Épaule de veau", "Épinards frais"
 ];
 
 const POULTRY = ["Blanc de poulet", "Bouillon de volaille (cube)", "Cuisse de poulet", "Fond de volaille (déshydraté)", "Haut de cuisse de poulet", "Haut de cuisse de poulet désossé", "Pilon de poulet", "Saucisse de volaille", "Suprême de volaille fermière"];
@@ -72,8 +72,8 @@ const FAMILIES = [
   { label: "Bœuf", aliases: ["bœuf"], items: BEEF },
   { label: "Poulet", aliases: ["poulet"], items: POULTRY },
   { label: "Volaille", aliases: ["volaille"], items: [...POULTRY, ...TURKEY, "Magret de canard"] },
-  { label: "Viande", aliases: ["viande"], items: [...POULTRY, ...TURKEY, ...PORK, ...BEEF, "Agneau haché", "Carré d'agneau", "Fond de veau (déshydraté)", "Magret de canard", "Épaule de veau"] },
-  { label: "Viande rouge", aliases: ["viande rouge"], items: [...BEEF, "Agneau haché", "Carré d'agneau", "Magret de canard"] },
+  { label: "Viande", aliases: ["viande"], items: [...POULTRY, ...TURKEY, ...PORK, ...BEEF, "Agneau haché", "Carré d'agneau", "Fond de veau (déshydraté)", "Magret de canard", "Épaule d'agneau", "Épaule de veau"] },
+  { label: "Viande rouge", aliases: ["viande rouge"], items: [...BEEF, "Agneau haché", "Carré d'agneau", "Magret de canard", "Épaule d'agneau"] },
   { label: "Fruits de mer", aliases: ["fruit de mer"], items: ["Crevettes décortiquées", "Gambas crues entières", "Moules", "Noix de Saint-Jacques"] },
   { label: "Fromage", aliases: ["fromage"], items: ["Cheddar", "Comté", "Emmental râpé", "Feta", "Fromage blanc", "Fromage de chèvre", "Mascarpone", "Mozzarella", "Paneer", "Parmesan", "Pecorino", "Ravioles du Dauphiné", "Reblochon", "Ricotta"] },
   { label: "Champignons", aliases: ["champignon"], items: ["Champignons de Paris", "Cèpes séchés", "Girolles"] },

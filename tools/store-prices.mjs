@@ -59,6 +59,8 @@ const RULES = {
   "Citron|pièce": { cat: ["lemons"], w: 120 },
   "Concombre|g": { cat: ["cucumbers"], u: 400 },
   "Courge butternut|g": { cat: ["butternut-squashes"] },
+  "Potimarron|g": { cat: ["red-kuri-squash"] },
+  "Châtaignes cuites|g": { names: ["chataignes entieres pelees au feu"], re: /^chataignes|^marrons (entiers|cuits)/, not: /creme|puree|glace/ },
   "Courgette|g": { cat: ["zucchini"] },
   "Endive|g": { cat: ["endives", "belgian-endives"], names: ["endives"] },
   "Fenouil|g": { cat: ["fennel-bulbs"] },

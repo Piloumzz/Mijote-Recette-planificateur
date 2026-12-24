@@ -7,7 +7,7 @@
    Format : "ingrédient|unité": [prix médian, nombre de relevés, dernier relevé, poids moyen utilisé (g)]
             g -> €/kg, ml -> €/L, autres unités -> € l'unité, comme PRICES dans data/catalog.js.
             Le poids moyen n'est présent que si le prix a été converti (kilo <-> pièce).
-   Relevés retenus : depuis 2025-01-01, extraction du 2026-12-23.
+   Relevés retenus : depuis 2025-01-01, extraction du 2026-12-24.
    ============================================================ */
 const STORE_PRICES = {
   aldi: {
@@ -15,6 +15,7 @@ const STORE_PRICES = {
     "Carotte|g": [1.59, 2, "2026-09"],
     "Citron vert|pièce": [0.286, 2, "2026-09", 80],
     "Citron|pièce": [0.59, 1, "2026-09"],
+    "Châtaignes cuites|g": [11.88, 1, "2026-10"],
     "Mangue|pièce": [0.98, 1, "2026-05"],
     "Oignon|pièce": [0.22, 1, "2026-10", 110],
     "Patate douce|g": [2.79, 1, "2025-10"],
@@ -66,6 +67,7 @@ const STORE_PRICES = {
     "Citron|pièce": [0.294, 11, "2026-11", 120],
     "Concombre|g": [3.1, 20, "2026-10", 400],
     "Courge butternut|g": [1.65, 3, "2025-11"],
+    "Potimarron|g": [1.99, 9, "2026-11"],
     "Courgette|g": [1.84, 14, "2026-11"],
     "Endive|g": [2.98, 1, "2025-11"],
     "Fenouil|g": [2.29, 2, "2025-10"],
@@ -161,6 +163,7 @@ const STORE_PRICES = {
     "Citron vert|pièce": [0.59, 7, "2026-06"],
     "Citron|pièce": [0.79, 12, "2026-08", 120],
     "Concombre|g": [2.98, 19, "2026-10", 400],
+    "Châtaignes cuites|g": [13.12, 2, "2026-12"],
     "Courgette|g": [2.19, 13, "2026-11"],
     "Endive|g": [2.89, 4, "2026-11"],
     "Fenouil|g": [3.99, 5, "2026-07"],
@@ -290,6 +293,7 @@ const STORE_PRICES = {
     "Citron|pièce": [0.581, 4, "2026-05", 120],
     "Concombre|g": [3.23, 1, "2026-05", 400],
     "Courge butternut|g": [2.69, 1, "2025-01"],
+    "Châtaignes cuites|g": [12.88, 3, "2025-12"],
     "Courgette|g": [1.99, 1, "2026-11"],
     "Mangue|pièce": [0.95, 1, "2025-02"],
     "Navet|g": [3.04, 2, "2025-01"],

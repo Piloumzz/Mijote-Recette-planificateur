@@ -98,7 +98,8 @@ test("PACKS et SEASONS ne référencent que des ingrédients utilisés", () => {
    Sans image, l'émoji sert de repli : le site fonctionne. Retirer chaque id de la liste une fois
    ses images ajoutées ; le test échoue si un id listé a déjà ses images, pour que la liste ne traîne pas. */
 const IMAGES_PENDING = ["e23", "e24", "f17", "m19", "x19", "e25", "s18", "s19", "p19", "p20", "p21", "f18",
-  "s20", "m20", "m21", "x20", "x21", "a08", "a09", "a10", "b06", "d10", "d11", "d12"];
+  "s20", "m20", "m21", "x20", "x21", "a08", "a09", "a10", "b06", "d10", "d11", "d12",
+  "e26", "e27", "e28", "e29", "e30", "e31", "f19", "f20", "f21", "x22", "p22", "p23", "p24", "p25", "p26", "s21", "s22", "s23", "s24", "v19"];
 
 test("chaque recette a ses deux images (hors liste d'attente explicite)", () => {
   const has = (id, size) => fs.existsSync(path.join(ROOT, "img", size, id + ".webp"));
