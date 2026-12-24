@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: 22
       - name: Syntaxe JavaScript
-        run: for f in theme.js app.js engine.js sw.js data/*.js tools/*.mjs tests/*.js; do node --check "$f" || exit 1; done
+        run: for f in theme.js sw.js js/*.js data/*.js tools/*.mjs tests/*.js; do node --check "$f" || exit 1; done
       - name: Tests (moteur, données, sécurité)
         run: npm test
       - name: Version du cache du service worker à jour

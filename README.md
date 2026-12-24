@@ -27,10 +27,11 @@ Netlify ou Cloudflare Pages fonctionnent aussi (glisser-déposer du dossier).
 | --- | --- |
 | `data/recipes.js` | Les recettes, plus les temps de repos, préparations à l'avance et compatibilité restes (`RECIPE_META`, `NO_LEFTOVER`), variantes (`VARIANTS`) et plats adaptés au batch cooking (`BATCH`) |
 | `data/catalog.js` | Prix par ingrédient (`PRICES`), formats vendus (`PACKS`), placard (`PANTRY_RE`), saisons (`SEASONS`) |
-| `data/stores.js` | Enseignes (Aldi, Lidl) : disponibilité estimée à la main (`STORE_STOCK`) et remplacements (`SUBSTITUTES`) |
+| `data/allergens.js` | Les 14 allergènes à déclaration obligatoire, les familles (porc, fromage...) et les ingrédients qu'ils écartent |
+| `data/stores.js` | Enseignes (Aldi, Lidl, Carrefour, Auchan, Intermarché) : disponibilité estimée à la main (`STORE_STOCK`) et remplacements (`SUBSTITUTES`) |
 | `data/store-prices.js` | Prix relevés par enseigne. Généré par `tools/store-prices.mjs`, sous licence ODbL |
-| `engine.js` | Filtres, génération du planning, coûts, liste de courses, quantités des étapes, validation des sauvegardes importées |
-| `app.js` | Interface |
+| `js/engine.js` | Filtres, génération du planning, coûts, liste de courses, quantités des étapes, validation des sauvegardes importées |
+| `js/*.js` | Interface, un fichier par écran : `base` (animations, icônes), `state` (sauvegarde, onglets), `wizard`, `plan`, `catalog`, `progress`, `recipe`, `shopping`, `cook`, `events` (événements, import, démarrage). Scripts classiques chargés dans cet ordre, pas de modules ES : ils ne fonctionneraient pas en ouvrant `index.html` depuis le disque |
 | `css/app.css` | Styles (hors de `index.html` pour permettre une CSP stricte) |
 | `theme.js` | Thème clair/sombre appliqué avant le premier rendu |
 | `img/` | Images des recettes : `img/s/<id>.webp` (vignette 320 px) et `img/l/<id>.webp` (fiche 800 px). Générées par `tools/generate-images.mjs` |
@@ -42,12 +43,12 @@ Le coût de chaque recette est calculé à partir de `PRICES` : modifier un prix
 
 ## Choisir son magasin
 
-À l'étape budget ou dans la liste de courses : « Moyenne » (par défaut), Aldi ou Lidl. Le choix change le coût des recettes, donc le budget du planning. Changer de magasin ne modifie pas un planning existant.
+À l'étape budget ou dans la liste de courses : « Moyenne » (par défaut), Aldi, Lidl, Carrefour, Auchan ou Intermarché. Le choix change le coût des recettes, donc le budget du planning. Changer de magasin ne modifie pas un planning existant.
 
 Chaque prix de la liste indique son origine, par ordre de priorité :
 
 1. **votre prix** : saisi dans la liste (prix payé et quantité), enregistré sur l'appareil pour cette enseigne seulement ;
-2. **relevé** : médiane des prix relevés depuis 2025 dans l'enseigne, avec leur nombre et la date du dernier ;
+2. **relevé** : médiane des prix relevés depuis 2025 dans l'enseigne, avec leur nombre et la date du dernier. Hors bio s'il existe d'autres relevés, hors magasins de proximité (City, Express, My Auchan), plus chers ;
 3. **estimé** : prix moyen de `PRICES`, faute de relevé.
 
 La section « À vérifier ou à acheter ailleurs » regroupe les articles incertains, rarement vendus ou notés introuvables. Cette disponibilité est une estimation faite à la main, pas un inventaire : aucune de ces enseignes ne publie son stock.
@@ -60,7 +61,13 @@ node tools/store-prices.mjs             # réécrit data/store-prices.js
 node tools/sw-version.mjs
 ```
 
-La correspondance entre produits relevés et ingrédients est écrite à la main dans `RULES` (`tools/store-prices.mjs`). Pour ajouter une enseigne : l'ajouter à `STORES` et `STORE_STOCK` (`data/stores.js`), à `STORES` dans l'outil, puis relancer celui-ci. Le sélecteur (`.seg-store` dans `css/app.css`) est dimensionné pour trois choix.
+La correspondance entre produits relevés et ingrédients est écrite à la main dans `RULES` (`tools/store-prices.mjs`) : relire les produits retenus avec `--dry-run --names` après toute modification. Pour ajouter une enseigne : l'ajouter à `STORES` et `STORE_STOCK` (`data/stores.js`) et à `STORES` dans l'outil, puis relancer celui-ci.
+
+## Exclusions et allergènes
+
+À l'étape des régimes, on peut exclure un ingrédient, une famille ou un allergène. La comparaison se fait par mots entiers, sans tenir compte des accents, des pluriels ni de œ/oe : « ail » n'écarte pas la volaille, « sésame » écarte aussi le tahini. L'écran affiche la liste exacte des ingrédients écartés, et signale un mot non reconnu au lieu de l'ignorer.
+
+`data/allergens.js` liste un ingrédient dès qu'il contient souvent l'allergène (bouillon cube et céleri). **Ce n'est pas un dispositif médical** : la liste est faite à la main, les traces et la composition des marques ne sont pas connues. Il faut toujours lire les étiquettes.
 
 ## Ajouter une recette
 
@@ -72,6 +79,7 @@ Copier une recette existante du même type et changer l'`id` (unique). Champs à
 - Quantités pour 1 personne, dans les ingrédients comme dans le texte des étapes.
 - Dans le texte des étapes, écrire les quantités entre accolades : `Verser {250 ml} de bouillon`. Elles sont recalculées selon le nombre de portions (`1 L` pour 4). Unités : `g`, `kg`, `ml`, `cl`, `l`. Ne pas ajouter « par personne » derrière. Une taille ou un ratio qui ne dépend pas du nombre de convives (« boules de 75 g chacune ») reste sans accolades ; le test `tests/data.test.js` signale toute quantité oubliée.
 - Ajouter sa description visuelle dans `tools/image-prompts.mjs` (en anglais, ce qu'on voit dans l'assiette), sinon `npm test` échoue.
+- Un ingrédient nouveau doit être classé dans `data/allergens.js` (avec ses allergènes, ou dans `NO_ALLERGEN`), sinon `npm test` échoue.
 - Lancer `npm test` : les tests vérifient les prix, les tags de régime (aucun ingrédient interdit) et les références.
 
 ## Images des recettes
@@ -109,8 +117,8 @@ Onglet Progression, section « Mes données » : **Exporter mes données** tél�
 ## Sécurité
 
 - **Content Security Policy** (balise `<meta>` dans `index.html`) : scripts, styles, polices et images du site uniquement, aucun script inline, pas d'`eval`, pas de requête vers un domaine tiers. Les attributs `style=""` restent autorisés : l'interface s'en sert pour les couleurs et les animations.
-- **Import traité comme une entrée non fiable** : `sanitizeBackup()` (`engine.js`) applique une liste blanche de champs, vérifie types et bornes, contrôle les identifiants de recettes, n'accepte que des images base64 (WebP, JPEG, PNG) de 4 Mo au plus, et ignore tout le reste. Fichier limité à 40 Mo. Rien n'est évalué.
-- **Échappement** de tout texte inséré dans le HTML (`esc()` dans `app.js`).
+- **Import traité comme une entrée non fiable** : `sanitizeBackup()` (`js/engine.js`) applique une liste blanche de champs, vérifie types et bornes, contrôle les identifiants de recettes, n'accepte que des images base64 (WebP, JPEG, PNG) de 4 Mo au plus, et ignore tout le reste. Fichier limité à 40 Mo. Rien n'est évalué.
+- **Échappement** de tout texte inséré dans le HTML (`esc()` dans `js/base.js`).
 - **Tests de sécurité** (`tests/security.test.js`) : CSP présente et stricte, aucun script inline, aucune URL externe dans le code livré, aucune API dangereuse (`eval`, `new Function`, `document.write`).
 - **CI** (`.github/workflows/ci.yml`) : tests, vérification de la version du cache et `npm audit` des outils à chaque push, jeton GitHub en lecture seule. Dependabot propose les mises à jour des actions et des dépendances.
 - Limite connue : `frame-ancestors` (anti-clickjacking) ne peut pas être posé par une balise `<meta>`, il faut un en-tête HTTP. GitHub Pages ne permet pas d'en ajouter ; Netlify ou Cloudflare Pages le permettent (fichier `_headers`).
@@ -130,7 +138,7 @@ Travailler avec git en local (clone, commit, push) plutôt que par l'upload de l
 ## Limites connues
 
 - Prix (estimations 2026, grande surface), calories et protéines sont des estimations, pas des mesures.
-- Aldi et Lidl : peu de prix sont relevés (surtout chez Aldi), beaucoup ne reposent que sur un seul ticket, et les prix varient selon le magasin. Faute de relevé, le prix moyen est utilisé, ce qui surestime sans doute ces enseignes : ne pas s'en servir pour comparer Aldi et Lidl entre eux.
+- Enseignes : 39 ingrédients relevés chez Aldi, 95 chez Lidl, 121 à 129 chez Carrefour, Auchan et Intermarché, sur 267. Certains ne reposent que sur un seul prix, et les prix varient selon le magasin. Ne pas s'en servir pour comparer les enseignes : les produits relevés ne sont pas les mêmes (marques nationales chez les unes, marques de distributeur chez les autres).
 - Le coût compte les quantités utilisées, pas les paquets entiers : le ticket de caisse sera plus élevé.
 - Avec un seul appareil (seulement micro-ondes, air fryer ou cuiseur vapeur), le choix de recettes reste limité.
 

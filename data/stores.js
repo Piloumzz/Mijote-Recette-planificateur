@@ -4,6 +4,7 @@
    STORE_STOCK : disponibilité probable dans l'enseigne. Ce sont des ESTIMATIONS faites à la main,
                  pas un inventaire : l'assortiment change selon le magasin et la semaine.
                  Tout ingrédient absent des listes est considéré « courant ».
+                 Les hypermarchés (Carrefour, Auchan) ont un assortiment large : peu d'articles signalés.
                  incertain = pas toujours en rayon ; rare = rarement vendu.
                  Un ingrédient relevé dans data/store-prices.js ne peut pas être « rare » (testé).
    SUBSTITUTES : remplacement possible, choisi pour respecter les mêmes régimes que l'original
@@ -12,7 +13,10 @@
 const STORES = [
   { id: "moyenne", label: "Moyenne" },
   { id: "aldi", label: "Aldi" },
-  { id: "lidl", label: "Lidl" }
+  { id: "lidl", label: "Lidl" },
+  { id: "carrefour", label: "Carrefour" },
+  { id: "auchan", label: "Auchan" },
+  { id: "intermarche", label: "Intermarché" }
 ];
 
 const STORE_STOCK = {
@@ -46,6 +50,31 @@ const STORE_STOCK = {
       "Graines de moutarde", "Grenade", "Haricots noirs (boîte)", "Huile de sésame", "Moules", "Nouilles ramen", "Orecchiette", "Orzo",
       "Paleron de bœuf", "Panko", "Pavé de thon", "Pecorino", "Petits oignons grelots", "Piment d'Espelette", "Pois gourmands", "Polenta",
       "Ras el hanout", "Safran", "Sauce nuoc-mâm", "Suprême de volaille fermière", "Tortilla de maïs", "Vinaigre de riz", "Épaule de veau"
+    ]
+  },
+  carrefour: {
+    rare: ["Mélasse de grenade"],
+    incertain: [
+      "Carré d'agneau", "Cerfeuil", "Citronnelle", "Dés de dinde fumée", "Farine de pois chiches", "Feuilles à gyoza", "Filet de lotte",
+      "Filet de rouget", "Galettes de riz", "Girolles", "Gochujang", "Joue de bœuf", "Miso blanc", "Paneer", "Pavé de thon", "Petits oignons grelots",
+      "Pois gourmands", "Riz carnaroli", "Sumac", "Suprême de volaille fermière"
+    ]
+  },
+  auchan: {
+    rare: ["Mélasse de grenade"],
+    incertain: [
+      "Carré d'agneau", "Cerfeuil", "Citronnelle", "Dés de dinde fumée", "Farine de pois chiches", "Feuilles à gyoza", "Filet de lotte",
+      "Filet de rouget", "Galettes de riz", "Girolles", "Gochujang", "Joue de bœuf", "Miso blanc", "Paneer", "Pavé de thon", "Petits oignons grelots",
+      "Pois gourmands", "Riz carnaroli", "Sumac", "Suprême de volaille fermière"
+    ]
+  },
+  intermarche: {
+    rare: ["Feuilles à gyoza", "Gochujang", "Mélasse de grenade", "Paneer", "Sumac"],
+    incertain: [
+      "Badiane", "Carré d'agneau", "Cerfeuil", "Citronnelle", "Dinde hachée", "Ditalini", "Dés de dinde fumée", "Estragon", "Farine T00",
+      "Farine de pois chiches", "Filet de bar", "Filet de lotte", "Filet de rouget", "Galettes de riz", "Girolles", "Joue de bœuf", "Miso blanc",
+      "Orecchiette", "Paleron de bœuf", "Panko", "Pavé de thon", "Petits oignons grelots", "Pois gourmands", "Riz carnaroli", "Sauge",
+      "Suprême de volaille fermière", "Tahini", "Épaule de veau"
     ]
   }
 };
