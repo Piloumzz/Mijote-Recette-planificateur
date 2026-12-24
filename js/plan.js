@@ -84,8 +84,8 @@ function renderPlan({ intro = false, prev = null } = {}) {
       </header>
       <section class="plan-store card" aria-labelledby="plan-store-h">
         <h2 id="plan-store-h">Où faites-vous vos courses ?</h2>
-        ${storeSeg("plan-store")}
-        <p class="small muted">${esc(storeNote())}</p>
+        ${storeSeg()}
+        <div aria-live="polite">${storeResult()}</div>
       </section>
       <section class="stats" aria-label="Résumé du budget et de la nutrition">
         <div class="stat stat-cost" id="stat-cost">

@@ -29,6 +29,7 @@ view.addEventListener("click", e => {
     countTo(from, to, v => { if (document.contains(num)) num.value = Math.round(v); }, 600);
     return;
   }
+  if (d.store) return chooseStore(d.store);
   if (d.exclude) { addExclude(d.exclude); return; }
   if (d.unexclude !== undefined) { state.cfg.exclude = state.cfg.exclude.filter(x => x !== d.unexclude); return syncDiets(); }
   if (d.fav) return toggleFav(d.fav);
@@ -136,16 +137,6 @@ view.addEventListener("change", e => {
   if (d.meal !== undefined) { state.cfg.days[+d.meal] = t.value; return syncDays(); }
   if (t.id === "sw-leftovers") { state.cfg.leftovers = t.checked; return syncDays(); }
   if (t.id === "sw-season") { state.cfg.seasonal = t.checked; return updateStepValues(); }
-  if (d.store !== undefined) {
-    setStore(t.value);
-    if ($("#plan")) {
-      refreshPlanPrices();
-      return $(`#plan [data-store][value="${state.cfg.store}"]`).focus({ preventScroll: true });
-    }
-    $("#store-desc").textContent = storeNote();
-    syncBudget();
-    return updateStepValues();
-  }
   if (d.level !== undefined) { state.cfg.level = t.value; $(".seg-level").dataset.lv = t.value; return updateStepValues(); }
   if (d.style) {
     const s = new Set(state.cfg.styles);
@@ -168,6 +159,21 @@ view.addEventListener("change", e => {
   if (t.id === "people-input") { setPeople(parseInt(t.value, 10) || state.cfg.people); t.value = state.cfg.people; }
   if (t.id === "budget-num") setBudget(parseFloat(t.value) || state.cfg.budget);
 });
+/* Choix du magasin, depuis le planning, l'étape budget ou la liste de courses. */
+function chooseStore(id) {
+  setStore(id);
+  const btn = root => $(`${root} [data-store="${id}"]`);
+  if ($("#plan")) refreshPlanPrices();
+  else if ($("#store-desc")) {
+    $$("#view [data-store]").forEach(b => b.setAttribute("aria-pressed", b.dataset.store === id));
+    $("#store-desc").textContent = storeNote();
+    syncBudget();
+    updateStepValues();
+  }
+  if (modal) { shopEdit = null; refreshShopping(() => btn("#modal-root")); }
+  else if ($("#plan")) btn("#plan").focus({ preventScroll: true });
+  toast(isRealStore() ? `Magasin choisi : ${STORE_LABEL[id]}` : "Prix moyens utilisés");
+}
 let searchTimer;
 view.addEventListener("input", e => {
   const t = e.target;
@@ -184,6 +190,7 @@ modalRoot.addEventListener("click", e => {
   if (!b) return;
   if (b.id === "copy-btn") return copyShopping();
   if (b.id === "share-btn") return shareShopping();
+  if (b.dataset.store) return chooseStore(b.dataset.store);
   if (b.dataset.price) {
     const key = b.dataset.price;
     shopEdit = shopEdit === key ? null : key;
@@ -214,13 +221,6 @@ modalRoot.addEventListener("submit", e => {
 });
 modalRoot.addEventListener("change", e => {
   const t = e.target;
-  if (t.dataset.store !== undefined) {
-    const id = t.value;
-    shopEdit = null;
-    setStore(id);
-    refreshPlanPrices();
-    return refreshShopping(() => $(`#modal-root [data-store][value="${id}"]`));
-  }
   if (t.dataset.item !== undefined) { t.checked ? state.checked.add(t.dataset.item) : state.checked.delete(t.dataset.item); updateChecked(); persist(); }
   if (t.dataset.pantry !== undefined) { t.checked ? state.pantry.add(t.dataset.pantry) : state.pantry.delete(t.dataset.pantry); persist(); }
 });
