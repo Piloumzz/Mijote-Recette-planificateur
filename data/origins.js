@@ -9,7 +9,7 @@ const REGIONS = [
   { id: "italie", label: "Italie", countries: {
     "Italie": "p14 p15 f04 f12 f16 f20 s15 s26 v05 v08 v14 v16 v19 m02 m08 m09 m13 m22 m25 m26 m27 m28 x02 x06 x10 x18 x22 x24 x25 e05 e12 e18 e26 s23 g04 g11 g13 g33 g34"
   } },
-  { id: "europe", label: "Europe", countries: {
+  { id: "europe", label: "Autres pays d'Europe", countries: {
     "Allemagne": "w01 w02",
     "Autriche": "w03",
     "Belgique": "p21 w22",
