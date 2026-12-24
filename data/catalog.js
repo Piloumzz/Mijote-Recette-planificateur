@@ -66,7 +66,16 @@ const PRICES = {
   "Poudre d'amande|g": 18, "Pruneaux|g": 10, "Ravioles du Dauphiné|g": 16, "Reblochon|g": 14,
   /* ajouts : classiques du quotidien et légumes d'hiver (lot 3) */
   "Châtaignes cuites|g": 14, "Potimarron|g": 2.5, "Épaule d'agneau|g": 18, "Épices à colombo|càc": 0.08,
-  "Citron confit|pièce": 0.7, "Confit de canard|pièce": 4.5
+  "Citron confit|pièce": 0.7, "Confit de canard|pièce": 4.5,
+  /* ajouts : lots 5 à 7 */
+  "Gorgonzola|g": 16, "Ananas|g": 3.5, "Bavette de bœuf|g": 24, "Côte de porc|g": 10, "Maquereau|g": 10, "Naan|pièce": 0.9, "Pois cassés|g": 3.5,
+  "Escalope de veau|g": 28, "Cuisse de lapin|pièce": 3.5, "Cidre brut|ml": 3, "Tomme fraîche|g": 14, "Petit salé|g": 12, "Chou vert|g": 2,
+  "Morue dessalée|g": 20, "Jarret de veau|g": 16, "Jambon cru|tranche": 0.6, "Sauce d'huître|càc": 0.05, "Échine de porc|g": 10, "Chorizo|g": 13,
+  "Haricots blancs secs|g": 6, "Choucroute crue|g": 4, "Saucisse de Montbéliard|pièce": 1.8, "Saucisse de Strasbourg|pièce": 0.6,
+  "Baies de genièvre|pièce": 0.02, "Gigot d'agneau|g": 22, "Cuisse de canard|pièce": 3.2, "Graisse de canard|g": 10,
+  "Croûte de vol-au-vent|pièce": 0.9, "Filet mignon de porc|g": 15, "Filet de sole|g": 45, "Homard|pièce": 20, "Ris de veau|g": 45,
+  "Morilles séchées|g": 450, "Poitrine de porc|g": 11, "Graines de fenouil|càc": 0.06, "Os de porc|g": 3, "Feuille de nori|pièce": 0.3,
+  "Levure boulangère|g": 40, "Sauce hoisin|càs": 0.3
 };
 
 /* Formats vendus : taille dans l'unité de la recette + libellé */
@@ -115,11 +124,16 @@ const PACKS = {
   "Feuilles de brick": [10, "paquet de 10 feuilles"], "Feuilles à gyoza": [30, "paquet de 30"], "Bière brune": [330, "bouteille de 33 cl"],
   "Pain d'épices": [12, "pain d'épices (12 tranches)"], "Poudre d'amande": [125, "sachet de 125 g"], "Pruneaux": [250, "sachet de 250 g"],
   "Gochujang": [12, "pot de 200 g"], "Châtaignes cuites": [420, "bocal de 420 g"],
-  "Citron confit": [4, "bocal de 4"], "Confit de canard": [2, "paquet de 2 cuisses"]
+  "Citron confit": [4, "bocal de 4"], "Confit de canard": [2, "paquet de 2 cuisses"],
+  "Gorgonzola": [150, "part de 150 g"], "Naan": [2, "paquet de 2"], "Pois cassés": [500, "paquet de 500 g"],
+  "Cidre brut": [750, "bouteille de 75 cl"], "Haricots blancs secs": [500, "paquet de 500 g"], "Choucroute crue": [500, "sachet de 500 g"],
+  "Saucisse de Strasbourg": [4, "paquet de 4"], "Saucisse de Montbéliard": [2, "paquet de 2"], "Jambon cru": [6, "paquet de 6 tranches"],
+  "Croûte de vol-au-vent": [4, "paquet de 4"], "Morilles séchées": [20, "sachet de 20 g"], "Chorizo": [225, "chorizo de 225 g"],
+  "Feuille de nori": [10, "paquet de 10"], "Graisse de canard": [320, "bocal de 320 g"], "Tomme fraîche": [400, "morceau de 400 g"]
 };
 
 /* Placard : à vérifier, pas à racheter chaque semaine */
-const PANTRY_RE = /huile|vinaigre|sauce soja|tamari|nuoc|moutarde|ketchup|mayonnaise|miel|sucre|sirop|fond de|bouillon|concentré|câpres|harissa|cacao|ail en poudre|cumin|curcuma|curry|paprika|cannelle|muscade|girofle|garam|ras el hanout|sumac|origan|thym|romarin|laurier|piment d'espelette|poivre noir|safran|graines de (coriandre|cumin|moutarde)|coriandre moulue|mélasse|vanille|levure chimique|agar|café soluble|badiane|gochujang|colombo/i;
+const PANTRY_RE = /huile|vinaigre|sauce soja|tamari|nuoc|moutarde|ketchup|mayonnaise|miel|sucre|sirop|fond de|bouillon|concentré|câpres|harissa|cacao|ail en poudre|cumin|curcuma|curry|paprika|cannelle|muscade|girofle|garam|ras el hanout|sumac|origan|thym|romarin|laurier|piment d'espelette|poivre noir|safran|graines de (coriandre|cumin|moutarde|fenouil)|coriandre moulue|mélasse|vanille|levure chimique|agar|café soluble|badiane|gochujang|colombo|huître|hoisin|genièvre|levure boulangère/i;
 
 const SEASONS = {
   "Asperges vertes": [4, 5, 6], "Girolles": [6, 7, 8, 9, 10], "Tomate": [6, 7, 8, 9], "Tomates cerises": [6, 7, 8, 9],
@@ -130,5 +144,5 @@ const SEASONS = {
   "Chou rouge": [10, 11, 12, 1, 2, 3], "Betterave crue": [7, 8, 9, 10, 11, 12, 1, 2, 3], "Brocoli": [6, 7, 8, 9, 10, 11],
   "Haricots verts": [6, 7, 8, 9], "Pois gourmands": [5, 6, 7], "Grenade": [10, 11, 12, 1], "Roquette": [4, 5, 6, 7, 8, 9, 10],
   "Cerises": [5, 6, 7], "Endive": [10, 11, 12, 1, 2, 3, 4], "Navet": [10, 11, 12, 1, 2, 3], "Moules": [7, 8, 9, 10, 11, 12, 1],
-  "Poire": [8, 9, 10, 11, 12, 1, 2], "Potimarron": [9, 10, 11, 12, 1, 2]
+  "Poire": [8, 9, 10, 11, 12, 1, 2], "Potimarron": [9, 10, 11, 12, 1, 2], "Chou vert": [10, 11, 12, 1, 2, 3]
 };

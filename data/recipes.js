@@ -3060,6 +3060,1093 @@ RECIPES.push(
 }
 );
 
+/* ---------- LOT 5 : PLATS SIMPLES DU QUOTIDIEN ---------- */
+RECIPES.push(
+{
+  id: "x24", name: "Penne au gorgonzola et aux noix, roquette", category: "express", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 5, cookTime: 12, difficulty: 1,
+  costPerPerson: 1.79, calories: 720, protein: 25,
+  skills: ["Faire fondre un bleu sans le faire trancher", "Lier à l'eau de cuisson"],
+  ingredients: [i("Penne", 95), i("Gorgonzola", 50), i("Crème liquide 30 %", 40, "ml"), i("Noix", 15), i("Roquette", 20), i("Poivre noir", 0.25, "càc")],
+  instructions: [
+    "Pâtes|Cuire les penne dans une grande eau peu salée, car le gorgonzola l'est déjà. Garder une tasse d'eau de cuisson.",
+    "Noix|Pendant ce temps, griller les noix 3 minutes à sec dans une poêle, puis les concasser.",
+    "Sauce|Dans la même poêle, chauffer la crème à feu doux, ajouter le gorgonzola en morceaux et remuer jusqu'à ce qu'il fonde. Ne pas faire bouillir.",
+    "Lier|Ajouter les pâtes et un peu d'eau de cuisson, puis mélanger 1 minute : la sauce doit napper. Poivrer, parsemer de noix et de roquette, et servir aussitôt."
+  ],
+  tips: ["Le gorgonzola doux fond mieux et plaît davantage que le piquant.", "La sauce épaissit en refroidissant : servez dans des assiettes chaudes."]
+},
+{
+  id: "x25", name: "Spaghetti au thon, tomate et olives noires", category: "express", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 5, cookTime: 14, difficulty: 1,
+  costPerPerson: 2.39, calories: 600, protein: 33,
+  skills: ["Sauce tomate rapide", "Ajouter le thon sans le dessécher"],
+  ingredients: [i("Spaghetti", 95), i("Thon au naturel (boîte)", 75), i("Tomates concassées", 180), i("Oignon", 0.5, "pièce"), i("Ail", 1, "gousse"), i("Olives noires", 15), i("Origan", 0.5, "càc"), i("Persil plat", 4), i("Huile d'olive", 12, "ml")],
+  instructions: [
+    "Sauce|Faire fondre l'oignon ciselé 4 minutes dans l'huile, ajouter l'ail 30 secondes, puis les tomates et l'origan. Laisser frémir 8 minutes.",
+    "Pâtes|Pendant ce temps, cuire les spaghetti al dente dans l'eau salée et garder une tasse d'eau de cuisson.",
+    "Thon|Égoutter le thon, l'émietter en gros morceaux et l'ajouter à la sauce avec les olives. Chauffer 1 minute seulement.",
+    "Lier|Mélanger les pâtes à la sauce avec un peu d'eau de cuisson. Parsemer de persil et servir."
+  ],
+  tips: ["Le thon en boîte est déjà cuit : trop chauffé, il devient sec et filandreux.", "Une pincée de sucre corrige une tomate trop acide."]
+},
+{
+  id: "s26", name: "Salade de pâtes à l'italienne, mozzarella, tomates et basilic", category: "sain", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 15, cookTime: 10, difficulty: 1,
+  costPerPerson: 2.81, calories: 590, protein: 22,
+  skills: ["Cuire des pâtes pour une salade", "Assaisonner à tiède"],
+  ingredients: [i("Penne", 80), i("Tomates cerises", 120), i("Mozzarella", 65), i("Olives noires", 20), i("Roquette", 25), i("Basilic frais", 5), i("Pignons de pin", 6), i("Huile d'olive", 15, "ml"), i("Citron", 0.25, "pièce")],
+  instructions: [
+    "Pâtes|Cuire les pâtes 1 minute de plus que pour un plat chaud : froides, elles raffermissent. Les égoutter et les passer rapidement sous l'eau fraîche.",
+    "Assaisonner|Les mélanger encore tièdes avec l'huile, le jus de citron, du sel et du poivre : elles absorbent mieux la sauce. Laisser refroidir 10 minutes.",
+    "Garniture|Couper les tomates en deux, la mozzarella en dés, et griller les pignons 2 minutes à sec.",
+    "Assembler|Mélanger le tout avec les olives et le basilic. Ajouter la roquette au dernier moment pour qu'elle reste croquante."
+  ],
+  tips: ["Goûtez avant de servir : le froid atténue le sel et l'acidité.", "Se garde 2 jours au frais, sans la roquette."]
+},
+{
+  id: "x26", name: "Riz sauté aux crevettes et à l'ananas", category: "express", course: "plat",
+  diet: [T.SP, T.SL], equipments: ["base"], prepTime: 8, cookTime: 12, difficulty: 1,
+  costPerPerson: 4.17, calories: 560, protein: 29,
+  skills: ["Sauter un riz froid", "Saisir des crevettes sans les durcir"],
+  ingredients: [i("Riz jasmin", 70), i("Crevettes décortiquées", 110), i("Ananas", 90), i("Petits pois surgelés", 40), i("Œuf", 0.5, "pièce"), i("Oignon vert", 1, "pièce"), i("Ail", 1, "gousse"), i("Curry en poudre", 0.5, "càc"), i("Sauce soja", 12, "ml"), i("Huile neutre", 12, "ml")],
+  instructions: [
+    "Riz|Utiliser un riz cuit la veille et refroidi au réfrigérateur. L'émietter à la main pour séparer les grains.",
+    "Crevettes|Chauffer la moitié de l'huile dans un wok à feu vif. Saisir les crevettes épongées 1 minute par face et les réserver.",
+    "Ananas|Dans le même wok, colorer l'ananas en dés 2 minutes, puis ajouter l'ail haché, le curry et les petits pois 1 minute.",
+    "Sauter|Ajouter le reste d'huile et le riz, et le laisser 2 minutes sans remuer pour qu'il grille. Pousser le riz sur le côté, brouiller l'œuf, puis tout mélanger.",
+    "Finir|Remettre les crevettes, verser la sauce soja sur les bords du wok et parsemer d'oignon vert."
+  ],
+  tips: ["Un riz fraîchement cuit colle. À défaut, étalez-le sur une plaque et laissez-le sécher 15 minutes au frais.", "Le riz cuit doit être mis au froid dans l'heure et consommé sous 24 heures."]
+},
+{
+  id: "p29", name: "Sauté de dinde au paprika et aux poivrons, riz blanc", category: "proteine", course: "plat",
+  diet: [T.SP, T.H, T.SG], equipments: ["base"], prepTime: 15, cookTime: 25, difficulty: 1,
+  costPerPerson: 3.8, calories: 590, protein: 44,
+  skills: ["Mijoter une viande maigre sans la sécher", "Chauffer le paprika sans le brûler"],
+  ingredients: [i("Escalope de dinde", 150), i("Poivron rouge", 0.75, "pièce"), i("Oignon", 0.5, "pièce"), i("Ail", 1, "gousse"), i("Tomates concassées", 100), i("Paprika doux", 1.5, "càc"), i("Crème fraîche épaisse", 30), i("Huile neutre", 10, "ml"), i("Riz basmati", 70)],
+  instructions: [
+    "Dorer|Couper la dinde en cubes de 3 cm, les saler et les dorer 4 minutes dans l'huile à feu vif. Réserver.",
+    "Légumes|Faire revenir l'oignon et le poivron en lanières 8 minutes à feu moyen dans la même sauteuse.",
+    "Paprika|Baisser le feu, ajouter l'ail et le paprika et remuer 30 secondes : trop chauffé, il devient amer. Verser aussitôt les tomates et {60 ml} d'eau, puis cuire 8 minutes.",
+    "Riz|Cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes, puis 5 minutes de repos.",
+    "Finir|Remettre la dinde 5 minutes à feu doux, jusqu'à ce qu'elle soit cuite à cœur, puis incorporer la crème hors du feu."
+  ],
+  tips: ["La dinde sèche vite : elle ne revient dans la sauce que pour les dernières minutes.", "Mélangez paprika doux et fumé pour un goût plus profond."]
+},
+{
+  id: "p30", name: "Bavette à l'échalote, haricots verts et pommes grenaille", category: "proteine", course: "plat",
+  diet: [T.SP, T.H, T.SG], equipments: ["base"], prepTime: 10, cookTime: 25, difficulty: 1,
+  costPerPerson: 6.47, calories: 620, protein: 42,
+  skills: ["Saisir une viande à fibres longues", "Compotée d'échalotes", "Laisser reposer une viande"],
+  ingredients: [i("Bavette de bœuf", 160), i("Échalote", 3, "pièce"), i("Haricots verts", 150), i("Pomme de terre grenaille", 180), i("Beurre", 15), i("Huile neutre", 8, "ml"), i("Vinaigre de vin blanc", 0.5, "càs"), i("Thym", 0.25, "càc"), i("Persil plat", 3)],
+  instructions: [
+    "Légumes|Cuire les pommes de terre 15 minutes à l'eau salée et ajouter les haricots verts pour les 8 dernières minutes. Égoutter.",
+    "Viande|Sortir la bavette 15 minutes avant et l'éponger. La saisir dans l'huile très chaude, 2 à 3 minutes par face pour une viande saignante, puis saler. La laisser reposer 5 minutes sous une feuille de papier cuisson.",
+    "Échalotes|Baisser le feu et faire fondre les échalotes émincées 6 minutes dans la moitié du beurre avec le thym. Déglacer au vinaigre et {40 ml} d'eau, puis réduire de moitié.",
+    "Finir|Incorporer hors du feu le reste du beurre et le jus rendu par la viande.",
+    "Servir|Trancher la bavette perpendiculairement aux fibres, napper d'échalotes et servir avec les légumes et le persil."
+  ],
+  tips: ["Couper contre les fibres change tout : dans l'autre sens, la bavette est dure.", "Au-delà de rosée, cette pièce devient sèche : évitez de la servir bien cuite."]
+},
+{
+  id: "e34", name: "Côtes de porc à la moutarde, pommes de terre sautées", category: "economique", course: "plat",
+  diet: [T.SG], equipments: ["base"], prepTime: 10, cookTime: 30, difficulty: 1,
+  costPerPerson: 3.31, calories: 690, protein: 41,
+  skills: ["Cuire une côte sans la dessécher", "Sauce moutarde minute", "Pommes de terre sautées"],
+  ingredients: [i("Côte de porc", 200), i("Moutarde à l'ancienne", 2, "càc"), i("Crème fraîche épaisse", 35), i("Échalote", 1, "pièce"), i("Pomme de terre", 250), i("Ail", 1, "gousse"), i("Persil plat", 4), i("Huile neutre", 15, "ml"), i("Beurre", 5)],
+  instructions: [
+    "Pommes de terre|Couper les pommes de terre en dés, les rincer et bien les sécher. Les cuire 20 minutes à la poêle dans les deux tiers de l'huile, à feu moyen, en ne les remuant que toutes les 4 minutes. Ajouter l'ail haché et le persil à la fin.",
+    "Porc|Inciser le gras des côtes pour qu'elles restent plates. Les saler et les cuire 4 à 5 minutes par face dans le reste d'huile et le beurre. La viande doit être cuite à cœur, encore juteuse. Réserver au chaud.",
+    "Sauce|Faire fondre l'échalote ciselée 2 minutes dans la poêle, verser {50 ml} d'eau et gratter les sucs. Ajouter la crème et laisser épaissir 2 minutes.",
+    "Finir|Hors du feu, incorporer la moutarde et le jus des côtes. Napper et servir avec les pommes de terre."
+  ],
+  tips: ["La moutarde perd son goût si elle bout : ajoutez-la hors du feu.", "Rincer les pommes de terre retire l'amidon de surface : elles n'accrochent plus et dorent mieux."]
+},
+{
+  id: "x27", name: "Colin meunière, beurre citronné et pommes vapeur", category: "express", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 5, cookTime: 15, difficulty: 1,
+  costPerPerson: 4.08, calories: 510, protein: 32,
+  skills: ["Fariner un poisson", "Beurre noisette au citron"],
+  ingredients: [i("Filet de colin", 160), i("Farine de blé", 10), i("Beurre", 20), i("Huile neutre", 5, "ml"), i("Citron", 0.5, "pièce"), i("Persil plat", 5), i("Pomme de terre grenaille", 200)],
+  instructions: [
+    "Pommes de terre|Cuire les pommes de terre 15 minutes à la vapeur ou à l'eau salée : la pointe d'un couteau doit y entrer facilement.",
+    "Fariner|Éponger le poisson, le saler et le passer dans la farine juste avant la cuisson. Tapoter pour retirer l'excédent.",
+    "Cuire|Chauffer l'huile et un tiers du beurre à feu moyen. Cuire le poisson 3 minutes, le retourner avec une spatule large et cuire encore 2 minutes. Il est prêt quand la chair se détache en lamelles.",
+    "Beurre citronné|Réserver le poisson et essuyer la poêle. Y faire mousser le reste du beurre jusqu'à ce qu'il sente la noisette, puis ajouter hors du feu le jus de citron et le persil.",
+    "Servir|Verser le beurre sur le poisson et servir aussitôt avec les pommes de terre."
+  ],
+  tips: ["Un poisson fariné trop tôt devient collant : faites-le au dernier moment.", "Le beurre passe de noisette à brûlé en quelques secondes : gardez le citron à portée de main."]
+},
+{
+  id: "s27", name: "Curry de crevettes au lait de coco, riz basmati", category: "sain", course: "plat",
+  diet: [T.SP, T.SL, T.SG], equipments: ["base"], prepTime: 10, cookTime: 20, difficulty: 1,
+  costPerPerson: 5.02, calories: 570, protein: 29,
+  skills: ["Réveiller des épices dans l'huile", "Pocher des crevettes dans une sauce"],
+  ingredients: [i("Crevettes décortiquées", 130), i("Lait de coco", 110, "ml"), i("Tomates concassées", 80), i("Oignon", 0.5, "pièce"), i("Ail", 1, "gousse"), i("Gingembre frais", 5), i("Curry en poudre", 1.5, "càc"), i("Citron vert", 0.5, "pièce"), i("Coriandre fraîche", 5), i("Huile neutre", 10, "ml"), i("Riz basmati", 70)],
+  instructions: [
+    "Riz|Cuire le riz rincé dans 1,5 fois son volume d'eau salée, couvert, 12 minutes à feu très doux, puis 5 minutes de repos.",
+    "Base|Faire dorer l'oignon ciselé 6 minutes dans l'huile. Ajouter l'ail et le gingembre râpés, puis le curry, et remuer 30 secondes.",
+    "Sauce|Verser les tomates et les cuire 4 minutes, puis ajouter le lait de coco. Laisser frémir 6 minutes, jusqu'à ce que la sauce nappe la cuillère. Saler.",
+    "Crevettes|Ajouter les crevettes et cuire 2 à 3 minutes à feu doux : elles sont prêtes dès qu'elles sont roses et opaques.",
+    "Finir|Hors du feu, ajouter le jus de citron vert et la coriandre. Servir avec le riz."
+  ],
+  tips: ["Une crevette en C est cuite, une crevette en O est trop cuite.", "Décongelez les crevettes au réfrigérateur et épongez-les, sinon elles diluent la sauce."]
+},
+{
+  id: "s28", name: "Maquereau au four à la moutarde, pommes de terre et oignons rouges", category: "sain", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base", "four"], prepTime: 15, cookTime: 40, difficulty: 1,
+  costPerPerson: 3.56, calories: 620, protein: 34,
+  skills: ["Cuire un poisson entier", "Équilibrer un poisson gras"],
+  ingredients: [i("Maquereau", 250), i("Pomme de terre", 220), i("Oignon rouge", 0.5, "pièce"), i("Moutarde", 2, "càc"), i("Citron", 0.5, "pièce"), i("Thym", 0.5, "càc"), i("Laurier", 1, "feuille"), i("Huile d'olive", 10, "ml"), i("Persil plat", 4)],
+  instructions: [
+    "Pommes de terre|Préchauffer le four à 200 °C. Couper les pommes de terre en rondelles de 5 mm et l'oignon en quartiers. Les mélanger avec l'huile, le thym, le laurier et du sel, puis enfourner 22 minutes.",
+    "Poisson|Pendant ce temps, rincer les maquereaux vidés et bien les éponger. Les inciser trois fois de chaque côté et badigeonner de moutarde l'intérieur et les entailles.",
+    "Cuire|Poser les maquereaux sur les pommes de terre avec des rondelles de citron. Enfourner 15 minutes : la chair doit se détacher de l'arête.",
+    "Servir|Arroser de citron, parsemer de persil et servir directement dans le plat."
+  ],
+  tips: ["Le maquereau se mange très frais : œil brillant, chair ferme, aucune odeur forte.", "Demandez au poissonnier de le vider, ou de lever les filets : ils cuisent alors en 6 à 8 minutes."]
+},
+{
+  id: "e35", name: "Salade piémontaise au jambon, œuf et cornichons", category: "economique", course: "plat",
+  diet: [T.SG], equipments: ["base"], prepTime: 15, cookTime: 20, difficulty: 1,
+  costPerPerson: 2.63, calories: 530, protein: 22,
+  skills: ["Cuire des pommes de terre fermes", "Alléger une sauce mayonnaise"],
+  ingredients: [i("Pomme de terre grenaille", 230), i("Jambon blanc", 1.5, "tranche"), i("Œuf", 1, "pièce"), i("Tomate", 80), i("Cornichons", 25), i("Mayonnaise", 20), i("Yaourt grec", 20), i("Moutarde", 0.5, "càc"), i("Persil plat", 3)],
+  instructions: [
+    "Cuire|Cuire les pommes de terre entières 15 à 18 minutes à l'eau salée. Cuire l'œuf 10 minutes à l'eau bouillante, puis le refroidir sous l'eau froide.",
+    "Couper|Éplucher les pommes de terre tièdes et les couper en dés de 2 cm. Couper le jambon et la tomate épépinée en dés, les cornichons en rondelles.",
+    "Sauce|Mélanger la mayonnaise, le yaourt, la moutarde et une cuillère de vinaigre des cornichons. Poivrer.",
+    "Assembler|Enrober délicatement les pommes de terre de sauce, puis ajouter le reste et l'œuf en quartiers.",
+    "Reposer|Laisser 30 minutes au réfrigérateur : les saveurs se mélangent. Parsemer de persil."
+  ],
+  tips: ["Une chair ferme (charlotte, ratte) est indispensable, sinon la salade tourne en purée.", "Avec de la mayonnaise, la salade se garde 24 heures au frais, pas plus."]
+},
+{
+  id: "s29", name: "Taboulé au poulet, menthe et citron", category: "sain", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 20, cookTime: 12, difficulty: 1,
+  costPerPerson: 3.51, calories: 520, protein: 36,
+  skills: ["Hydrater une semoule à froid", "Doser citron et herbes"],
+  ingredients: [i("Semoule", 65), i("Blanc de poulet", 120), i("Tomate", 100), i("Concombre", 80), i("Oignon vert", 1, "pièce"), i("Citron", 0.75, "pièce"), i("Menthe fraîche", 6), i("Persil plat", 12), i("Huile d'olive", 15, "ml"), i("Cumin moulu", 0.25, "càc")],
+  instructions: [
+    "Poulet|Badigeonner le blanc d'un filet d'huile, de cumin et de sel. Le cuire 6 minutes par face à feu moyen, jusqu'à 74 °C à cœur. Laisser refroidir et couper en dés.",
+    "Semoule|Mélanger la semoule avec le jus de citron, {50 ml} d'eau froide et du sel. Ajouter la tomate en petits dés avec son jus : la semoule gonfle en l'absorbant.",
+    "Herbes|Ciseler finement la menthe et le persil. Couper le concombre épépiné en petits dés et émincer l'oignon vert.",
+    "Assembler|Mélanger le tout avec le poulet et le reste d'huile. Laisser 20 minutes au réfrigérateur, puis goûter et rectifier en citron et en sel."
+  ],
+  tips: ["La semoule fine s'hydrate à froid ; la moyenne demande un peu plus d'eau et 10 minutes de repos en plus.", "Coupez les herbes au couteau bien aiguisé : hachées au robot, elles noircissent."]
+},
+{
+  id: "x28", name: "Tartines gratinées chèvre-miel, noix et salade", category: "express", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 8, cookTime: 8, difficulty: 1,
+  costPerPerson: 2.9, calories: 540, protein: 21,
+  skills: ["Gratiner sous le gril", "Vinaigrette au miel"],
+  ingredients: [i("Pain de campagne", 2, "tranche"), i("Fromage de chèvre", 70), i("Miel", 1.5, "càc"), i("Noix", 12), i("Thym", 0.25, "càc"), i("Salade verte", 70), i("Pomme", 0.25, "pièce"), i("Huile d'olive", 10, "ml"), i("Vinaigre de cidre", 1, "càc")],
+  instructions: [
+    "Pain|Préchauffer le four à 210 °C. Toaster les tranches 3 minutes : un pain déjà sec ne ramollit pas sous le fromage.",
+    "Garnir|Couvrir de rondelles de chèvre jusqu'aux bords, parsemer de thym et arroser d'un filet de miel.",
+    "Gratiner|Enfourner 5 minutes, puis finir 1 minute sous le gril en surveillant. Ajouter les noix concassées à la sortie.",
+    "Salade|Mélanger le reste de miel, le vinaigre, l'huile, du sel et du poivre. Assaisonner la salade et la pomme en lamelles, et servir avec les tartines chaudes."
+  ],
+  tips: ["Le miel brûle vite sous le gril : ne quittez pas le four des yeux.", "Poivrez généreusement, cela équilibre le sucré."]
+},
+{
+  id: "f24", name: "Pizza express sur naan, mozzarella, champignons et roquette", category: "fastfood", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 10, cookTime: 12, difficulty: 1,
+  costPerPerson: 2.47, calories: 610, protein: 26,
+  skills: ["Garnir sans détremper", "Cuisson vive"],
+  ingredients: [i("Naan", 1, "pièce"), i("Tomates concassées", 70), i("Concentré de tomate", 1, "càc"), i("Mozzarella", 70), i("Champignons de Paris", 60), i("Origan", 0.5, "càc"), i("Roquette", 15), i("Huile d'olive", 8, "ml")],
+  instructions: [
+    "Four|Préchauffer le four à 230 °C avec une plaque à l'intérieur : la plaque chaude rend le dessous croustillant.",
+    "Champignons|Émincer les champignons et les saisir 4 minutes dans la moitié de l'huile pour évaporer leur eau.",
+    "Garnir|Mélanger les tomates égouttées, le concentré et l'origan. Étaler une fine couche sur le naan, puis ajouter les champignons et la mozzarella égouttée et déchirée.",
+    "Cuire|Glisser sur la plaque chaude et cuire 7 à 8 minutes, jusqu'à ce que le fromage bulle. Finir avec la roquette et le reste d'huile."
+  ],
+  tips: ["Trop de sauce ramollit le pain : une couche fine suffit.", "Épongez la mozzarella 10 minutes sur du papier absorbant."]
+},
+{
+  id: "f25", name: "Flammekueche aux lardons et oignons, salade verte", category: "fastfood", course: "plat",
+  diet: [], equipments: ["base", "four"], prepTime: 20, cookTime: 15, difficulty: 1,
+  costPerPerson: 1.57, calories: 640, protein: 22,
+  skills: ["Étaler une pâte très fine", "Cuisson à four très chaud"],
+  ingredients: [i("Farine de blé", 70), i("Huile neutre", 10, "ml"), i("Fromage blanc", 40), i("Crème fraîche épaisse", 30), i("Oignon", 0.75, "pièce"), i("Lardons", 50), i("Muscade", 0.1, "càc"), i("Salade verte", 50), i("Vinaigre de cidre", 1, "càc")],
+  instructions: [
+    "Pâte|Mélanger la farine, les deux tiers de l'huile, {35 ml} d'eau tiède et une pincée de sel. Pétrir 3 minutes, jusqu'à une pâte lisse, et laisser reposer 20 minutes sous un torchon.",
+    "Garniture|Mélanger le fromage blanc, la crème, la muscade et du poivre. Émincer l'oignon le plus finement possible : il cuit cru sur la pâte.",
+    "Étaler|Préchauffer le four au maximum, 250 °C si possible, avec une plaque dedans. Étaler la pâte à 2 mm sur du papier cuisson.",
+    "Garnir|Étaler la crème jusqu'à 1 cm du bord, puis répartir les oignons et les lardons.",
+    "Cuire|Glisser sur la plaque brûlante et cuire 10 à 12 minutes : les bords doivent être très dorés, presque noircis par endroits. Servir avec la salade assaisonnée du reste d'huile et du vinaigre."
+  ],
+  tips: ["Sans levure, la pâte se prépare vite : tout est dans la finesse et la chaleur du four.", "Ne salez pas la garniture, les lardons suffisent."]
+},
+{
+  id: "e36", name: "Tarte au thon, tomate et moutarde", category: "economique", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 15, cookTime: 40, difficulty: 1,
+  costPerPerson: 2.83, calories: 560, protein: 27,
+  skills: ["Précuire un fond de tarte", "Appareil aux œufs"],
+  ingredients: [i("Pâte brisée", 0.25, "pièce"), i("Thon au naturel (boîte)", 60), i("Tomate", 130), i("Moutarde", 1.5, "càc"), i("Œuf", 0.75, "pièce"), i("Crème liquide 30 %", 45, "ml"), i("Emmental râpé", 25), i("Origan", 0.25, "càc"), i("Salade verte", 50), i("Huile d'olive", 5, "ml"), i("Vinaigre de cidre", 1, "càc")],
+  instructions: [
+    "Fond|Préchauffer le four à 190 °C. Garnir un moule de 28 cm avec la pâte (un rouleau pour 4 personnes), la piquer et la précuire 10 minutes.",
+    "Tomates|Couper les tomates en rondelles, les saler et les laisser rendre leur eau sur du papier absorbant.",
+    "Garnir|Étaler la moutarde sur le fond, puis le thon bien égoutté et émietté.",
+    "Appareil|Battre les œufs avec la crème et du poivre. Verser sur le thon, disposer les tomates, puis parsemer d'emmental et d'origan.",
+    "Cuire|Enfourner 28 à 30 minutes, jusqu'à ce que la tarte soit gonflée et dorée. Laisser tiédir et servir avec la salade assaisonnée."
+  ],
+  tips: ["Pressez le thon dans une passoire : son eau détrempe la pâte.", "Se mange aussi froide : pratique pour un déjeuner à emporter."]
+},
+{
+  id: "e37", name: "Gratin de courgettes au riz et à la feta", category: "economique", course: "plat",
+  diet: [T.SP, T.H, T.VG, T.SG], equipments: ["base", "four"], prepTime: 15, cookTime: 45, difficulty: 1,
+  costPerPerson: 2.53, calories: 500, protein: 21,
+  skills: ["Évaporer l'eau des courgettes", "Lier un gratin sans béchamel"],
+  ingredients: [i("Courgette", 280), i("Riz rond", 45), i("Feta", 45), i("Œuf", 0.75, "pièce"), i("Lait", 50, "ml"), i("Oignon", 0.5, "pièce"), i("Ail", 1, "gousse"), i("Emmental râpé", 15), i("Menthe fraîche", 3), i("Huile d'olive", 10, "ml")],
+  instructions: [
+    "Riz|Cuire le riz 10 minutes dans l'eau salée, puis l'égoutter : il finira au four en absorbant le jus des courgettes.",
+    "Courgettes|Faire fondre l'oignon émincé 4 minutes dans l'huile. Ajouter les courgettes en fines rondelles et l'ail, et cuire 12 minutes à feu vif en remuant, jusqu'à ce que l'eau soit évaporée.",
+    "Mélanger|Battre les œufs et le lait. Incorporer le riz, les courgettes, la feta émiettée et la menthe. Poivrer et saler très peu.",
+    "Gratiner|Préchauffer le four à 190 °C. Verser dans un plat, parsemer d'emmental et enfourner 25 minutes, jusqu'à ce que le gratin soit pris et doré.",
+    "Servir|Laisser reposer 10 minutes avant de couper."
+  ],
+  tips: ["Les courgettes contiennent beaucoup d'eau : c'est la première cuisson à la poêle qui évite un gratin liquide.", "Choisissez de petites courgettes, plus fermes et moins riches en graines."]
+},
+{
+  id: "e38", name: "Soupe de pois cassés aux lardons et croûtons", category: "economique", course: "plat",
+  diet: [T.SL], equipments: ["base", "mixeur"], prepTime: 10, cookTime: 60, difficulty: 1,
+  costPerPerson: 1.57, calories: 560, protein: 30,
+  skills: ["Cuire des légumineuses sans trempage", "Mixer une soupe épaisse"],
+  ingredients: [i("Pois cassés", 90), i("Lardons", 40), i("Carotte", 60), i("Oignon", 0.5, "pièce"), i("Poireau", 50), i("Laurier", 1, "feuille"), i("Thym", 0.25, "càc"), i("Pain de campagne", 1, "tranche"), i("Huile d'olive", 8, "ml")],
+  instructions: [
+    "Lardons|Faire dorer les lardons 5 minutes dans une cocotte sans matière grasse. Les réserver sur du papier absorbant.",
+    "Base|Faire suer l'oignon, la carotte et le poireau en dés 6 minutes dans le gras des lardons.",
+    "Cuire|Rincer les pois cassés et les ajouter avec le laurier, le thym et {500 ml} d'eau froide. Écumer, puis laisser frémir 45 minutes à demi couvert, jusqu'à ce que les pois s'écrasent. Ne pas saler avant la fin.",
+    "Mixer|Retirer le laurier et mixer. Allonger d'eau chaude si la soupe est trop épaisse, puis goûter avant de saler.",
+    "Servir|Dorer le pain en dés dans l'huile. Servir la soupe avec les croûtons et les lardons."
+  ],
+  tips: ["Les pois cassés n'ont pas besoin de tremper, mais ils accrochent : remuez le fond de temps en temps.", "La soupe épaissit beaucoup au réfrigérateur : rallongez-la d'eau en la réchauffant."]
+},
+{
+  id: "v20", name: "Soupe turque de lentilles corail, citron et pita", category: "vegan", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.VG, T.VN], equipments: ["base", "mixeur"], prepTime: 10, cookTime: 30, difficulty: 1,
+  costPerPerson: 1.89, calories: 490, protein: 22,
+  skills: ["Lier une soupe aux lentilles", "Huile parfumée au paprika"],
+  ingredients: [i("Lentilles corail", 80), i("Oignon", 0.5, "pièce"), i("Carotte", 60), i("Pomme de terre", 60), i("Ail", 1, "gousse"), i("Concentré de tomate", 1, "càs"), i("Cumin moulu", 0.5, "càc"), i("Bouillon de légumes (cube)", 0.5, "pièce"), i("Paprika doux", 0.5, "càc"), i("Menthe fraîche", 2), i("Citron", 0.5, "pièce"), i("Huile d'olive", 15, "ml"), i("Pita", 1, "pièce")],
+  instructions: [
+    "Base|Faire fondre l'oignon ciselé 5 minutes dans la moitié de l'huile. Ajouter l'ail, le concentré et le cumin, et remuer 1 minute.",
+    "Cuire|Ajouter les lentilles rincées, la carotte et la pomme de terre en petits dés, le bouillon et {450 ml} d'eau. Laisser frémir 20 minutes.",
+    "Mixer|Mixer jusqu'à obtenir une texture veloutée et allonger d'eau chaude si besoin. Saler et poivrer.",
+    "Huile au paprika|Chauffer le reste d'huile 30 secondes à feu doux avec le paprika, puis retirer du feu avant qu'il ne brunisse.",
+    "Servir|Verser la soupe dans les bols, ajouter un filet d'huile rouge et la menthe. Servir avec le citron à presser et la pita chaude."
+  ],
+  tips: ["Le citron n'est pas une option : il réveille toute la soupe.", "Rincez les lentilles jusqu'à ce que l'eau soit claire, elles moussent moins."]
+}
+);
+
+/* ---------- LOT 6 : CLASSIQUES FRANÇAIS, ITALIENS ET DU MONDE ---------- */
+RECIPES.push(
+{
+  id: "p31", name: "Veau Marengo aux champignons et à la tomate, tagliatelles", category: "proteine", course: "plat",
+  diet: [T.SP, T.SL], equipments: ["base"], prepTime: 20, cookTime: 95, difficulty: 2,
+  costPerPerson: 6.11, calories: 690, protein: 45,
+  skills: ["Colorer puis braiser du veau", "Lier une sauce à la farine"],
+  ingredients: [i("Épaule de veau", 170), i("Tomates concassées", 120), i("Champignons de Paris", 90), i("Petits oignons grelots", 50), i("Ail", 1, "gousse"), i("Vin blanc", 50, "ml"), i("Farine de blé", 5), i("Thym", 0.5, "càc"), i("Laurier", 1, "feuille"), i("Huile d'olive", 12, "ml"), i("Tagliatelles", 70), i("Persil plat", 4)],
+  instructions: [
+    "Colorer|Couper le veau en cubes de 4 cm, l'éponger et le saler. Le dorer dans les deux tiers de l'huile, en plusieurs fois, 8 minutes environ.",
+    "Singer|Saupoudrer de farine et remuer 2 minutes. Verser le vin, gratter les sucs et laisser réduire de moitié.",
+    "Braiser|Ajouter les tomates, l'ail, le thym, le laurier et {120 ml} d'eau. Couvrir et laisser mijoter 1 heure à feu très doux.",
+    "Garniture|Dorer les champignons et les petits oignons 8 minutes dans le reste d'huile. Les ajouter à la viande pour les 20 dernières minutes.",
+    "Servir|Le veau est prêt quand il se coupe à la fourchette. Cuire les tagliatelles, napper de sauce et parsemer de persil."
+  ],
+  tips: ["Une viande serrée dans la cocotte rend de l'eau : colorez en deux ou trois fois.", "Meilleur réchauffé le lendemain, comme tous les plats en sauce."]
+},
+{
+  id: "p32", name: "Paupiettes de veau maison aux champignons, carottes fondantes", category: "proteine", course: "plat",
+  diet: [T.SP], equipments: ["base"], prepTime: 35, cookTime: 55, difficulty: 2,
+  costPerPerson: 6.13, calories: 570, protein: 47,
+  skills: ["Aplatir et rouler une escalope", "Ficeler", "Braiser à court mouillement"],
+  ingredients: [i("Escalope de veau", 130), i("Dinde hachée", 50), i("Champignons de Paris", 80), i("Échalote", 1, "pièce"), i("Pain de mie", 0.5, "tranche"), i("Lait", 15, "ml"), i("Persil plat", 5), i("Carotte", 180), i("Vin blanc", 60, "ml"), i("Fond de veau (déshydraté)", 0.5, "càc"), i("Crème fraîche épaisse", 20), i("Beurre", 10), i("Huile neutre", 8, "ml")],
+  instructions: [
+    "Farce|Hacher un tiers des champignons et la moitié de l'échalote, et les faire sécher 5 minutes à la poêle. Les mélanger avec la dinde, le pain trempé dans le lait, le persil, du sel et du poivre.",
+    "Rouler|Aplatir les escalopes à 4 mm. Déposer la farce au centre, rabattre les côtés, rouler et ficeler comme un petit paquet.",
+    "Colorer|Dorer les paupiettes sur toutes les faces dans l'huile et la moitié du beurre, 8 minutes. Réserver.",
+    "Braiser|Faire suer le reste d'échalote, verser le vin et réduire de moitié. Ajouter le fond dissous dans {100 ml} d'eau et les paupiettes. Couvrir et cuire 30 minutes à feu doux, jusqu'à 74 °C au cœur de la farce.",
+    "Carottes|Pendant ce temps, cuire les carottes en rondelles 20 minutes à couvert avec le reste du beurre et un fond d'eau. Dorer le reste des champignons.",
+    "Finir|Retirer la ficelle. Réduire la sauce, ajouter la crème et les champignons, et napper les paupiettes."
+  ],
+  tips: ["La farce contient de la volaille : elle doit être cuite à cœur, vérifiez au thermomètre.", "Demandez au boucher des escalopes larges et fines, prises dans la noix."]
+},
+{
+  id: "s30", name: "Axoa de veau aux poivrons et piment d'Espelette, riz", category: "sain", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 20, cookTime: 50, difficulty: 2,
+  costPerPerson: 5.74, calories: 590, protein: 40,
+  skills: ["Couper une viande au couteau en petits dés", "Mijoter à découvert"],
+  ingredients: [i("Épaule de veau", 160), i("Poivron rouge", 1, "pièce"), i("Oignon", 0.75, "pièce"), i("Ail", 2, "gousse"), i("Piment d'Espelette", 0.5, "càc"), i("Thym", 0.25, "càc"), i("Laurier", 1, "feuille"), i("Bouillon de volaille (cube)", 0.25, "pièce"), i("Huile d'olive", 12, "ml"), i("Riz basmati", 65)],
+  instructions: [
+    "Tailler|Couper le veau en dés de 1 cm au couteau : c'est la texture de l'axoa, ni hachée ni en gros morceaux. Couper le poivron et l'oignon en petits dés.",
+    "Légumes|Faire fondre l'oignon et le poivron 10 minutes dans l'huile à feu moyen, sans trop les colorer.",
+    "Viande|Monter le feu, ajouter le veau et le saisir 5 minutes en remuant. Ajouter l'ail, le thym, le laurier et la moitié du piment.",
+    "Mijoter|Verser le bouillon dissous dans {150 ml} d'eau chaude. Cuire 30 minutes à feu doux, à demi couvert : il doit rester peu de jus.",
+    "Servir|Cuire le riz dans 1,5 fois son volume d'eau, couvert, 12 minutes, puis 5 minutes de repos. Ajouter le reste du piment au dernier moment pour garder son parfum."
+  ],
+  tips: ["Placez la viande 20 minutes au congélateur avant de la couper : les dés seront nets.", "Le piment d'Espelette parfume plus qu'il ne pique : ne craignez pas la dose."]
+},
+{
+  id: "p33", name: "Lapin à la moutarde, pommes de terre fondantes", category: "proteine", course: "plat",
+  diet: [T.SP, T.SG], equipments: ["base"], prepTime: 15, cookTime: 65, difficulty: 2,
+  costPerPerson: 5.4, calories: 640, protein: 46,
+  skills: ["Badigeonner une viande de moutarde", "Mijoter une viande maigre"],
+  ingredients: [i("Cuisse de lapin", 1, "pièce"), i("Moutarde", 2, "càc"), i("Moutarde à l'ancienne", 1, "càc"), i("Échalote", 1.5, "pièce"), i("Vin blanc", 80, "ml"), i("Crème fraîche épaisse", 35), i("Thym", 0.5, "càc"), i("Laurier", 1, "feuille"), i("Pomme de terre", 230), i("Beurre", 8), i("Huile neutre", 8, "ml"), i("Persil plat", 3)],
+  instructions: [
+    "Enrober|Saler les cuisses de lapin et les badigeonner de moutarde forte.",
+    "Dorer|Les colorer 5 minutes par face dans l'huile et le beurre, à feu moyen : la moutarde forme une croûte. Réserver.",
+    "Mijoter|Faire suer les échalotes 4 minutes, verser le vin et réduire de moitié. Remettre le lapin avec le thym, le laurier et {100 ml} d'eau. Couvrir et cuire 45 minutes à feu doux.",
+    "Pommes de terre|Ajouter les pommes de terre en quartiers dans la cocotte 25 minutes avant la fin, en les immergeant dans le jus.",
+    "Finir|Retirer le lapin quand la chair se détache de l'os. Réduire le jus, puis incorporer hors du feu la crème, la moutarde à l'ancienne et le persil."
+  ],
+  tips: ["Le lapin est très maigre : un feu trop fort le rend sec en quelques minutes.", "Ne salez pas trop au départ, la moutarde concentre en cuisant."]
+},
+{
+  id: "p34", name: "Poulet chasseur, champignons, tomate et estragon", category: "proteine", course: "plat",
+  diet: [T.SP, T.SL], equipments: ["base"], prepTime: 15, cookTime: 55, difficulty: 2,
+  costPerPerson: 4.27, calories: 620, protein: 40,
+  skills: ["Découper et dorer une volaille", "Construire une sauce chasseur"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Champignons de Paris", 120), i("Échalote", 1.5, "pièce"), i("Tomates concassées", 100), i("Vin blanc", 60, "ml"), i("Fond de veau (déshydraté)", 0.5, "càc"), i("Farine de blé", 4), i("Estragon", 2), i("Huile neutre", 10, "ml"), i("Pomme de terre", 220), i("Persil plat", 3)],
+  instructions: [
+    "Dorer|Saler le poulet et le dorer dans l'huile, 8 minutes côté peau et 3 minutes de l'autre. Réserver et garder une cuillère de gras.",
+    "Champignons|Saisir les champignons en quartiers 6 minutes à feu vif. Ajouter les échalotes 2 minutes, puis la farine 1 minute.",
+    "Mouiller|Verser le vin, gratter les sucs et réduire de moitié. Ajouter les tomates et le fond dissous dans {100 ml} d'eau.",
+    "Mijoter|Remettre le poulet, peau vers le haut et hors de la sauce. Cuire 30 minutes à feu doux, à demi couvert.",
+    "Servir|Cuire les pommes de terre 20 minutes à l'eau salée. Ajouter l'estragon et le persil dans la sauce au dernier moment et servir."
+  ],
+  tips: ["Gardez la peau au-dessus de la sauce : elle reste dorée au lieu de ramollir.", "L'estragon perd son parfum à la cuisson : toujours à la fin."]
+},
+{
+  id: "p35", name: "Poulet vallée d'Auge, pommes, cidre et crème", category: "proteine", course: "plat",
+  diet: [T.SP, T.SG], equipments: ["base"], prepTime: 15, cookTime: 50, difficulty: 2,
+  costPerPerson: 4.1, calories: 710, protein: 38,
+  skills: ["Réduire un cidre", "Caraméliser des pommes", "Sauce crème"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Cidre brut", 150, "ml"), i("Pomme", 0.75, "pièce"), i("Champignons de Paris", 80), i("Échalote", 1, "pièce"), i("Crème fraîche épaisse", 45), i("Beurre", 15), i("Huile neutre", 5, "ml"), i("Thym", 0.25, "càc"), i("Riz basmati", 65)],
+  instructions: [
+    "Dorer|Dorer le poulet salé dans l'huile et un tiers du beurre, 8 minutes côté peau et 3 minutes de l'autre. Réserver.",
+    "Garniture|Dans la même cocotte, faire suer l'échalote et les champignons émincés 6 minutes.",
+    "Cidre|Verser le cidre, gratter les sucs et faire bouillir 4 minutes. Remettre le poulet et le thym, couvrir et cuire 25 minutes à feu doux.",
+    "Pommes|Pendant ce temps, dorer les quartiers de pomme 6 minutes dans le reste du beurre, sans les remuer trop souvent.",
+    "Sauce|Retirer le poulet, réduire le jus d'un tiers et incorporer la crème. Laisser frémir 3 minutes, puis remettre le poulet et les pommes.",
+    "Riz|Cuire le riz dans 1,5 fois son volume d'eau salée, couvert, 12 minutes, puis 5 minutes de repos. Servir."
+  ],
+  tips: ["Un cidre brut est indispensable : un cidre doux rendrait la sauce trop sucrée.", "Choisissez des pommes qui tiennent à la cuisson, comme la reinette ou la boskoop."]
+},
+{
+  id: "e39", name: "Truffade auvergnate à la tomme fraîche et aux lardons", category: "economique", course: "plat",
+  diet: [T.SG], equipments: ["base"], prepTime: 15, cookTime: 35, difficulty: 2,
+  costPerPerson: 3, calories: 780, protein: 31,
+  skills: ["Cuire des pommes de terre à la graisse", "Faire filer une tomme"],
+  ingredients: [i("Pomme de terre", 300), i("Tomme fraîche", 100), i("Lardons", 45), i("Ail", 1, "gousse"), i("Persil plat", 4), i("Huile neutre", 10, "ml"), i("Salade verte", 60), i("Vinaigre de cidre", 1, "càc")],
+  instructions: [
+    "Préparer|Éplucher les pommes de terre et les couper en rondelles de 3 mm. Les rincer et bien les sécher. Couper la tomme en fines lamelles.",
+    "Lardons|Faire dorer les lardons 4 minutes dans une grande poêle, puis les réserver en gardant leur gras.",
+    "Pommes de terre|Ajouter les deux tiers de l'huile et les pommes de terre. Couvrir et cuire 22 minutes à feu moyen en les retournant délicatement : elles doivent être fondantes, dorées par endroits.",
+    "Fromage|Ajouter l'ail et les lardons, puis la tomme. Couper le feu et mélanger en soulevant jusqu'à ce que le fromage file.",
+    "Croûte|Tasser en galette et remettre 4 minutes à feu moyen sans remuer : le dessous forme une croûte. Servir avec le persil et la salade assaisonnée."
+  ],
+  tips: ["La tomme fraîche (ou « tome fraîche de Cantal ») ne se remplace pas par une tomme affinée, qui ne file pas.", "Ne salez qu'à la fin, après avoir goûté."]
+},
+{
+  id: "e40", name: "Aligot et saucisse de Toulouse grillée", category: "economique", course: "plat",
+  diet: [T.SG], equipments: ["base"], prepTime: 15, cookTime: 40, difficulty: 2,
+  costPerPerson: 3.74, calories: 880, protein: 38,
+  skills: ["Travailler une purée pour la faire filer", "Cuire une saucisse à feu doux"],
+  ingredients: [i("Pomme de terre", 280), i("Tomme fraîche", 110), i("Crème fraîche épaisse", 30), i("Beurre", 15), i("Ail", 1, "gousse"), i("Saucisse de Toulouse", 1, "pièce"), i("Huile neutre", 3, "ml")],
+  instructions: [
+    "Pommes de terre|Cuire les pommes de terre épluchées 20 minutes à l'eau salée avec la gousse d'ail. Égoutter et laisser sécher 1 minute sur le feu éteint.",
+    "Saucisses|Pendant ce temps, cuire les saucisses 16 minutes dans l'huile à feu moyen-doux en les retournant, jusqu'à ce qu'elles soient cuites à cœur.",
+    "Purée|Passer les pommes de terre et l'ail au presse-purée au-dessus d'une casserole. Incorporer le beurre puis la crème, à feu très doux. Saler légèrement.",
+    "Filer|Ajouter la tomme en fines lamelles, en deux ou trois fois, en tournant vigoureusement toujours dans le même sens avec une spatule en bois. Continuer 5 à 8 minutes, jusqu'à ce que l'aligot se détache des parois et file en ruban.",
+    "Servir|Servir immédiatement : l'aligot fige en refroidissant."
+  ],
+  tips: ["Un feu trop fort sépare le gras du fromage : restez très doux, quitte à prendre plus de temps.", "Une variété farineuse (bintje) donne une purée plus lisse."]
+},
+{
+  id: "e41", name: "Petit salé aux lentilles vertes et carottes", category: "economique", course: "plat",
+  diet: [T.SL, T.SG], equipments: ["base"], prepTime: 15, cookTime: 120, difficulty: 2,
+  costPerPerson: 2.98, calories: 640, protein: 45,
+  skills: ["Dessaler une viande", "Cuire des lentilles fermes"],
+  ingredients: [i("Petit salé", 170), i("Lentilles vertes", 80), i("Carotte", 100), i("Oignon", 0.5, "pièce"), i("Clou de girofle", 1, "pièce"), i("Laurier", 1, "feuille"), i("Thym", 0.5, "càc"), i("Ail", 1, "gousse"), i("Moutarde", 1, "càc"), i("Huile neutre", 5, "ml"), i("Persil plat", 3)],
+  instructions: [
+    "Dessaler|Faire tremper le petit salé 2 heures dans l'eau froide en la changeant deux fois. Le mettre ensuite dans une marmite d'eau froide, porter à ébullition 5 minutes et jeter l'eau.",
+    "Pocher|Couvrir d'eau froide propre avec le laurier, le thym et l'oignon piqué du clou de girofle. Laisser frémir 1 heure.",
+    "Base|Faire suer la carotte en dés et l'ail 5 minutes dans l'huile. Ajouter les lentilles rincées et mélanger.",
+    "Lentilles|Mouiller les lentilles avec {280 ml} de bouillon de cuisson, sans saler. Poser la viande dessus et cuire 25 à 30 minutes à feu doux, à demi couvert.",
+    "Servir|Trancher la viande, incorporer la moutarde aux lentilles, goûter et parsemer de persil."
+  ],
+  tips: ["Goûtez le bouillon avant de l'utiliser : s'il est trop salé, coupez-le d'eau.", "Le sel durcit la peau des lentilles : n'en ajoutez qu'à la fin, si besoin."]
+},
+{
+  id: "e42", name: "Potée auvergnate au chou, petit salé et saucisse", category: "economique", course: "plat",
+  diet: [T.SL, T.SG], equipments: ["base"], prepTime: 25, cookTime: 135, difficulty: 2,
+  costPerPerson: 3.32, calories: 700, protein: 42,
+  skills: ["Blanchir un chou", "Échelonner les cuissons"],
+  ingredients: [i("Petit salé", 120), i("Saucisse de Toulouse", 0.5, "pièce"), i("Chou vert", 180), i("Carotte", 90), i("Navet", 80), i("Pomme de terre", 160), i("Poireau", 50), i("Oignon", 0.25, "pièce"), i("Clou de girofle", 1, "pièce"), i("Laurier", 1, "feuille"), i("Poivre noir", 0.25, "càc"), i("Moutarde", 1, "càc")],
+  instructions: [
+    "Dessaler|Faire tremper la viande 2 heures dans l'eau froide, en changeant l'eau deux fois.",
+    "Départ|Mettre la viande dans une marmite, couvrir largement d'eau froide, porter à frémissement et écumer. Ajouter l'oignon piqué du clou de girofle, le laurier et le poivre. Cuire 1 heure 15 à petits frémissements.",
+    "Chou|Couper le chou en quartiers et le blanchir 5 minutes à l'eau bouillante, puis l'égoutter : il devient plus digeste.",
+    "Légumes|Ajouter les carottes, les navets et le chou dans la marmite pour 25 minutes. Ajouter ensuite les pommes de terre, le poireau et la saucisse, et poursuivre 25 minutes.",
+    "Servir|Goûter le bouillon avant de saler. Servir les viandes tranchées et les légumes avec la moutarde, et le bouillon à part."
+  ],
+  tips: ["Le bouillon de potée fait une soupe parfaite le lendemain, avec du pain et du fromage.", "Gardez un frémissement léger : à gros bouillons, les légumes se défont."]
+},
+{
+  id: "m24", name: "Brandade de morue gratinée, salade verte", category: "mediterraneen", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 25, cookTime: 45, difficulty: 2,
+  costPerPerson: 4.63, calories: 620, protein: 42,
+  skills: ["Dessaler et pocher de la morue", "Monter une brandade à l'huile d'olive"],
+  ingredients: [i("Morue dessalée", 150), i("Pomme de terre", 200), i("Lait", 120, "ml"), i("Ail", 2, "gousse"), i("Huile d'olive", 30, "ml"), i("Laurier", 1, "feuille"), i("Citron", 0.25, "pièce"), i("Persil plat", 4), i("Chapelure", 5), i("Salade verte", 50)],
+  instructions: [
+    "Pommes de terre|Cuire les pommes de terre épluchées 20 minutes à l'eau non salée, puis les écraser.",
+    "Pocher|Mettre la morue dans le lait froid avec le laurier et une gousse d'ail. Chauffer doucement et laisser 8 minutes dans le lait frémissant, sans bouillir. Égoutter en gardant le lait, puis effeuiller en retirant peau et arêtes.",
+    "Monter|Écraser la morue à la spatule sur feu très doux avec le reste d'ail râpé. Verser les trois quarts de l'huile en filet, en alternant avec quelques cuillères de lait chaud, jusqu'à une texture crémeuse.",
+    "Mélanger|Incorporer les pommes de terre, le jus de citron et le persil. Goûter avant de saler.",
+    "Gratiner|Verser dans un plat, parsemer de chapelure et arroser du reste d'huile. Enfourner 12 minutes à 210 °C. Servir avec la salade."
+  ],
+  tips: ["Avec de la morue salée, comptez 24 à 48 heures de dessalage au réfrigérateur en changeant l'eau 4 à 5 fois.", "La morue ne doit pas bouillir, elle deviendrait dure."]
+},
+{
+  id: "s31", name: "Parmentier de poisson aux poireaux", category: "sain", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 20, cookTime: 50, difficulty: 2,
+  costPerPerson: 4.49, calories: 570, protein: 36,
+  skills: ["Pocher un poisson au lait", "Velouté au lait parfumé"],
+  ingredients: [i("Filet de colin", 100), i("Pavé de saumon", 50), i("Pomme de terre", 250), i("Poireau", 120), i("Lait", 170, "ml"), i("Beurre", 18), i("Farine de blé", 8), i("Citron", 0.25, "pièce"), i("Aneth", 3), i("Muscade", 0.1, "càc"), i("Chapelure", 5)],
+  instructions: [
+    "Purée|Cuire les pommes de terre épluchées 20 minutes à l'eau salée. Les écraser avec un tiers du beurre, {40 ml} de lait chaud et la muscade.",
+    "Poireaux|Faire fondre les poireaux émincés 12 minutes dans un tiers du beurre, à couvert puis à découvert.",
+    "Poisson|Porter le reste du lait à frémissement, y pocher les poissons 5 minutes à feu très doux, puis les égoutter et les effeuiller. Garder le lait.",
+    "Sauce|Faire un roux avec le reste du beurre et la farine, verser le lait de cuisson en fouettant et cuire 4 minutes. Ajouter le citron et l'aneth.",
+    "Gratiner|Mélanger poisson, poireaux et sauce dans un plat. Couvrir de purée, strier à la fourchette, parsemer de chapelure et enfourner 20 minutes à 200 °C."
+  ],
+  tips: ["Le poisson finit de cuire au four : pochez-le juste assez pour l'effeuiller.", "Vérifiez les arêtes à la main avant de monter le plat, surtout pour des enfants."]
+},
+{
+  id: "m25", name: "Osso buco à la gremolata, polenta crémeuse", category: "mediterraneen", course: "plat",
+  diet: [T.SP], equipments: ["base"], prepTime: 20, cookTime: 120, difficulty: 2,
+  costPerPerson: 7.2, calories: 720, protein: 50,
+  skills: ["Braiser un jarret", "Gremolata", "Polenta sans grumeaux"],
+  ingredients: [i("Jarret de veau", 300), i("Farine de blé", 6), i("Oignon", 0.5, "pièce"), i("Carotte", 60), i("Céleri branche", 30), i("Tomates concassées", 120), i("Vin blanc", 80, "ml"), i("Ail", 1.5, "gousse"), i("Citron", 0.25, "pièce"), i("Persil plat", 6), i("Laurier", 1, "feuille"), i("Huile d'olive", 12, "ml"), i("Polenta", 55), i("Parmesan", 12), i("Beurre", 8)],
+  instructions: [
+    "Fariner et dorer|Inciser le bord des tranches pour qu'elles restent plates. Les saler, les fariner et les dorer 4 minutes par face dans l'huile. Réserver.",
+    "Base|Faire suer l'oignon, la carotte et le céleri en petits dés 8 minutes. Verser le vin et réduire de moitié.",
+    "Braiser|Ajouter les tomates, le laurier, les deux tiers de l'ail et {120 ml} d'eau. Remettre la viande à plat, couvrir et cuire 1 heure 30 à feu très doux, en retournant une fois.",
+    "Gremolata|Hacher ensemble le zeste du citron, le persil et le reste d'ail.",
+    "Polenta|Verser la polenta en pluie dans {250 ml} d'eau bouillante salée en fouettant. Cuire selon le paquet en remuant, puis incorporer le beurre et le parmesan.",
+    "Servir|La viande doit se détacher de l'os. Parsemer de gremolata au dernier moment."
+  ],
+  tips: ["Ne jetez pas la moelle : étalée sur du pain, c'est le meilleur morceau.", "Une seule couche dans la cocotte, sinon les tranches se défont en les retournant."]
+},
+{
+  id: "m26", name: "Saltimbocca de veau, jambon cru et sauge, haricots verts", category: "mediterraneen", course: "plat",
+  diet: [], equipments: ["base"], prepTime: 15, cookTime: 15, difficulty: 2,
+  costPerPerson: 6.63, calories: 480, protein: 45,
+  skills: ["Cuisson minute d'une escalope", "Déglacer au vin blanc"],
+  ingredients: [i("Escalope de veau", 140), i("Jambon cru", 1.5, "tranche"), i("Sauge", 3), i("Farine de blé", 5), i("Vin blanc", 60, "ml"), i("Beurre", 15), i("Huile d'olive", 8, "ml"), i("Haricots verts", 170)],
+  instructions: [
+    "Haricots verts|Cuire les haricots 8 minutes à l'eau bouillante salée et les égoutter.",
+    "Préparer|Aplatir les escalopes à 4 mm et les couper en morceaux de la taille d'une main. Poser sur chacune une feuille de sauge et une tranche de jambon, et fixer avec une pique en bois. Ne pas saler. Fariner seulement le côté sans jambon.",
+    "Saisir|Chauffer l'huile et un tiers du beurre à feu vif. Cuire 1 minute côté jambon, retourner et cuire 2 minutes. Réserver au chaud.",
+    "Sauce|Verser le vin, gratter les sucs et réduire de moitié. Incorporer le reste du beurre froid hors du feu en remuant la poêle.",
+    "Servir|Réchauffer les haricots dans la sauce 30 secondes, retirer les piques et servir aussitôt."
+  ],
+  tips: ["Tout se joue en 3 minutes : préparez la garniture avant d'allumer la poêle.", "Le jambon apporte tout le sel nécessaire."]
+},
+{
+  id: "m27", name: "Risotto à la milanaise, safran et parmesan", category: "mediterraneen", course: "plat",
+  diet: [T.SP], equipments: ["base"], prepTime: 10, cookTime: 28, difficulty: 2,
+  costPerPerson: 2.44, calories: 610, protein: 17,
+  skills: ["Infuser du safran", "Cuisson d'un risotto louche par louche"],
+  ingredients: [i("Riz carnaroli", 85), i("Safran", 1, "pincée"), i("Bouillon de volaille (cube)", 0.5, "pièce"), i("Oignon", 0.25, "pièce"), i("Vin blanc", 50, "ml"), i("Beurre", 20), i("Parmesan", 25)],
+  instructions: [
+    "Safran|Infuser le safran dans deux cuillères de bouillon chaud pendant 10 minutes. Garder le reste du bouillon, dissous dans {380 ml} d'eau, frémissant à côté.",
+    "Nacrer|Faire suer l'oignon ciselé très finement 4 minutes dans un tiers du beurre, sans coloration. Ajouter le riz et remuer 2 minutes.",
+    "Mouiller|Verser le vin et le laisser s'évaporer. Ajouter le bouillon louche par louche, en remuant souvent, pendant 17 minutes environ. Verser le safran et son infusion à mi-cuisson.",
+    "Mantecare|Hors du feu, ajouter le reste du beurre très froid et le parmesan. Remuer énergiquement, couvrir 2 minutes et rectifier la texture avec un peu de bouillon.",
+    "Servir|Le risotto doit s'étaler tout seul dans l'assiette. Servir immédiatement."
+  ],
+  tips: ["Utilisez du safran en pistils : la poudre bon marché n'est souvent que du colorant.", "Le beurre froid fait l'émulsion : tiède, il rend le risotto gras."]
+},
+{
+  id: "m28", name: "Lasagnes aux épinards et à la ricotta", category: "mediterraneen", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 25, cookTime: 55, difficulty: 2,
+  costPerPerson: 4, calories: 660, protein: 32,
+  skills: ["Essorer des épinards", "Monter des lasagnes sans excès de liquide"],
+  ingredients: [i("Feuilles de lasagne", 65), i("Épinards frais", 200), i("Ricotta", 90), i("Lait", 170, "ml"), i("Beurre", 12), i("Farine de blé", 12), i("Parmesan", 15), i("Mozzarella", 40), i("Ail", 1, "gousse"), i("Muscade", 0.15, "càc"), i("Huile d'olive", 5, "ml")],
+  instructions: [
+    "Épinards|Faire tomber les épinards avec l'ail dans l'huile 3 minutes. Les presser fortement, les hacher et les mélanger avec la ricotta, la moitié du parmesan, la muscade, du sel et du poivre.",
+    "Béchamel|Faire fondre le beurre, ajouter la farine et remuer 2 minutes. Verser le lait en fouettant et cuire 5 minutes. Elle doit rester assez fluide pour cuire les pâtes.",
+    "Monter|Étaler un peu de béchamel au fond du plat. Alterner pâtes, garniture et béchamel sur trois ou quatre couches. Finir par la béchamel, la mozzarella égouttée et le reste du parmesan.",
+    "Cuire|Enfourner 35 minutes à 180 °C, sous une feuille de papier cuisson les 20 premières minutes.",
+    "Reposer|Attendre 10 minutes avant de couper : les couches se tiennent."
+  ],
+  tips: ["Des épinards mal pressés font des lasagnes noyées : prenez-les à pleines mains.", "Avec des pâtes sèches sans précuisson, prévoyez une béchamel plus liquide."]
+},
+{
+  id: "m29", name: "Tajine d'agneau aux pruneaux et amandes, semoule", category: "mediterraneen", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 20, cookTime: 120, difficulty: 2,
+  costPerPerson: 5.01, calories: 780, protein: 41,
+  skills: ["Braiser de l'agneau aux épices", "Glacer des pruneaux au miel"],
+  ingredients: [i("Épaule d'agneau", 180), i("Pruneaux", 50), i("Amandes", 12), i("Oignon", 1, "pièce"), i("Ail", 1, "gousse"), i("Miel", 1.5, "càc"), i("Cannelle", 0.5, "càc"), i("Gingembre frais", 4), i("Curcuma", 0.25, "càc"), i("Ras el hanout", 0.5, "càc"), i("Huile d'olive", 12, "ml"), i("Graines de sésame", 3), i("Semoule", 60), i("Coriandre fraîche", 3)],
+  instructions: [
+    "Épices|Mélanger l'agneau en gros cubes avec le gingembre, le curcuma, le ras el hanout, la moitié de la cannelle, du sel et la moitié de l'huile.",
+    "Dorer|Colorer la viande 8 minutes à feu moyen dans une cocotte. Ajouter les oignons émincés et l'ail, et les faire fondre 8 minutes.",
+    "Mijoter|Verser {250 ml} d'eau, couvrir et cuire 1 heure 20 à feu très doux. Ajouter un peu d'eau si le fond accroche.",
+    "Pruneaux|Prélever une louche de sauce dans une petite casserole avec les pruneaux, le miel et le reste de cannelle. Laisser frémir 12 minutes, jusqu'à ce que les pruneaux soient gonflés et brillants.",
+    "Finir|Dorer les amandes 3 minutes dans le reste d'huile. Faire gonfler la semoule 5 minutes dans son volume d'eau bouillante, puis l'égrainer.",
+    "Servir|Disposer les pruneaux sur la viande, napper de sirop et parsemer d'amandes, de sésame et de coriandre."
+  ],
+  tips: ["La sauce doit être courte et sirupeuse : découvrez en fin de cuisson si elle est trop liquide.", "Des pruneaux dénoyautés mais entiers tiennent mieux que des pruneaux très moelleux."]
+},
+{
+  id: "m30", name: "Harira, soupe marocaine au bœuf, pois chiches et lentilles", category: "mediterraneen", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 20, cookTime: 75, difficulty: 2,
+  costPerPerson: 3.2, calories: 540, protein: 36,
+  skills: ["Lier une soupe à la farine délayée", "Superposer herbes et épices"],
+  ingredients: [i("Paleron de bœuf", 80), i("Pois chiches (boîte)", 70), i("Lentilles vertes", 35), i("Tomates concassées", 150), i("Oignon", 0.5, "pièce"), i("Céleri branche", 40), i("Concentré de tomate", 1, "càs"), i("Coriandre fraîche", 8), i("Persil plat", 6), i("Curcuma", 0.25, "càc"), i("Gingembre frais", 3), i("Cannelle", 0.25, "càc"), i("Ditalini", 20), i("Farine de blé", 8), i("Citron", 0.25, "pièce"), i("Huile d'olive", 10, "ml")],
+  instructions: [
+    "Viande|Couper le bœuf en dés de 1 cm. Le faire revenir 6 minutes dans l'huile avec l'oignon ciselé et le céleri en petits dés.",
+    "Épices|Ajouter le gingembre râpé, le curcuma et la cannelle 1 minute, puis les tomates et la moitié des herbes hachées.",
+    "Mijoter|Verser {600 ml} d'eau et laisser frémir 30 minutes. Ajouter les lentilles rincées et poursuivre 25 minutes.",
+    "Garnir|Ajouter les pois chiches, le concentré et les pâtes, et cuire 10 minutes.",
+    "Lier|Délayer la farine dans {50 ml} d'eau froide sans grumeaux. La verser en filet dans la soupe en remuant sans arrêt, puis cuire encore 8 minutes : la harira devient veloutée.",
+    "Servir|Saler, ajouter le reste des herbes et servir avec le citron."
+  ],
+  tips: ["Remuez bien après avoir versé la farine, sinon elle tombe au fond et accroche.", "Elle épaissit en refroidissant : rallongez-la d'eau avant de la réchauffer."]
+},
+{
+  id: "p36", name: "Goulash hongrois au bœuf et paprika, pommes de terre", category: "proteine", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 20, cookTime: 140, difficulty: 2,
+  costPerPerson: 4.45, calories: 640, protein: 45,
+  skills: ["Mijoter un bœuf à collagène", "Travailler le paprika en quantité"],
+  ingredients: [i("Paleron de bœuf", 180), i("Oignon", 1, "pièce"), i("Poivron rouge", 0.5, "pièce"), i("Paprika doux", 3, "càc"), i("Cumin moulu", 0.25, "càc"), i("Ail", 1, "gousse"), i("Concentré de tomate", 1, "càs"), i("Pomme de terre", 230), i("Laurier", 1, "feuille"), i("Huile neutre", 12, "ml"), i("Vinaigre de cidre", 1, "càc")],
+  instructions: [
+    "Oignons|Faire fondre les oignons émincés 12 minutes dans l'huile à feu moyen : ils forment le liant de la sauce.",
+    "Viande|Ajouter le bœuf en cubes de 3 cm et le saisir 5 minutes en remuant.",
+    "Paprika|Retirer la cocotte du feu, ajouter le paprika, le cumin et l'ail, puis mélanger. Verser aussitôt {350 ml} d'eau, le concentré et le laurier, pour que le paprika ne brûle pas.",
+    "Mijoter|Remettre sur le feu, couvrir et cuire 1 heure 30 à feu très doux.",
+    "Légumes|Ajouter le poivron en lanières et les pommes de terre en cubes. Poursuivre 30 minutes. Saler et finir avec le vinaigre."
+  ],
+  tips: ["Le paprika fait tout le plat : un pot ouvert depuis deux ans n'a plus de goût.", "Pour une sauce plus épaisse, écrasez quelques morceaux de pomme de terre."]
+},
+{
+  id: "p37", name: "Bœuf lôc lac, sauce citron-poivre, riz et tomates", category: "proteine", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 20, cookTime: 10, difficulty: 2,
+  costPerPerson: 5.06, calories: 620, protein: 40,
+  skills: ["Saisir des cubes à feu très vif", "Sauce citron-poivre"],
+  ingredients: [i("Bœuf à sauter", 150), i("Sauce soja", 12, "ml"), i("Sauce d'huître", 2, "càc"), i("Ail", 2, "gousse"), i("Sucre", 1, "càc"), i("Fécule de maïs", 3), i("Poivre noir", 1, "càc"), i("Citron vert", 0.5, "pièce"), i("Oignon rouge", 0.5, "pièce"), i("Tomate", 80), i("Concombre", 60), i("Salade verte", 30), i("Huile neutre", 12, "ml"), i("Riz jasmin", 70)],
+  instructions: [
+    "Mariner|Couper le bœuf en cubes de 2 cm. Le mélanger avec la sauce soja, la sauce d'huître, l'ail écrasé, le sucre et la fécule. Laisser 20 minutes.",
+    "Riz|Cuire le riz rincé dans 1,3 fois son volume d'eau, couvert, 12 minutes, puis 5 minutes de repos.",
+    "Sauce|Mélanger le poivre concassé, une pincée de sel et le jus de citron vert : c'est la sauce dans laquelle on trempe chaque bouchée.",
+    "Saisir|Chauffer l'huile dans un wok jusqu'à ce qu'elle fume légèrement. Saisir la viande 1 minute sans remuer, puis 1 à 2 minutes en la faisant sauter. Ajouter l'oignon en lamelles 30 secondes.",
+    "Servir|Dresser sur la salade, la tomate et le concombre en rondelles, avec le riz et la sauce."
+  ],
+  tips: ["Sortez la viande du froid 15 minutes avant : trop froide, elle fait chuter la chaleur du wok.", "Du poivre de Kampot, si vous en trouvez, est l'accord d'origine."]
+},
+{
+  id: "p38", name: "Porc au caramel, riz jasmin et concombre", category: "proteine", course: "plat",
+  diet: [T.SL, T.SG], equipments: ["base"], prepTime: 15, cookTime: 75, difficulty: 2,
+  costPerPerson: 3.25, calories: 700, protein: 38,
+  skills: ["Réussir un caramel à sec", "Mijoter et glacer une viande"],
+  ingredients: [i("Échine de porc", 180), i("Sucre", 18), i("Sauce nuoc-mâm", 4, "càc"), i("Ail", 2, "gousse"), i("Gingembre frais", 6), i("Oignon", 0.5, "pièce"), i("Poivre noir", 0.25, "càc"), i("Oignon vert", 1, "pièce"), i("Concombre", 80), i("Huile neutre", 8, "ml"), i("Riz jasmin", 70)],
+  instructions: [
+    "Préparer|Couper le porc en cubes de 3 cm et les éponger. Émincer l'oignon, hacher l'ail et le gingembre.",
+    "Caramel|Faire fondre le sucre à sec dans une cocotte, sans remuer, jusqu'à une couleur ambre foncé. Retirer du feu et ajouter {60 ml} d'eau chaude avec précaution : cela projette.",
+    "Enrober|Remettre sur le feu, ajouter l'huile et le porc, et remuer 5 minutes pour l'enrober de caramel. Ajouter l'oignon, l'ail et le gingembre 3 minutes.",
+    "Mijoter|Verser le nuoc-mâm et {150 ml} d'eau. Couvrir et cuire 40 minutes à feu doux.",
+    "Glacer|Découvrir et réduire 12 à 15 minutes en remuant : la sauce devient sirupeuse et nappe la viande. Poivrer.",
+    "Servir|Cuire le riz dans 1,3 fois son volume d'eau, couvert, 12 minutes, puis 5 minutes de repos. Servir avec le concombre et l'oignon vert."
+  ],
+  tips: ["Un caramel trop clair ne donne que du sucre ; trop foncé, il devient amer. Visez la couleur du thé fort.", "Rien ne remplace le nuoc-mâm ici : c'est lui qui équilibre le sucre."]
+},
+{
+  id: "f26", name: "Poulet aigre-doux à l'ananas et aux poivrons, riz", category: "fastfood", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 20, cookTime: 20, difficulty: 2,
+  costPerPerson: 3.44, calories: 680, protein: 37,
+  skills: ["Enrober à la fécule", "Équilibrer sucre et acidité"],
+  ingredients: [i("Blanc de poulet", 140), i("Fécule de maïs", 18), i("Ananas", 90), i("Poivron rouge", 0.5, "pièce"), i("Oignon", 0.5, "pièce"), i("Ketchup", 20), i("Vinaigre de riz", 1.5, "càs"), i("Sucre", 2, "càc"), i("Sauce soja", 12, "ml"), i("Gingembre frais", 4), i("Huile neutre", 20, "ml"), i("Riz jasmin", 70)],
+  instructions: [
+    "Sauce|Mélanger le ketchup, le vinaigre, le sucre, la sauce soja, un sixième de la fécule et {60 ml} d'eau.",
+    "Riz|Cuire le riz rincé dans 1,3 fois son volume d'eau, couvert, 12 minutes, puis 5 minutes de repos.",
+    "Poulet|Couper le poulet en cubes de 2,5 cm, le saler et l'enrober du reste de fécule. Le dorer 6 minutes dans les trois quarts de l'huile bien chaude, sans surcharger la poêle. Vérifier qu'il est cuit à cœur et réserver.",
+    "Légumes|Dans le reste d'huile, saisir le poivron et l'oignon en gros carrés 3 minutes, puis l'ananas et le gingembre râpé 2 minutes.",
+    "Napper|Verser la sauce : elle épaissit et brille en 1 minute. Remettre le poulet, mélanger 30 secondes et servir aussitôt."
+  ],
+  tips: ["La sauce s'ajoute au dernier moment, sinon la croûte ramollit.", "L'ananas frais est meilleur ; en boîte, prenez-le au jus et non au sirop."]
+},
+{
+  id: "e43", name: "Nasi goreng, riz frit indonésien au poulet et œuf au plat", category: "economique", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 15, cookTime: 15, difficulty: 2,
+  costPerPerson: 3.05, calories: 640, protein: 36,
+  skills: ["Griller un riz au wok", "Pâte aromatique"],
+  ingredients: [i("Riz jasmin", 75), i("Blanc de poulet", 80), i("Œuf", 1, "pièce"), i("Chou blanc", 60), i("Carotte", 40), i("Échalote", 1, "pièce"), i("Ail", 2, "gousse"), i("Sauce soja", 15, "ml"), i("Sucre", 1.5, "càc"), i("Piment d'Espelette", 0.5, "càc"), i("Sauce nuoc-mâm", 0.5, "càc"), i("Concombre", 50), i("Oignon vert", 1, "pièce"), i("Huile neutre", 18, "ml")],
+  instructions: [
+    "Riz|Utiliser un riz cuit la veille et bien froid, émietté à la main.",
+    "Sauce|Mélanger la sauce soja et le sucre : ce mélange remplace le kecap manis, la sauce soja sucrée indonésienne.",
+    "Pâte|Écraser ensemble l'échalote, l'ail et le piment. Les faire revenir 2 minutes dans la moitié de l'huile, à feu moyen.",
+    "Sauter|Monter à feu vif, ajouter le poulet en petits dés 3 minutes, puis la carotte râpée et le chou émincé 2 minutes. Ajouter le riz, le laisser griller 1 minute, puis le faire sauter 2 minutes avec la sauce et le nuoc-mâm.",
+    "Œuf|Cuire l'œuf au plat dans le reste d'huile chaude : les bords doivent être croustillants, le jaune coulant.",
+    "Servir|Poser l'œuf sur le riz et servir avec le concombre et l'oignon vert."
+  ],
+  tips: ["Le sucre de la sauce caramélise au contact du wok : c'est ce qui donne la couleur brune.", "Le riz cuit doit être mis au froid dans l'heure et consommé sous 24 heures."]
+},
+{
+  id: "p39", name: "Oyakodon, bol de riz japonais au poulet et à l'œuf", category: "proteine", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 10, cookTime: 20, difficulty: 2,
+  costPerPerson: 2.71, calories: 620, protein: 41,
+  skills: ["Cuire un œuf juste pris", "Bouillon sucré-salé"],
+  ingredients: [i("Haut de cuisse de poulet désossé", 120), i("Œuf", 2, "pièce"), i("Oignon", 0.5, "pièce"), i("Sauce soja", 20, "ml"), i("Sucre", 2, "càc"), i("Vinaigre de riz", 0.5, "càc"), i("Riz rond", 80), i("Oignon vert", 1, "pièce")],
+  instructions: [
+    "Riz|Rincer le riz jusqu'à ce que l'eau soit claire. Le cuire dans 1,2 fois son volume d'eau, couvert, 12 minutes à feu très doux, puis 10 minutes de repos.",
+    "Bouillon|Dans une petite poêle, porter à frémissement {80 ml} d'eau, la sauce soja, le sucre et le vinaigre. Ajouter l'oignon en lamelles et cuire 3 minutes.",
+    "Poulet|Ajouter le poulet en morceaux de 2 cm et cuire 6 minutes à feu moyen en le retournant, jusqu'à ce qu'il soit cuit à cœur.",
+    "Œufs|Battre les œufs très légèrement, blanc et jaune encore visibles. En verser les deux tiers en filet, couvrir 1 minute, puis ajouter le reste et couvrir 30 secondes.",
+    "Servir|Faire glisser le tout sur le riz chaud et parsemer d'oignon vert."
+  ],
+  tips: ["L'œuf doit rester baveux : préférez des œufs extra-frais, et cuisez-les entièrement pour une personne fragile.", "Une petite poêle par portion donne le bon résultat, comme au Japon."]
+},
+{
+  id: "f27", name: "Enchiladas au poulet, sauce tomate épicée et cheddar", category: "fastfood", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 25, cookTime: 40, difficulty: 2,
+  costPerPerson: 4.52, calories: 740, protein: 45,
+  skills: ["Effilocher un poulet poché", "Sauce pimentée", "Gratiner"],
+  ingredients: [i("Tortilla de maïs", 3, "pièce"), i("Blanc de poulet", 110), i("Haricots noirs (boîte)", 50), i("Tomates concassées", 180), i("Oignon", 0.5, "pièce"), i("Ail", 1, "gousse"), i("Cumin moulu", 0.5, "càc"), i("Paprika fumé", 0.5, "càc"), i("Piment d'Espelette", 0.5, "càc"), i("Cheddar", 45), i("Yaourt grec", 25), i("Citron vert", 0.25, "pièce"), i("Coriandre fraîche", 4), i("Huile neutre", 8, "ml")],
+  instructions: [
+    "Poulet|Plonger le poulet dans l'eau frémissante salée et le cuire 14 minutes à feu très doux, jusqu'à 74 °C à cœur. L'effilocher à la fourchette.",
+    "Sauce|Faire fondre l'oignon 5 minutes dans l'huile, ajouter l'ail et les épices 30 secondes, puis les tomates. Cuire 10 minutes et écraser grossièrement.",
+    "Garniture|Mélanger le poulet, les haricots égouttés, un tiers de la sauce et un tiers du cheddar.",
+    "Rouler|Préchauffer le four à 200 °C. Réchauffer les tortillas 20 secondes par face pour les assouplir, les garnir, les rouler et les ranger serrées dans un plat, pli en dessous.",
+    "Gratiner|Napper du reste de sauce et de cheddar. Enfourner 15 minutes, jusqu'à ce que le fromage bulle.",
+    "Servir|Ajouter le yaourt au citron vert et la coriandre."
+  ],
+  tips: ["Une tortilla froide se casse en la roulant : réchauffez-les une par une et gardez-les sous un torchon.", "Avec un reste de poulet rôti, le plat est prêt en 30 minutes."]
+},
+{
+  id: "f28", name: "Empanadas argentines au bœuf, olives et œuf", category: "fastfood", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 40, cookTime: 40, difficulty: 2,
+  costPerPerson: 2.64, calories: 700, protein: 31,
+  skills: ["Pâte brisée souple", "Fermer des chaussons au repulgue"],
+  ingredients: [i("Farine de blé", 85), i("Beurre", 25), i("Bœuf haché 15 % MG", 100), i("Oignon", 0.75, "pièce"), i("Œuf", 0.75, "pièce"), i("Olives vertes", 15), i("Paprika doux", 0.75, "càc"), i("Cumin moulu", 0.5, "càc"), i("Piment d'Espelette", 0.25, "càc"), i("Huile neutre", 6, "ml"), i("Salade verte", 40)],
+  instructions: [
+    "Pâte|Mélanger la farine et une pincée de sel, incorporer le beurre fondu puis {35 ml} d'eau tiède. Pétrir 2 minutes et laisser reposer 30 minutes au frais.",
+    "Garniture|Faire fondre l'oignon ciselé 8 minutes dans l'huile. Ajouter le bœuf 5 minutes, puis les épices et du sel. Laisser refroidir complètement.",
+    "Œufs|Cuire deux tiers des œufs 10 minutes, les écaler et les hacher. Les ajouter à la viande avec les olives en morceaux.",
+    "Façonner|Étaler la pâte à 3 mm et découper des disques de 12 cm. Garnir d'une bonne cuillère, humidifier le bord, plier en demi-lune et presser. Replier le bord en petite torsade.",
+    "Cuire|Dorer au reste d'œuf battu et enfourner 20 à 22 minutes à 200 °C, jusqu'à ce que les empanadas soient bien colorées. Servir avec la salade."
+  ],
+  tips: ["Une garniture tiède fait fondre le beurre de la pâte, et les chaussons s'ouvrent : attendez qu'elle soit froide.", "Crues, elles se congèlent très bien ; cuisez-les alors 5 minutes de plus."]
+},
+{
+  id: "f29", name: "Jambalaya au poulet, chorizo et crevettes", category: "fastfood", course: "plat",
+  diet: [], equipments: ["base"], prepTime: 20, cookTime: 45, difficulty: 2,
+  costPerPerson: 4.65, calories: 740, protein: 45,
+  skills: ["Cuire un riz dans un bouillon garni", "Base oignon, céleri, poivron"],
+  ingredients: [i("Riz basmati", 75), i("Haut de cuisse de poulet désossé", 80), i("Chorizo", 30), i("Crevettes décortiquées", 60), i("Oignon", 0.5, "pièce"), i("Céleri branche", 30), i("Poivron rouge", 0.5, "pièce"), i("Tomates concassées", 100), i("Ail", 1, "gousse"), i("Paprika fumé", 0.75, "càc"), i("Thym", 0.5, "càc"), i("Piment d'Espelette", 0.5, "càc"), i("Laurier", 1, "feuille"), i("Bouillon de volaille (cube)", 0.25, "pièce"), i("Oignon vert", 1, "pièce"), i("Huile neutre", 6, "ml")],
+  instructions: [
+    "Viandes|Faire dorer le chorizo en rondelles 3 minutes dans l'huile, puis le réserver. Colorer le poulet en morceaux 5 minutes dans le gras rendu.",
+    "Base|Ajouter l'oignon, le céleri et le poivron en dés et les faire fondre 8 minutes. Ajouter l'ail et les épices, 30 secondes.",
+    "Riz|Ajouter le riz non rincé et remuer 1 minute. Verser les tomates et le bouillon dissous dans {170 ml} d'eau chaude, avec le laurier et le chorizo.",
+    "Cuire|Porter à frémissement, couvrir et cuire 16 minutes à feu très doux, sans soulever le couvercle ni remuer.",
+    "Crevettes|Poser les crevettes sur le riz, couvrir et cuire 4 minutes. Laisser reposer 5 minutes hors du feu.",
+    "Servir|Mélanger délicatement à la fourchette et parsemer d'oignon vert."
+  ],
+  tips: ["Remuer pendant la cuisson libère l'amidon et donne un riz pâteux.", "En Louisiane, on utilise de l'andouille fumée locale ; le chorizo en est l'équivalent le plus facile à trouver."]
+}
+);
+
+/* ---------- LOT 7 : GRANDES OCCASIONS ET TECHNIQUES AVANCÉES ---------- */
+RECIPES.push(
+{
+  id: "g19", name: "Bœuf Wellington, duxelles de champignons et jambon cru", category: "gastronomique", course: "plat",
+  diet: [], equipments: ["base", "four"], prepTime: 50, cookTime: 55, difficulty: 3,
+  costPerPerson: 13.4, calories: 780, protein: 48,
+  skills: ["Duxelles sèche", "Envelopper une viande en croûte", "Maîtriser une cuisson à cœur"],
+  ingredients: [i("Filet de bœuf", 170), i("Pâte feuilletée", 0.25, "pièce"), i("Champignons de Paris", 120), i("Échalote", 1, "pièce"), i("Jambon cru", 1.5, "tranche"), i("Moutarde", 1, "càc"), i("Jaune d'œuf", 0.5, "pièce"), i("Thym", 0.25, "càc"), i("Beurre", 8), i("Huile neutre", 5, "ml"), i("Haricots verts", 120)],
+  instructions: [
+    "Saisir|Ficeler le filet entier, le saler et le saisir 1 minute par face dans l'huile fumante. Le badigeonner aussitôt de moutarde et le laisser refroidir complètement.",
+    "Duxelles|Hacher très finement les champignons et l'échalote. Les cuire dans le beurre avec le thym 12 à 15 minutes, jusqu'à ce qu'il ne reste plus aucune humidité. Refroidir.",
+    "Envelopper|Sur du film alimentaire, faire se chevaucher les tranches de jambon et étaler la duxelles. Poser le filet, rouler très serré et mettre 30 minutes au frais.",
+    "Croûte|Retirer le film, enrouler la viande dans la pâte et souder les bords, jointure en dessous. Dorer au jaune d'œuf, strier légèrement et remettre 30 minutes au frais.",
+    "Cuire|Enfourner à 210 °C sur une plaque chaude, 25 à 30 minutes. Sortir à 48 °C à cœur pour une viande saignante, 52 °C pour rosée.",
+    "Reposer|Laisser reposer 10 minutes avant de trancher au couteau à pain. Servir avec les haricots verts cuits 8 minutes à l'eau salée."
+  ],
+  tips: ["L'humidité est l'ennemie : duxelles sèche, viande froide et plaque brûlante donnent un dessous croustillant.", "Un thermomètre à sonde est presque indispensable : la croûte empêche de juger au toucher."]
+},
+{
+  id: "p40", name: "Cassoulet au canard confit et à la saucisse de Toulouse", category: "proteine", course: "plat",
+  diet: [T.SL], equipments: ["base", "four"], prepTime: 35, cookTime: 240, difficulty: 3,
+  costPerPerson: 5.18, calories: 980, protein: 58,
+  skills: ["Cuire des haricots secs", "Construire un cassoulet en couches", "Former la croûte"],
+  ingredients: [i("Haricots blancs secs", 100), i("Confit de canard", 0.5, "pièce"), i("Saucisse de Toulouse", 0.75, "pièce"), i("Échine de porc", 60), i("Oignon", 0.5, "pièce"), i("Carotte", 50), i("Ail", 2, "gousse"), i("Concentré de tomate", 1, "càs"), i("Laurier", 1, "feuille"), i("Thym", 0.5, "càc"), i("Clou de girofle", 1, "pièce"), i("Chapelure", 5)],
+  instructions: [
+    "Haricots|Faire tremper les haricots 12 heures dans un grand volume d'eau froide. Les égoutter, les couvrir d'eau froide, porter à ébullition 10 minutes et jeter cette eau.",
+    "Première cuisson|Remettre les haricots dans {600 ml} d'eau avec l'oignon piqué du clou de girofle, la carotte, le laurier et le thym. Cuire 1 heure à petits frémissements, sans sel. Ils doivent être tendres mais entiers. Garder le bouillon.",
+    "Viandes|Dégraisser le confit 8 minutes à la poêle. Dans ce gras, dorer l'échine en cubes 8 minutes, puis la saucisse 6 minutes. Ajouter l'ail et le concentré, 1 minute.",
+    "Monter|Préchauffer le four à 150 °C. Alterner haricots et viandes dans un plat profond, en terminant par la saucisse et le confit à moitié enfoncés. Verser le bouillon à hauteur.",
+    "Cuire|Enfourner 2 heures 30. Quand une croûte se forme, l'enfoncer à la cuillère et rajouter un peu de bouillon. Répéter trois ou quatre fois.",
+    "Finir|Parsemer de chapelure et laisser dorer 20 minutes sans y toucher. Goûter le jus avant de saler."
+  ],
+  tips: ["Des haricots secs doivent bouillir franchement 10 minutes au début : c'est ce qui les rend digestes et sans risque.", "Réchauffé le lendemain à four doux, il est encore meilleur."]
+},
+{
+  id: "p41", name: "Choucroute garnie, petit salé et saucisses d'Alsace", category: "proteine", course: "plat",
+  diet: [T.SL, T.SG], equipments: ["base"], prepTime: 25, cookTime: 150, difficulty: 3,
+  costPerPerson: 5.1, calories: 820, protein: 45,
+  skills: ["Laver et braiser une choucroute", "Échelonner les viandes"],
+  ingredients: [i("Choucroute crue", 250), i("Petit salé", 100), i("Saucisse de Montbéliard", 0.5, "pièce"), i("Saucisse de Strasbourg", 1, "pièce"), i("Oignon", 0.5, "pièce"), i("Vin blanc", 100, "ml"), i("Baies de genièvre", 4, "pièce"), i("Clou de girofle", 1, "pièce"), i("Laurier", 1, "feuille"), i("Graisse de canard", 10), i("Pomme de terre", 180), i("Moutarde", 2, "càc")],
+  instructions: [
+    "Dessaler|Faire tremper le petit salé 2 heures dans l'eau froide, en changeant l'eau deux fois.",
+    "Laver|Rincer la choucroute deux fois à l'eau froide et la presser dans les mains. Goûter : elle doit rester acidulée, sans agresser.",
+    "Braiser|Faire fondre l'oignon émincé 6 minutes dans la graisse. Ajouter la choucroute démêlée, le genièvre, le clou de girofle, le laurier, le vin et {150 ml} d'eau. Enfouir le petit salé, couvrir et cuire 1 heure 30 à feu très doux.",
+    "Pommes de terre|Ajouter les pommes de terre et la saucisse de Montbéliard, et poursuivre 35 minutes. Remettre un peu d'eau si le fond sèche.",
+    "Saucisses|Réchauffer les saucisses de Strasbourg 8 minutes dans une eau frémissante, sans bouillir, sinon elles éclatent.",
+    "Servir|Dresser la choucroute en dôme, disposer les viandes tranchées et servir avec la moutarde."
+  ],
+  tips: ["Une choucroute vendue déjà cuite ne demande que 30 à 40 minutes : lisez l'étiquette.", "Ne salez pas : chou, petit salé et saucisses s'en chargent."]
+},
+{
+  id: "g20", name: "Gigot d'agneau de sept heures, haricots blancs et jus court", category: "gastronomique", course: "plat",
+  diet: [T.SP, T.SL, T.SG], equipments: ["base", "four"], prepTime: 25, cookTime: 440, difficulty: 3,
+  costPerPerson: 8.75, calories: 760, protein: 55,
+  skills: ["Cuisson très longue à basse température", "Luter ou fermer une cocotte", "Réduire un jus"],
+  ingredients: [i("Gigot d'agneau", 280), i("Oignon", 0.75, "pièce"), i("Carotte", 80), i("Ail", 5, "gousse"), i("Tomate", 60), i("Vin blanc", 100, "ml"), i("Thym", 0.75, "càc"), i("Romarin", 0.5, "càc"), i("Laurier", 1, "feuille"), i("Haricots blancs (boîte)", 130), i("Huile d'olive", 10, "ml"), i("Persil plat", 3)],
+  instructions: [
+    "Dorer|Préchauffer le four à 120 °C. Saler le gigot et le dorer sur toutes ses faces dans l'huile, 12 minutes, dans une cocotte juste à sa taille. Réserver.",
+    "Garniture|Faire colorer les oignons et les carottes 6 minutes, ajouter la tomate, l'ail en chemise et les herbes. Verser le vin et réduire de moitié.",
+    "Enfermer|Remettre le gigot, ajouter {150 ml} d'eau et poser une feuille de papier cuisson directement sur la viande, puis le couvercle. L'ensemble doit être bien fermé.",
+    "Cuire|Enfourner 7 heures, en retournant le gigot à mi-cuisson et en vérifiant qu'il reste du liquide.",
+    "Jus|Retirer délicatement la viande, qui se sert à la cuillère. Filtrer le jus en pressant l'ail, dégraisser et réduire 10 minutes.",
+    "Haricots|Réchauffer les haricots rincés 8 minutes dans un peu de jus et parsemer de persil. Napper et servir."
+  ],
+  tips: ["Un gigot entier, de 2 à 2,5 kg avec os, convient pour 7 à 8 personnes.", "Une cocotte trop grande laisse le jus s'évaporer : choisissez la plus petite possible."]
+},
+{
+  id: "g21", name: "Canard à l'orange, cuisses laquées et sauce bigarade", category: "gastronomique", course: "plat",
+  diet: [T.SP, T.H, T.SG], equipments: ["base", "four"], prepTime: 30, cookTime: 100, difficulty: 3,
+  costPerPerson: 5.16, calories: 760, protein: 42,
+  skills: ["Gastrique caramel-vinaigre", "Prélever des zestes et des suprêmes", "Rôtir une cuisse de canard"],
+  ingredients: [i("Cuisse de canard", 1, "pièce"), i("Orange", 1.5, "pièce"), i("Sucre", 12), i("Vinaigre de cidre", 1, "càs"), i("Fécule de maïs", 2), i("Échalote", 1, "pièce"), i("Thym", 0.25, "càc"), i("Beurre", 12), i("Carotte", 60), i("Pomme de terre grenaille", 200)],
+  instructions: [
+    "Canard|Préchauffer le four à 170 °C. Piquer la peau des cuisses sans toucher la chair et les saler. Les faire fondre 12 minutes à la poêle côté peau, à feu moyen, en partant à froid. Garder la graisse.",
+    "Rôtir|Poser les cuisses, peau vers le haut, sur la carotte et l'échalote émincées avec le thym et {120 ml} d'eau. Enfourner 1 heure 20.",
+    "Orange|Prélever le zeste d'une demi-orange en fins filaments et le blanchir 2 minutes. Peler à vif et détacher les suprêmes d'une partie des oranges, puis presser le reste.",
+    "Gastrique|Cuire le sucre à sec jusqu'à un caramel blond. Verser le vinaigre hors du feu, avec précaution, puis le jus d'orange. Réduire de moitié.",
+    "Sauce|Filtrer le jus de cuisson, le dégraisser et l'ajouter. Lier avec la fécule délayée dans un peu d'eau froide, cuire 2 minutes, puis monter au beurre hors du feu. Ajouter les zestes.",
+    "Servir|Dorer les pommes de terre déjà cuites à l'eau dans la graisse de canard. Napper les cuisses et ajouter les suprêmes au dernier moment."
+  ],
+  tips: ["L'équilibre se fait à la fin : trop sucré, un trait de vinaigre ; trop acide, une noix de beurre.", "La graisse de canard se garde plusieurs semaines au réfrigérateur dans un bocal propre."]
+},
+{
+  id: "g22", name: "Confit de canard maison, pommes sarladaises à l'ail", category: "gastronomique", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base", "four"], prepTime: 30, cookTime: 200, difficulty: 3,
+  costPerPerson: 5.72, calories: 920, protein: 41,
+  skills: ["Saler une viande à sec", "Confire dans la graisse", "Pommes sarladaises"],
+  ingredients: [i("Cuisse de canard", 1, "pièce"), i("Graisse de canard", 120), i("Ail", 3, "gousse"), i("Thym", 0.75, "càc"), i("Laurier", 1, "feuille"), i("Poivre noir", 0.25, "càc"), i("Pomme de terre", 250), i("Persil plat", 6), i("Salade verte", 50), i("Vinaigre de cidre", 1, "càc")],
+  instructions: [
+    "Saler|Frotter les cuisses de gros sel, à raison d'une cuillère à soupe rase par cuisse, avec du poivre, la moitié du thym et une gousse d'ail écrasée. Laisser 12 heures au réfrigérateur, pas plus de 24.",
+    "Rincer|Rincer les cuisses à l'eau froide et les sécher parfaitement : l'humidité ferait gicler la graisse.",
+    "Confire|Faire fondre la graisse dans une cocotte, y immerger les cuisses avec le reste de thym, le laurier et une gousse d'ail. Cuire 2 heures 30 au four à 120 °C. La graisse ne doit jamais bouillir. La chair se détache alors de l'os.",
+    "Pommes sarladaises|Couper les pommes de terre en rondelles de 4 mm, les rincer et les sécher. Les cuire 20 minutes à la poêle dans deux cuillères de graisse, en les retournant peu. Ajouter le reste d'ail et le persil hachés à la fin.",
+    "Dorer|Égoutter les cuisses et les faire croustiller 8 minutes à la poêle, côté peau, à feu moyen.",
+    "Servir|Servir avec les pommes de terre et la salade assaisonnée d'un filet de graisse tiède et de vinaigre."
+  ],
+  tips: ["Conservé au réfrigérateur dans sa graisse, bien recouvert, consommez-le sous une semaine. Une conservation plus longue demande une vraie stérilisation.", "Filtrez la graisse et réutilisez-la : elle sert deux ou trois fois."]
+},
+{
+  id: "g23", name: "Vol-au-vent au poulet et aux champignons, sauce suprême", category: "gastronomique", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 30, cookTime: 55, difficulty: 3,
+  costPerPerson: 3.98, calories: 720, protein: 40,
+  skills: ["Pocher une volaille pour en tirer une sauce", "Velouté lié à la crème et au jaune"],
+  ingredients: [i("Croûte de vol-au-vent", 1, "pièce"), i("Haut de cuisse de poulet désossé", 130), i("Champignons de Paris", 100), i("Carotte", 40), i("Oignon", 0.25, "pièce"), i("Laurier", 1, "feuille"), i("Beurre", 20), i("Farine de blé", 15), i("Crème liquide 30 %", 40, "ml"), i("Jaune d'œuf", 0.5, "pièce"), i("Citron", 0.25, "pièce"), i("Muscade", 0.1, "càc"), i("Salade verte", 40)],
+  instructions: [
+    "Pocher|Couvrir le poulet de {350 ml} d'eau froide avec la carotte, l'oignon, le laurier et du sel. Cuire 25 minutes à petits frémissements. Couper la chair en dés et filtrer le bouillon.",
+    "Champignons|Couper les champignons en quartiers. Les cuire 6 minutes à couvert avec un quart du beurre, un trait de citron et deux cuillères d'eau. Garder leur jus.",
+    "Velouté|Faire un roux blond avec le reste du beurre et la farine. Verser {200 ml} de bouillon et le jus des champignons en fouettant, puis cuire 10 minutes à feu doux.",
+    "Lier|Mélanger la crème et le jaune, les détendre avec un peu de sauce chaude et les verser dans la casserole. Chauffer 1 minute sans bouillir. Ajouter le citron et la muscade.",
+    "Croûtes|Réchauffer les croûtes vides 6 minutes au four à 180 °C : elles doivent être croustillantes au moment de garnir.",
+    "Garnir|Incorporer poulet et champignons à la sauce, remplir les croûtes en laissant déborder et servir aussitôt avec la salade."
+  ],
+  tips: ["Garnissez à la dernière seconde : la pâte ramollit en 5 minutes.", "La sauce doit napper épais : trop liquide, elle traverse la croûte."]
+},
+{
+  id: "g24", name: "Quenelles de poisson maison, sauce Nantua aux gambas", category: "gastronomique", course: "plat",
+  diet: [T.SP], equipments: ["base", "four", "mixeur"], prepTime: 50, cookTime: 60, difficulty: 3,
+  costPerPerson: 6.96, calories: 690, protein: 40,
+  skills: ["Panade et farce fine", "Mouler et pocher des quenelles", "Sauce aux carapaces"],
+  ingredients: [i("Filet de colin", 120), i("Lait", 70, "ml"), i("Beurre", 35), i("Farine de blé", 28), i("Œuf", 1, "pièce"), i("Gambas crues entières", 90), i("Crème liquide 30 %", 70, "ml"), i("Échalote", 1, "pièce"), i("Concentré de tomate", 1, "càs"), i("Vin blanc", 40, "ml"), i("Muscade", 0.1, "càc"), i("Riz basmati", 50)],
+  instructions: [
+    "Panade|Porter à ébullition le lait et un tiers du beurre. Verser les deux tiers de la farine d'un coup et dessécher 2 minutes à feu doux en remuant. Refroidir complètement.",
+    "Farce|Mixer le poisson bien froid et épongé avec du sel et la muscade. Ajouter la panade, puis l'œuf et un tiers du beurre mou. Mixer jusqu'à une pâte lisse et la laisser 1 heure au réfrigérateur.",
+    "Pocher|Former les quenelles avec deux cuillères mouillées. Les pocher 10 à 12 minutes dans une eau salée frémissante, sans bouillir : elles remontent et gonflent. Égoutter.",
+    "Sauce|Décortiquer les gambas. Faire revenir têtes et carapaces 5 minutes avec l'échalote dans le reste du beurre, en les écrasant. Ajouter le reste de farine, le concentré, le vin et {180 ml} d'eau. Cuire 15 minutes, puis filtrer en pressant.",
+    "Finir la sauce|Ajouter la crème, réduire 5 minutes et y pocher les queues de gambas 2 minutes.",
+    "Gratiner|Disposer les quenelles dans un plat en les espaçant, napper de sauce et enfourner 15 minutes à 190 °C. Elles doublent presque de volume. Servir tout de suite avec le riz."
+  ],
+  tips: ["Tout doit être froid pour la farce : le poisson, la panade et même le bol du mixeur.", "La recette lyonnaise utilise du brochet et des écrevisses ; colin et gambas sont plus faciles à trouver."]
+},
+{
+  id: "g25", name: "Pithiviers aux champignons, épinards et comté", category: "gastronomique", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 40, cookTime: 60, difficulty: 3,
+  costPerPerson: 4.7, calories: 700, protein: 23,
+  skills: ["Monter un pithiviers", "Chiqueter et rayer une pâte", "Garniture sans humidité"],
+  ingredients: [i("Pâte feuilletée", 0.5, "pièce"), i("Champignons de Paris", 180), i("Épinards frais", 120), i("Comté", 45), i("Échalote", 1, "pièce"), i("Ail", 1, "gousse"), i("Noisettes", 10), i("Œuf", 0.25, "pièce"), i("Jaune d'œuf", 0.5, "pièce"), i("Thym", 0.25, "càc"), i("Beurre", 8), i("Salade verte", 40)],
+  instructions: [
+    "Champignons|Émincer les champignons et les cuire 12 minutes à feu vif dans le beurre avec l'échalote, l'ail et le thym, jusqu'à évaporation complète.",
+    "Épinards|Faire tomber les épinards 2 minutes, les presser très fortement et les hacher.",
+    "Garniture|Mélanger champignons, épinards, comté râpé, noisettes concassées et œuf. Poivrer, saler légèrement et refroidir totalement.",
+    "Monter|Poser un disque de pâte sur une plaque, garnir en dôme en laissant 3 cm de bord. Humidifier le bord, couvrir d'un second disque un peu plus grand et souder. Laisser 45 minutes au réfrigérateur.",
+    "Décorer|Dorer au jaune d'œuf. Percer une petite cheminée au centre et tracer des arcs de cercle à la pointe du couteau, sans traverser la pâte.",
+    "Cuire|Enfourner 15 minutes à 210 °C, puis 25 minutes à 180 °C, jusqu'à une couleur brun doré uniforme. Attendre 10 minutes avant de couper. Servir avec la salade."
+  ],
+  tips: ["Le passage au froid empêche la pâte de se rétracter et fait lever les feuillets.", "Ne laissez pas couler de dorure sur la tranche : elle soude les feuilles entre elles."]
+},
+{
+  id: "g26", name: "Pâté en croûte au porc, veau et pistaches", category: "gastronomique", course: "plat",
+  diet: [], equipments: ["base", "four"], prepTime: 70, cookTime: 80, difficulty: 3,
+  costPerPerson: 4.18, calories: 690, protein: 33,
+  skills: ["Pâte à pâté", "Farce assaisonnée au gramme", "Chemiser un moule et ménager des cheminées"],
+  ingredients: [i("Farine de blé", 70), i("Beurre", 30), i("Œuf", 0.25, "pièce"), i("Échine de porc", 100), i("Épaule de veau", 60), i("Poitrine de porc", 30), i("Pistaches", 8), i("Échalote", 0.5, "pièce"), i("Vin blanc", 15, "ml"), i("Muscade", 0.1, "càc"), i("Poivre noir", 0.25, "càc"), i("Thym", 0.25, "càc"), i("Bouillon de volaille (cube)", 0.1, "pièce"), i("Agar-agar", 0.4), i("Cornichons", 20), i("Salade verte", 30)],
+  instructions: [
+    "Pâte|Sabler la farine et le beurre avec une pincée de sel. Ajouter l'œuf, moins une cuillère pour la dorure, et {15 ml} d'eau froide. Former une boule et laisser au frais 1 heure au moins.",
+    "Farce|Hacher grossièrement le porc, la poitrine et la moitié du veau ; couper le reste en dés. Mélanger avec l'échalote, le vin, les épices, les pistaches et {3 g} de sel. Couvrir et laisser au réfrigérateur 2 heures ou une nuit.",
+    "Tester|Cuire une petite noix de farce à la poêle et la goûter : c'est la seule façon de vérifier l'assaisonnement avant qu'il soit trop tard.",
+    "Monter|Étaler la pâte à 4 mm et chemiser un moule à cake en laissant dépasser les bords. Garnir en tassant sans laisser d'air, couvrir de pâte et souder. Percer deux cheminées, y glisser un petit tube de papier cuisson et dorer.",
+    "Cuire|Enfourner 15 minutes à 210 °C, puis 50 à 60 minutes à 170 °C, jusqu'à atteindre 72 °C au centre de la farce. Laisser refroidir complètement.",
+    "Gelée|Dissoudre le bouillon et l'agar-agar dans {40 ml} d'eau et faire bouillir 2 minutes. Verser tiède par les cheminées, en plusieurs fois. Réserver 12 heures au réfrigérateur avant de trancher. Servir avec les cornichons et la salade."
+  ],
+  tips: ["Le thermomètre est obligatoire : 72 °C à cœur, sans exception, avec du porc haché.", "Se conserve 3 à 4 jours au réfrigérateur. Préparez-le pour 8 personnes, c'est la bonne taille de moule."]
+},
+{
+  id: "g27", name: "Filet mignon de porc en croûte, moutarde et comté", category: "gastronomique", course: "plat",
+  diet: [], equipments: ["base", "four"], prepTime: 25, cookTime: 50, difficulty: 3,
+  costPerPerson: 5.37, calories: 760, protein: 49,
+  skills: ["Saisir et refroidir une viande avant enrobage", "Souder une pâte feuilletée"],
+  ingredients: [i("Filet mignon de porc", 170), i("Pâte feuilletée", 0.25, "pièce"), i("Comté", 30), i("Jambon blanc", 0.75, "tranche"), i("Moutarde à l'ancienne", 1.5, "càc"), i("Champignons de Paris", 60), i("Jaune d'œuf", 0.5, "pièce"), i("Huile neutre", 6, "ml"), i("Haricots verts", 140)],
+  instructions: [
+    "Saisir|Éponger et saler le filet mignon. Le dorer 5 minutes sur toutes ses faces dans l'huile très chaude, puis le laisser refroidir complètement sur une grille.",
+    "Champignons|Hacher les champignons et les cuire à sec 8 minutes, jusqu'à évaporation de leur eau. Refroidir.",
+    "Garnir|Étaler la pâte, badigeonner le centre de moutarde, puis poser le jambon, le comté en lamelles, les champignons et la viande.",
+    "Fermer|Rabattre la pâte, couper l'excédent et souder à l'eau, jointure en dessous. Dorer au jaune d'œuf, strier et laisser 20 minutes au frais.",
+    "Cuire|Enfourner 30 à 35 minutes à 200 °C, jusqu'à 68 °C au centre. Laisser reposer 8 minutes avant de trancher.",
+    "Servir|Servir en tranches épaisses avec les haricots verts cuits 8 minutes à l'eau salée."
+  ],
+  tips: ["Une viande encore tiède fait fondre le beurre de la pâte, qui ne lève plus.", "Entaillez la pâte pour que la vapeur s'échappe, sinon le dessous détrempe."]
+},
+{
+  id: "g28", name: "Soufflé au comté, salade de jeunes pousses", category: "gastronomique", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base", "four"], prepTime: 20, cookTime: 40, difficulty: 3,
+  costPerPerson: 2.27, calories: 560, protein: 30,
+  skills: ["Béchamel épaisse aux jaunes", "Monter et incorporer des blancs", "Cuisson sans ouvrir le four"],
+  ingredients: [i("Œuf", 1.5, "pièce"), i("Lait", 100, "ml"), i("Beurre", 18), i("Farine de blé", 15), i("Comté", 50), i("Muscade", 0.1, "càc"), i("Moutarde", 0.25, "càc"), i("Salade verte", 60), i("Huile d'olive", 8, "ml"), i("Vinaigre de cidre", 1, "càc")],
+  instructions: [
+    "Moule|Préchauffer le four à 190 °C, sans chaleur tournante si possible. Beurrer le moule au pinceau, de bas en haut, et le fariner : le soufflé grimpe en suivant ces traces.",
+    "Base|Faire un roux avec le reste du beurre et de la farine, verser le lait et cuire 3 minutes : la béchamel doit être très épaisse. Hors du feu, ajouter la moutarde, la muscade et les jaunes un à un, puis le comté râpé.",
+    "Blancs|Monter les blancs avec une pincée de sel, jusqu'à ce qu'ils soient fermes mais encore brillants. Trop battus, ils grainent et retombent.",
+    "Incorporer|Mélanger vivement un tiers des blancs à la base pour la détendre, puis ajouter le reste en soulevant délicatement à la maryse.",
+    "Cuire|Remplir le moule aux trois quarts, passer le pouce sur le bord intérieur et enfourner 28 à 32 minutes. Ne pas ouvrir la porte pendant les 25 premières minutes.",
+    "Servir|Apporter immédiatement à table avec la salade assaisonnée : un soufflé commence à retomber en 3 minutes."
+  ],
+  tips: ["Le soufflé n'attend pas : ce sont les convives qui attendent le soufflé.", "Des blancs à température ambiante montent mieux ; la moindre trace de jaune ou de gras les en empêche."]
+},
+{
+  id: "g29", name: "Koulibiac de saumon, riz, épinards et œufs", category: "gastronomique", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 45, cookTime: 60, difficulty: 3,
+  costPerPerson: 7.14, calories: 800, protein: 41,
+  skills: ["Superposer des garnitures froides", "Envelopper un poisson en croûte"],
+  ingredients: [i("Pâte feuilletée", 0.5, "pièce"), i("Pavé de saumon", 140), i("Riz basmati", 30), i("Épinards frais", 100), i("Champignons de Paris", 60), i("Œuf", 0.5, "pièce"), i("Jaune d'œuf", 0.5, "pièce"), i("Échalote", 1, "pièce"), i("Aneth", 4), i("Citron", 0.5, "pièce"), i("Crème fraîche épaisse", 35), i("Beurre", 8)],
+  instructions: [
+    "Riz|Cuire le riz à l'eau salée, l'égoutter et le mélanger avec l'aneth. Refroidir rapidement.",
+    "Garnitures|Faire tomber les épinards et les presser fortement. Cuire l'échalote et les champignons hachés 8 minutes dans le beurre, jusqu'à ce qu'ils soient secs. Cuire l'œuf 10 minutes et l'émincer.",
+    "Monter|Sur un rectangle de pâte, étaler le riz, puis les épinards, l'œuf et les champignons. Poser le saumon sans peau ni arêtes, salé et poivré.",
+    "Fermer|Couvrir d'un second rectangle, souder et retirer l'excédent. Percer deux cheminées, dorer au jaune et laisser 30 minutes au frais.",
+    "Cuire|Enfourner 15 minutes à 210 °C, puis 20 minutes à 180 °C. Un couteau planté au centre 10 secondes doit ressortir chaud.",
+    "Servir|Mélanger la crème, le jus de citron et un peu d'aneth. Laisser reposer 8 minutes, trancher et servir avec cette sauce."
+  ],
+  tips: ["Toutes les garnitures doivent être froides et sèches avant le montage.", "Le riz n'est pas là pour nourrir : il absorbe le jus du saumon et garde la pâte croustillante."]
+},
+{
+  id: "g30", name: "Paupiettes de sole aux épinards, sauce au vin blanc", category: "gastronomique", course: "plat",
+  diet: [T.SP, T.SG], equipments: ["base"], prepTime: 35, cookTime: 35, difficulty: 3,
+  costPerPerson: 10.52, calories: 540, protein: 40,
+  skills: ["Rouler des filets fragiles", "Pocher à court mouillement", "Réduire un fumet"],
+  ingredients: [i("Filet de sole", 160), i("Épinards frais", 130), i("Échalote", 1.5, "pièce"), i("Vin blanc", 80, "ml"), i("Crème liquide 30 %", 60, "ml"), i("Beurre", 20), i("Citron", 0.25, "pièce"), i("Muscade", 0.1, "càc"), i("Pomme de terre grenaille", 150), i("Ciboulette", 3)],
+  instructions: [
+    "Épinards|Faire tomber les épinards 2 minutes dans un quart du beurre, les presser, les hacher et les assaisonner de muscade et de sel.",
+    "Rouler|Saler les filets de sole et les poser côté peau vers le haut : ce côté se rétracte et maintient la forme. Étaler une fine couche d'épinards, rouler et fixer avec une pique.",
+    "Pocher|Beurrer une sauteuse, répartir les échalotes ciselées et y serrer les paupiettes debout. Verser le vin et {60 ml} d'eau. Couvrir de papier cuisson et pocher 7 à 8 minutes à très petits frémissements.",
+    "Réduire|Réserver les paupiettes au chaud. Filtrer le jus, le réduire des deux tiers, ajouter la crème et réduire encore 3 minutes.",
+    "Monter|Hors du feu, incorporer le reste du beurre très froid en fouettant, puis un trait de citron. La sauce doit napper la cuillère.",
+    "Servir|Cuire les pommes de terre 15 minutes à la vapeur. Napper les paupiettes et parsemer de ciboulette."
+  ],
+  tips: ["Une sole trop cuite devient cotonneuse : la chair doit juste passer du translucide au blanc.", "Demandez les arêtes au poissonnier : 20 minutes de cuisson dans l'eau donnent un vrai fumet."]
+},
+{
+  id: "g31", name: "Homard à l'armoricaine, riz pilaf", category: "gastronomique", course: "plat",
+  diet: [T.SP, T.SG], equipments: ["base"], prepTime: 40, cookTime: 45, difficulty: 3,
+  costPerPerson: 12.47, calories: 640, protein: 38,
+  skills: ["Tronçonner un homard", "Sauce aux carapaces", "Lier avec le corail"],
+  ingredients: [i("Homard", 0.5, "pièce"), i("Tomates concassées", 120), i("Vin blanc", 100, "ml"), i("Échalote", 1.5, "pièce"), i("Carotte", 40), i("Ail", 1, "gousse"), i("Concentré de tomate", 1, "càs"), i("Estragon", 2), i("Piment d'Espelette", 0.25, "càc"), i("Beurre", 20), i("Huile d'olive", 10, "ml"), i("Riz basmati", 65)],
+  instructions: [
+    "Homard|Demander au poissonnier de préparer le homard le jour même, ou l'endormir 20 minutes au congélateur, puis fendre la tête d'un coup net. Séparer la queue en tronçons, briser les pinces et garder le corail et le jus.",
+    "Saisir|Chauffer l'huile à feu vif et saisir les morceaux 3 minutes, jusqu'à ce que la carapace soit rouge. Réserver.",
+    "Sauce|Faire suer l'échalote, la carotte et l'ail hachés 5 minutes. Ajouter la tête concassée 3 minutes, puis le concentré et le vin. Réduire de moitié.",
+    "Mijoter|Ajouter les tomates, le piment, la moitié de l'estragon et {100 ml} d'eau. Cuire 20 minutes, puis filtrer en pressant fort.",
+    "Finir|Remettre la sauce et le homard 5 à 6 minutes à feu doux. Mélanger le corail et le beurre, et l'incorporer hors du feu pour lier.",
+    "Riz|Cuire le riz nacré dans 1,5 fois son volume d'eau, couvert, 12 minutes, puis 5 minutes de repos. Parsemer d'estragon et servir."
+  ],
+  tips: ["La chair doit rester nacrée au centre des tronçons quand elle quitte la poêle : elle finit dans la sauce.", "Congelez les carapaces restantes : elles font une excellente bisque."]
+},
+{
+  id: "g32", name: "Ris de veau croustillants, sauce crémeuse aux morilles", category: "gastronomique", course: "plat",
+  diet: [T.SP], equipments: ["base"], prepTime: 40, cookTime: 45, difficulty: 3,
+  costPerPerson: 12.56, calories: 690, protein: 36,
+  skills: ["Dégorger et blanchir des ris", "Réhydrater des morilles", "Arroser au beurre mousseux"],
+  ingredients: [i("Ris de veau", 180), i("Morilles séchées", 6), i("Échalote", 1, "pièce"), i("Vin blanc", 40, "ml"), i("Crème liquide 30 %", 80, "ml"), i("Fond de veau (déshydraté)", 0.5, "càc"), i("Farine de blé", 8), i("Beurre", 25), i("Huile neutre", 5, "ml"), i("Thym", 0.25, "càc"), i("Petits pois surgelés", 80)],
+  instructions: [
+    "Dégorger|Laisser les ris 2 heures dans l'eau très froide, au réfrigérateur, en changeant l'eau deux fois.",
+    "Blanchir|Les mettre dans une casserole d'eau froide salée, porter à frémissement et cuire 5 minutes. Rafraîchir, puis retirer la membrane et les parties grasses. Presser 1 heure entre deux assiettes avec un poids.",
+    "Morilles|Réhydrater les morilles 30 minutes dans {120 ml} d'eau tiède. Les rincer soigneusement pour enlever le sable et filtrer l'eau dans un papier absorbant.",
+    "Sauce|Faire suer l'échalote dans un quart du beurre, ajouter les morilles 5 minutes, le vin, puis le fond et l'eau filtrée. Réduire de moitié, verser la crème et laisser frémir au moins 15 minutes : les morilles doivent être parfaitement cuites.",
+    "Ris|Couper les ris en tranches épaisses, les saler et les fariner. Les dorer 4 à 5 minutes par face dans l'huile et le reste du beurre mousseux, en les arrosant sans arrêt, avec le thym.",
+    "Servir|Poser les ris sur la sauce, pas dessous, pour garder leur croûte. Servir avec les petits pois cuits 4 minutes."
+  ],
+  tips: ["Les morilles sont toxiques crues ou mal cuites : jamais moins de 15 minutes de cuisson, même séchées.", "Préférez la noix de ris, ronde et ferme, à la gorge, plus irrégulière."]
+},
+{
+  id: "g33", name: "Agnolotti au bœuf braisé, beurre de sauge et parmesan", category: "gastronomique", course: "plat",
+  diet: [T.SP], equipments: ["base", "mixeur"], prepTime: 80, cookTime: 170, difficulty: 3,
+  costPerPerson: 4.26, calories: 740, protein: 42,
+  skills: ["Pâtes fraîches aux œufs", "Farce de viande braisée", "Pincer des agnolotti"],
+  ingredients: [i("Farine T00", 85), i("Œuf", 0.75, "pièce"), i("Jaune d'œuf", 0.5, "pièce"), i("Paleron de bœuf", 100), i("Vin rouge", 80, "ml"), i("Oignon", 0.25, "pièce"), i("Carotte", 30), i("Céleri branche", 15), i("Épinards frais", 40), i("Parmesan", 20), i("Muscade", 0.1, "càc"), i("Beurre", 25), i("Sauge", 3), i("Laurier", 1, "feuille"), i("Huile d'olive", 6, "ml")],
+  instructions: [
+    "Braiser|Dorer le bœuf dans l'huile avec l'oignon, la carotte et le céleri en dés, 10 minutes. Verser le vin, réduire de moitié, ajouter le laurier et {180 ml} d'eau. Couvrir et cuire 2 heures 30 à feu très doux.",
+    "Pâte|Pétrir la farine avec l'œuf et le jaune 10 minutes, jusqu'à une pâte lisse et élastique. Filmer et laisser reposer 45 minutes.",
+    "Farce|Égoutter la viande en gardant le jus. La mixer avec les légumes, les épinards tombés et pressés, la moitié du parmesan et la muscade. La farce doit être ferme. Refroidir.",
+    "Façonner|Étaler la pâte à 1 mm en longues bandes. Déposer des noisettes de farce, replier la pâte, pincer entre chaque tas et couper à la roulette en rabattant : le pli forme une petite poche.",
+    "Cuire|Réduire le jus de braisage. Pocher les agnolotti 3 minutes dans l'eau frémissante salée.",
+    "Servir|Faire mousser le beurre avec la sauge, y rouler les agnolotti avec une cuillère de jus réduit et parsemer du reste de parmesan."
+  ],
+  tips: ["Une farce humide perce la pâte : resserrez-la avec un peu de parmesan ou de chapelure.", "Crus, ils se congèlent à plat sur une plaque, puis en sachet. Cuisez-les encore congelés, 1 minute de plus."]
+},
+{
+  id: "g34", name: "Porchetta rôtie au fenouil et à l'ail, pommes de terre", category: "gastronomique", course: "plat",
+  diet: [T.SL, T.SG], equipments: ["base", "four"], prepTime: 35, cookTime: 210, difficulty: 3,
+  costPerPerson: 4.31, calories: 960, protein: 42,
+  skills: ["Inciser et sécher une couenne", "Rouler et ficeler un rôti", "Obtenir une peau soufflée"],
+  ingredients: [i("Poitrine de porc", 260), i("Graines de fenouil", 1, "càc"), i("Ail", 2, "gousse"), i("Romarin", 1, "càc"), i("Sauge", 2), i("Citron", 0.25, "pièce"), i("Poivre noir", 0.25, "càc"), i("Pomme de terre", 230), i("Huile d'olive", 5, "ml"), i("Roquette", 30)],
+  instructions: [
+    "Parfumer|Griller les graines de fenouil 2 minutes à sec, puis les écraser avec l'ail, le romarin, la sauge, le zeste du citron, le poivre et {3 g} de sel.",
+    "Inciser|Quadriller la couenne au cutter, sans atteindre la viande. Retourner la poitrine, entailler la chair et la masser avec le mélange.",
+    "Rouler|Rouler très serré, couenne à l'extérieur, et ficeler tous les 2 cm. Frotter la couenne de sel et laisser 12 heures au réfrigérateur, sans couvrir : elle doit sécher.",
+    "Cuire doucement|Éponger la couenne, poser la porchetta sur une grille et enfourner 2 heures 30 à 150 °C.",
+    "Pommes de terre|Mettre les pommes de terre en quartiers huilées sous la grille pour la dernière heure : elles rôtissent dans le jus.",
+    "Souffler|Monter le four à 240 °C et poursuivre 15 à 20 minutes en surveillant, jusqu'à ce que la couenne cloque et craque. Laisser reposer 20 minutes et trancher au couteau à pain. Servir avec la roquette."
+  ],
+  tips: ["Une couenne humide ne croustille jamais : la nuit à découvert au frais fait tout.", "Pour 8 personnes, demandez au boucher une poitrine entière avec sa couenne, de 2 kg environ."]
+},
+{
+  id: "m31", name: "Pastilla au poulet, amandes et cannelle", category: "mediterraneen", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 40, cookTime: 75, difficulty: 3,
+  costPerPerson: 3.83, calories: 720, protein: 44,
+  skills: ["Réduire une garniture à sec", "Monter des feuilles de brick", "Marier sucré et salé"],
+  ingredients: [i("Haut de cuisse de poulet désossé", 140), i("Feuilles de brick", 2.5, "pièce"), i("Œuf", 1, "pièce"), i("Amandes", 25), i("Oignon", 0.75, "pièce"), i("Gingembre frais", 3), i("Curcuma", 0.25, "càc"), i("Cannelle", 0.75, "càc"), i("Safran", 0.5, "pincée"), i("Coriandre fraîche", 6), i("Persil plat", 5), i("Sucre", 6), i("Beurre", 18), i("Huile neutre", 6, "ml")],
+  instructions: [
+    "Poulet|Faire fondre l'oignon ciselé 8 minutes dans l'huile. Ajouter le poulet, le gingembre, le curcuma, le safran, un tiers de la cannelle et {150 ml} d'eau. Couvrir et cuire 30 minutes. Effilocher la viande.",
+    "Œufs|Réduire le jus de cuisson des deux tiers. Verser les œufs battus et les herbes hachées, et remuer à feu doux jusqu'à obtenir des œufs brouillés bien secs.",
+    "Amandes|Dorer les amandes 8 minutes au four à 170 °C, puis les concasser avec la moitié du sucre et de la cannelle.",
+    "Monter|Beurrer un moule rond. Y disposer des feuilles de brick beurrées qui se chevauchent et débordent. Étaler le poulet, les œufs, puis les amandes.",
+    "Fermer|Rabattre les feuilles, couvrir de deux feuilles beurrées et rentrer les bords sous la tourte.",
+    "Cuire|Enfourner 25 minutes à 180 °C, en retournant la pastilla à mi-cuisson pour dorer les deux faces. Décorer du reste de sucre et de cannelle."
+  ],
+  tips: ["Chaque couche doit être sèche : une goutte de jus en trop et les feuilles ramollissent.", "Les feuilles de brick sèchent en quelques minutes : gardez-les sous un torchon humide."]
+},
+{
+  id: "s32", name: "Biryani de poulet au safran, raïta au concombre", category: "sain", course: "plat",
+  diet: [T.SP, T.H, T.SG], equipments: ["base"], prepTime: 35, cookTime: 60, difficulty: 3,
+  costPerPerson: 3.92, calories: 760, protein: 45,
+  skills: ["Précuire un riz aux trois quarts", "Cuisson dum à l'étouffée", "Oignons frits"],
+  ingredients: [i("Haut de cuisse de poulet désossé", 140), i("Riz basmati", 85), i("Yaourt grec", 80), i("Oignon", 1, "pièce"), i("Ail", 2, "gousse"), i("Gingembre frais", 6), i("Garam masala", 1.25, "càc"), i("Curcuma", 0.25, "càc"), i("Piment d'Espelette", 0.5, "càc"), i("Safran", 0.5, "pincée"), i("Lait", 20, "ml"), i("Cannelle", 0.1, "càc"), i("Clou de girofle", 1, "pièce"), i("Laurier", 1, "feuille"), i("Menthe fraîche", 4), i("Coriandre fraîche", 5), i("Concombre", 60), i("Huile neutre", 20, "ml")],
+  instructions: [
+    "Mariner|Mélanger le poulet en morceaux avec la moitié du yaourt, l'ail et le gingembre râpés, le garam masala, le curcuma, le piment et du sel. Laisser 1 heure au frais.",
+    "Oignons|Frire les oignons très finement émincés dans l'huile 12 à 15 minutes à feu moyen, jusqu'à un brun doré uniforme. Égoutter. Garder l'huile.",
+    "Riz|Rincer le riz et le faire tremper 20 minutes. Le cuire 5 minutes dans une grande eau bouillante très salée avec le laurier, le clou de girofle et la cannelle : il doit rester ferme au cœur. Égoutter.",
+    "Poulet|Cuire le poulet et sa marinade 12 minutes dans l'huile des oignons, à feu moyen, jusqu'à ce que la sauce épaississe.",
+    "Dum|Infuser le safran dans le lait tiède. Couvrir le poulet de la moitié des oignons et des herbes, puis du riz sans tasser. Arroser du lait safrané. Fermer avec un torchon sous le couvercle et cuire 20 minutes à feu très doux.",
+    "Servir|Laisser reposer 10 minutes sans ouvrir. Mélanger le reste du yaourt et le concombre râpé et pressé. Servir en prélevant jusqu'au fond, avec le reste des oignons."
+  ],
+  tips: ["Le riz finit de cuire à la vapeur du poulet : trop cuit au départ, il devient collant.", "Glissez une plaque ou une poêle sous la cocotte si votre feu le plus doux reste trop fort."]
+},
+{
+  id: "f30", name: "Ramen tonkotsu maison, porc braisé et œuf mariné", category: "fastfood", course: "plat",
+  diet: [T.SL], equipments: ["base"], prepTime: 60, cookTime: 420, difficulty: 3,
+  costPerPerson: 4.83, calories: 860, protein: 47,
+  skills: ["Bouillon blanc par ébullition longue", "Chashu roulé", "Œuf mollet mariné"],
+  ingredients: [i("Os de porc", 350), i("Poitrine de porc", 100), i("Nouilles ramen", 100), i("Œuf", 1, "pièce"), i("Sauce soja", 35, "ml"), i("Sucre", 8), i("Vinaigre de riz", 1, "càc"), i("Gingembre frais", 8), i("Ail", 3, "gousse"), i("Oignon", 0.5, "pièce"), i("Oignon vert", 1, "pièce"), i("Maïs (boîte)", 30), i("Feuille de nori", 1, "pièce"), i("Huile de sésame", 3, "ml")],
+  instructions: [
+    "Blanchir|Couvrir les os d'eau froide, porter à ébullition 10 minutes, jeter l'eau et brosser les os sous le robinet pour ôter le sang : le bouillon restera blanc.",
+    "Bouillon|Remettre les os dans une marmite propre avec {900 ml} d'eau, l'oignon, la moitié du gingembre et de l'ail. Faire bouillir franchement 6 heures à couvert, en rajoutant de l'eau chaude au besoin. L'ébullition émulsionne le gras et la moelle.",
+    "Chashu|Rouler et ficeler la poitrine, la dorer, puis la braiser 1 heure 45 à couvert avec les deux tiers de la sauce soja, le sucre, le reste du gingembre et de l'ail, et {150 ml} d'eau. Laisser refroidir dans le jus.",
+    "Œuf|Cuire l'œuf 6 minutes 30 à l'eau bouillante, le refroidir et l'écaler. Le mariner 4 heures au réfrigérateur dans un peu de jus de braisage froid et le vinaigre.",
+    "Assembler|Filtrer le bouillon et le garder bouillant. Mettre dans chaque bol le reste de sauce soja et deux cuillères de jus de braisage, puis verser le bouillon.",
+    "Servir|Cuire les nouilles selon le paquet, les égoutter et les ajouter. Garnir de porc tranché et doré à la poêle, de l'œuf coupé en deux, de maïs, d'oignon vert, de nori et d'huile de sésame."
+  ],
+  tips: ["À l'inverse d'un bouillon français, celui-ci doit bouillir fort : c'est ce qui le rend laiteux.", "Préparez une grande marmite : le bouillon se congèle 3 mois en portions."]
+},
+{
+  id: "f31", name: "Sushis et makis maison au saumon et à l'avocat", category: "fastfood", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 60, cookTime: 20, difficulty: 3,
+  costPerPerson: 4.8, calories: 610, protein: 30,
+  skills: ["Assaisonner un riz à sushi", "Rouler un maki", "Trancher un poisson cru en sécurité"],
+  ingredients: [i("Riz rond", 90), i("Pavé de saumon", 110), i("Feuille de nori", 1.5, "pièce"), i("Avocat", 0.5, "pièce"), i("Concombre", 60), i("Vinaigre de riz", 1.5, "càs"), i("Sucre", 2, "càc"), i("Sauce soja", 20, "ml"), i("Graines de sésame", 4), i("Gingembre frais", 4)],
+  instructions: [
+    "Poisson|Utiliser un poisson destiné à être mangé cru, ou l'avoir congelé au moins 7 jours dans un congélateur domestique, pour éliminer les parasites. Le décongeler au réfrigérateur et le garder au froid jusqu'au dernier moment.",
+    "Riz|Rincer le riz jusqu'à ce que l'eau soit claire, puis l'égoutter 15 minutes. Le cuire dans 1,1 fois son volume d'eau, couvert, 12 minutes à feu doux, puis 10 minutes de repos.",
+    "Assaisonner|Tiédir le vinaigre avec le sucre et une pincée de sel. L'incorporer au riz étalé, en coupant avec une spatule sans écraser. Couvrir d'un torchon humide jusqu'à température ambiante.",
+    "Makis|Poser une feuille de nori, côté brillant dessous, sur une natte. Étaler une fine couche de riz avec les mains mouillées, en laissant 1 cm en haut. Garnir de saumon, d'avocat ou de concombre, et rouler en serrant.",
+    "Trancher|Couper chaque rouleau en 6 avec un couteau très aiguisé, mouillé entre chaque coupe.",
+    "Nigiris|Façonner de petits blocs de riz et poser dessus une tranche de saumon coupée en biais. Parsemer de sésame et servir aussitôt avec la sauce soja et le gingembre en fines lamelles."
+  ],
+  tips: ["Le poisson cru est déconseillé aux femmes enceintes, aux jeunes enfants, aux personnes âgées et immunodéprimées.", "Trop de riz et de garniture font éclater le rouleau : la couche doit laisser deviner le nori."]
+},
+{
+  id: "f32", name: "Baos au porc laqué, concombre et cacahuètes", category: "fastfood", course: "plat",
+  diet: [], equipments: ["base", "vapeur"], prepTime: 60, cookTime: 140, difficulty: 3,
+  costPerPerson: 3.13, calories: 830, protein: 36,
+  skills: ["Pâte levée cuite à la vapeur", "Braiser puis laquer une poitrine", "Pickles minute"],
+  ingredients: [i("Farine de blé", 80), i("Levure boulangère", 1.5), i("Lait", 45, "ml"), i("Sucre", 8), i("Huile neutre", 5, "ml"), i("Poitrine de porc", 140), i("Sauce soja", 15, "ml"), i("Sauce hoisin", 1.5, "càs"), i("Gingembre frais", 5), i("Ail", 1, "gousse"), i("Concombre", 70), i("Vinaigre de riz", 1, "càs"), i("Cacahuètes", 10), i("Oignon vert", 0.5, "pièce"), i("Coriandre fraîche", 3)],
+  instructions: [
+    "Porc|Faire dorer la poitrine 8 minutes. Ajouter la sauce soja, le gingembre, l'ail, un tiers du sucre et {200 ml} d'eau. Couvrir et braiser 2 heures à feu très doux. Refroidir dans le jus.",
+    "Pâte|Délayer la levure dans le lait tiède. Ajouter la farine, un tiers du sucre, l'huile et une pincée de sel. Pétrir 8 minutes et laisser lever 1 heure, jusqu'à ce que la pâte double.",
+    "Façonner|Diviser en boules de 40 g chacune. Étaler chacune en ovale, huiler légèrement la surface et plier en deux. Poser sur des carrés de papier cuisson et laisser lever 30 minutes.",
+    "Pickles|Mélanger le concombre en fines rondelles avec le vinaigre, le reste du sucre et une pincée de sel. Laisser 20 minutes.",
+    "Vapeur|Cuire les baos 9 à 10 minutes à la vapeur, sans soulever le couvercle. Éteindre et attendre 2 minutes avant d'ouvrir, sinon ils se rident.",
+    "Laquer|Trancher le porc et le saisir 2 minutes par face. Ajouter la sauce hoisin et une cuillère de jus, et laisser caraméliser. Garnir les baos avec les pickles, les cacahuètes concassées, l'oignon vert et la coriandre."
+  ],
+  tips: ["Huiler l'intérieur du pli permet au bao de s'ouvrir sans se déchirer.", "Les baos cuits se congèlent et se réchauffent 4 minutes à la vapeur."]
+},
+{
+  id: "e44", name: "Pierogi aux pommes de terre et fromage, oignons dorés", category: "economique", course: "plat",
+  diet: [T.SP, T.H, T.VG], equipments: ["base"], prepTime: 60, cookTime: 45, difficulty: 3,
+  costPerPerson: 1.61, calories: 720, protein: 23,
+  skills: ["Pâte souple à l'eau chaude", "Souder des raviolis", "Pocher puis dorer"],
+  ingredients: [i("Farine de blé", 95), i("Œuf", 0.25, "pièce"), i("Beurre", 25), i("Pomme de terre", 160), i("Fromage blanc", 50), i("Emmental râpé", 15), i("Oignon", 1, "pièce"), i("Crème fraîche épaisse", 30), i("Ciboulette", 3), i("Poivre noir", 0.25, "càc")],
+  instructions: [
+    "Pâte|Mélanger la farine, l'œuf, un cinquième du beurre fondu, {40 ml} d'eau chaude et une pincée de sel. Pétrir 6 minutes, jusqu'à une pâte souple, et laisser reposer 30 minutes sous un bol.",
+    "Garniture|Cuire les pommes de terre 20 minutes et les écraser. Faire fondre la moitié des oignons ciselés 10 minutes dans un quart du beurre. Mélanger avec le fromage blanc bien égoutté, l'emmental, du sel et beaucoup de poivre. Refroidir.",
+    "Façonner|Étaler la pâte à 2 mm et découper des disques de 8 cm. Garnir d'une cuillère à café bombée, plier et pincer fermement le bord, sans laisser d'air.",
+    "Pocher|Plonger les pierogi par petites quantités dans l'eau frémissante salée. Ils remontent : compter alors 2 à 3 minutes, puis égoutter.",
+    "Dorer|Faire caraméliser le reste des oignons émincés 12 minutes dans le reste du beurre. Y dorer les pierogi 2 minutes par face.",
+    "Servir|Napper d'oignons et servir avec la crème et la ciboulette."
+  ],
+  tips: ["Un bord mal soudé s'ouvre à la cuisson : farinez peu et pincez deux fois.", "Crus, congelez-les à plat. Ils se cuisent ensuite sans décongeler."]
+}
+);
+
 /* ---------- ENTRÉES ---------- */
 RECIPES.push(
 {
@@ -3533,12 +4620,46 @@ const RECIPE_META = {
   f22: { waitTime: 10 }, s25: { waitTime: 15 }, f23: { waitTime: 10 },
   m22: { waitTime: 15, ahead: "Monter la parmigiana la veille, la cuire le jour même ou la réchauffer." },
   p27: { ahead: "Cuire le poulet et les légumes la veille dans leur bouillon : il ne reste que le riz et la sauce." },
+  s26: { waitTime: 10 },
+  x26: { ahead: "Cuire le riz la veille et le garder au réfrigérateur : froid, il saute sans coller." },
+  e35: { waitTime: 30 },
+  s29: { waitTime: 20 },
+  f25: { waitTime: 20 },
+  p31: { ahead: "Préparer le veau la veille : réchauffé doucement, il est plus fondant." },
+  e41: { waitTime: 120, ahead: "Mettre le petit salé à dessaler la veille au soir au réfrigérateur, en changeant l'eau une fois." },
+  e42: { waitTime: 120, ahead: "Mettre la viande à dessaler la veille au soir au réfrigérateur." },
+  m24: { ahead: "Si la morue n'est pas déjà dessalée, la mettre à tremper au réfrigérateur 24 à 48 heures avant." },
+  m28: { ahead: "Monter les lasagnes la veille et les cuire le jour même." },
+  p36: { ahead: "Préparer le goulash la veille : il gagne en goût une fois réchauffé." },
+  p37: { waitTime: 20 },
+  e43: { ahead: "Cuire le riz la veille et le garder au réfrigérateur." },
+  f28: { waitTime: 30, ahead: "Préparer la garniture la veille : elle doit être froide au moment de façonner." },
+  g19: { waitTime: 60, ahead: "Saisir la viande, préparer la duxelles et rouler le tout la veille ; il ne reste que la pâte et la cuisson." },
+  p40: { ahead: "Mettre les haricots blancs à tremper la veille au soir dans beaucoup d'eau froide." },
+  p41: { waitTime: 120, ahead: "Mettre le petit salé à dessaler la veille au soir au réfrigérateur." },
+  g20: { ahead: "La cuisson dure 7 heures : la lancer tôt le matin, ou la veille et réchauffer doucement." },
+  g22: { ahead: "Saler les cuisses de canard la veille au soir (12 heures au réfrigérateur)." },
+  g24: { waitTime: 60, ahead: "Préparer la pâte à quenelles la veille : bien froide, elle se moule mieux." },
+  g25: { waitTime: 45, ahead: "Préparer la garniture la veille : elle doit être froide au montage." },
+  g26: { ahead: "Le pâté en croûte se prépare deux jours avant : une nuit pour la farce, une nuit pour la gelée." },
+  g27: { waitTime: 20, ahead: "Saisir la viande et préparer les champignons la veille." },
+  g29: { waitTime: 30, ahead: "Préparer riz, épinards et champignons la veille : ils doivent être froids." },
+  g32: { waitTime: 120, ahead: "Dégorger, blanchir et presser les ris de veau la veille." },
+  g33: { waitTime: 45, ahead: "Braiser la viande et préparer la farce la veille." },
+  g34: { ahead: "Assaisonner, rouler et laisser sécher la porchetta au réfrigérateur la veille." },
+  m31: { ahead: "Préparer le poulet, les œufs et les amandes la veille ; monter et cuire le jour même." },
+  s32: { waitTime: 60, ahead: "Mettre le poulet à mariner la veille au soir." },
+  f30: { waitTime: 240, ahead: "Bouillon, porc et œufs se préparent la veille : le jour même, il ne reste que l'assemblage." },
+  f31: { waitTime: 40, ahead: "Si le poisson n'est pas vendu pour être mangé cru, le congeler au moins 7 jours avant." },
+  f32: { waitTime: 90, ahead: "Braiser le porc la veille : froid, il se tranche proprement." },
+  e44: { waitTime: 30 },
   d10: { waitTime: 30 }, d12: { waitTime: 60, ahead: "Préparer la pâte du far la veille au soir." },
   a01: { waitTime: 60 }, d01: { waitTime: 30 }, d02: { waitTime: 240 }, d08: { waitTime: 120 },
   d03: { waitTime: 360, ahead: "Monter le tiramisu la veille : il doit reposer au moins 6 heures." }
 };
 const NO_LEFTOVER = ["p09", "p16", "f01", "f02", "f03", "f04", "f05", "f06", "f08", "f10", "f11", "f12", "f13", "f14", "s09", "v08", "x01", "x02", "x06", "x07", "x13", "x15", "e06", "e07", "e14", "m07", "g03", "g04", "g05", "g09", "g10", "g13", "g14", "g15", "x18", "e21", "e22",
-  "e23", "m19", "x19", "f18", "x20", "x21", "x22", "s21", "x23", "f22", "s25", "f23"];
+  "e23", "m19", "x19", "f18", "x20", "x21", "x22", "s21", "x23", "f22", "s25", "f23",
+  "x24", "x26", "p30", "x27", "s27", "s28", "x28", "f24", "f25", "e39", "e40", "m26", "m27", "p37", "f26", "e43", "p39", "g19", "g23", "g24", "g25", "g27", "g28", "g29", "g30", "g31", "g32", "m31", "f31"];
 
 /* ---------- VARIANTES ET SUBSTITUTIONS ----------
    Affichées sous les astuces dans la fiche recette. Une variante qui change un régime
@@ -3666,6 +4787,76 @@ const VARIANTS = {
   m23: ["Avec des pommes de terre ou du fenouil ajoutés à mi-cuisson.", "Sans gluten : riz ou quinoa à la place de la semoule."],
   s25: ["Aux crevettes ou au poulet, même marinade (avec des crevettes, la recette n'est plus halal).", "Végétarien : tofu ferme, et sauce soja à la place du nuoc-mâm (elle n'est alors plus sans gluten)."],
   f23: ["Au poulet : lanières de blanc, 5 minutes de cuisson.", "Végétarien : haricots noirs et champignons à la place du bœuf."],
+  x24: ["Avec une poire en dés poêlée, l'accord classique du bleu et des noix.", "Au roquefort : réduisez la quantité d'un tiers, il est plus salé."],
+  x25: ["Avec des câpres et un anchois, plus corsé.", "Sans gluten : pâtes de riz ou de maïs."],
+  s26: ["Avec du thon ou du poulet grillé, plus protéiné (elle n'est alors plus végétarienne).", "En hiver : tomates séchées et artichauts en bocal."],
+  x26: ["Au poulet ou au tofu à la place des crevettes.", "Sans gluten : tamari à la place de la sauce soja."],
+  p29: ["Sans lactose : crème de coco, ou sans crème du tout.", "Au porc ou au veau, 45 minutes de cuisson couverte (avec du porc, le plat n'est plus sans porc ni halal)."],
+  p30: ["Avec de l'onglet ou de la hampe, même cuisson.", "Au vin rouge à la place du vinaigre et de l'eau (le plat n'est alors plus halal)."],
+  e34: ["Sans porc : escalope de dinde ou de poulet, 3 à 4 minutes par face.", "Charcutière : cornichons émincés et une cuillère de concentré de tomate dans la sauce."],
+  x27: ["La version de référence se fait avec une sole entière.", "Grenobloise : avec des câpres et des petits croûtons."],
+  s27: ["Au colin ou au poulet, en adaptant la cuisson.", "Avec des épinards ajoutés en même temps que les crevettes."],
+  s28: ["Avec des sardines fraîches, 10 minutes de cuisson.", "Au vin blanc : un petit verre versé sur les pommes de terre (le plat n'est alors plus halal)."],
+  e35: ["Sans porc : dés de dinde fumée ou de poulet.", "Végétarienne : sans jambon, avec un œuf de plus."],
+  s29: ["Libanais : bien plus de persil que de céréales, et du boulgour fin.", "Végétarien : pois chiches et feta à la place du poulet."],
+  x28: ["Avec de la poire ou des figues fraîches en saison.", "Avec un peu de jambon cru au service (elles ne sont alors plus végétariennes ni sans porc)."],
+  f24: ["Quatre fromages, ou jambon-champignons (elle n'est alors plus végétarienne).", "À la poêle : 3 minutes à couvert, puis 2 minutes sous le gril."],
+  f25: ["Gratinée : avec de l'emmental ou du munster.", "Sans porc : allumettes de dinde fumée, ou champignons."],
+  e36: ["En hiver : poireaux fondus à la place des tomates.", "Aux sardines, en retirant les arêtes."],
+  e37: ["Avec du chèvre frais et du basilic.", "Avec des dés de jambon de dinde (il n'est alors plus végétarien)."],
+  e38: ["Végétarienne et vegan : sans lardons, avec une pincée de paprika fumé.", "Avec une saucisse fumée en rondelles, plus complète."],
+  v20: ["Version classique : beurre à la place de l'huile au paprika (elle n'est alors plus vegan).", "Plus épaisse, elle fait une excellente purée d'accompagnement."],
+  p31: ["À la dinde : 45 minutes de cuisson suffisent.", "Sans alcool : bouillon et un trait de citron à la place du vin."],
+  p32: ["Paupiettes de dinde, plus économiques, même méthode.", "Sauce tomate et olives à la place de la crème."],
+  s30: ["Avec un peu de jambon de Bayonne revenu avec les légumes (il n'est alors plus sans porc ni halal).", "Moitié poivrons rouges, moitié verts, plus proche de l'original."],
+  p33: ["Avec des cuisses de poulet, même durée.", "Aux pruneaux : une poignée ajoutée à mi-cuisson, sans moutarde à l'ancienne."],
+  p34: ["Sans alcool : bouillon et une cuillère de vinaigre de cidre.", "Avec du lapin ou du veau, en allongeant la cuisson."],
+  p35: ["Traditionnellement, le poulet est flambé au calvados avant d'ajouter le cidre.", "Sans alcool : jus de pomme et une cuillère de vinaigre de cidre."],
+  e39: ["Sans porc et végétarienne : sans lardons, cuite à l'huile avec plus d'ail.", "Avec du jambon cru servi à côté, comme en Auvergne."],
+  e40: ["Sans porc : avec un steak ou des saucisses de volaille.", "Le reste d'aligot se façonne en galettes à dorer à la poêle."],
+  e41: ["Avec une saucisse fumée à la place d'une partie de la viande.", "Sans porc : dés de dinde fumée, ajoutés 10 minutes avant la fin."],
+  e42: ["Lorraine : avec des haricots blancs et une saucisse fumée.", "Sans porc : paleron de bœuf et saucisses de volaille."],
+  m24: ["Nîmoise : sans pomme de terre, montée uniquement à l'huile et au lait.", "Avec du cabillaud frais salé 1 heure puis rincé."],
+  s31: ["Avec quelques crevettes ou des moules décoquillées (il n'est alors plus halal avec des crevettes).", "Avec des épinards à la place des poireaux."],
+  m25: ["Milanaise : sans tomate, servie avec un risotto au safran.", "Au jarret de dinde, plus économique, 1 heure de cuisson."],
+  m26: ["Sans porc : bresaola à la place du jambon cru.", "À l'escalope de dinde ou de poulet, cuite 2 minutes par face."],
+  m27: ["Végétarien : bouillon de légumes.", "Accompagne traditionnellement l'osso buco."],
+  m28: ["Avec du saumon frais ou fumé entre les couches (elles ne sont alors plus végétariennes).", "Aux épinards surgelés, décongelés et bien essorés."],
+  m29: ["Avec des abricots secs, ou moitié-moitié.", "Au bœuf (paleron), 1 heure de cuisson en plus."],
+  m30: ["Végétarienne : sans viande, avec plus de lentilles.", "Avec des dattes à côté, comme pendant le ramadan."],
+  p36: ["Avec une cuillère de crème fraîche au service (il n'est alors plus sans lactose).", "Avec des tagliatelles à la place des pommes de terre."],
+  p37: ["Avec un œuf au plat sur le riz, comme au Cambodge.", "Sans gluten : tamari, et sauce d'huître certifiée sans gluten."],
+  p38: ["Sans porc : hauts de cuisse de poulet désossés, 25 minutes de cuisson.", "Avec des œufs durs mijotés dans la sauce, version familiale vietnamienne."],
+  f26: ["Au porc ou aux crevettes, même méthode (il n'est alors plus halal).", "Au tofu ferme pressé, version végétarienne."],
+  e43: ["Aux crevettes, version très courante (il n'est alors plus halal).", "Végétarien : tofu, sans nuoc-mâm."],
+  p39: ["Avec du bouillon dashi à la place de l'eau, la version d'origine (elle contient alors du poisson).", "Katsudon : avec une escalope panée à la place du poulet mijoté."],
+  f27: ["Végétariennes : patate douce rôtie à la place du poulet.", "Vertes : sauce de tomatilles et piment vert, si vous en trouvez."],
+  f28: ["Végétariennes : maïs, oignon et mozzarella.", "Au thon, à la tomate et au poivron, façon galicienne."],
+  f29: ["Sans porc ni crustacés : merguez de bœuf et plus de poulet.", "Végétarien : haricots rouges, gombos et paprika fumé."],
+  g19: ["Sans porc : crêpes fines ou feuilles d'épinards à la place du jambon.", "Version saumon : voir le koulibiac."],
+  p40: ["Rapide : haricots blancs en boîte et 1 heure de four.", "Sans porc : saucisses de volaille et double de confit."],
+  p41: ["De la mer : haddock, saumon et beurre blanc (elle n'est alors plus sans lactose).", "Sans alcool : bouillon et une cuillère de vinaigre de cidre."],
+  g20: ["À l'épaule d'agneau : 5 heures suffisent.", "Sans alcool : bouillon et un trait de vinaigre."],
+  g21: ["Au magret, rosé, avec la même sauce.", "Avec des oranges amères (bigarades) en janvier et février, la version historique."],
+  g22: ["Rillettes : effilochez la chair et liez-la avec un peu de graisse.", "Avec des cèpes dans les pommes de terre, version périgourdine."],
+  g23: ["Croûtes maison : deux disques de pâte feuilletée superposés, celui du dessus évidé, 20 minutes à 200 °C.", "Financière : avec des quenelles et des ris de veau."],
+  g24: ["Quenelles nature du commerce : gardez la sauce maison, le plat est prêt en 45 minutes.", "Sauce béchamel et gruyère, plus simple."],
+  g25: ["Au canard confit et aux figues (il n'est alors plus végétarien).", "Individuels : disques de 12 cm, 25 minutes de cuisson."],
+  g26: ["Au canard et foie gras, pour les fêtes.", "Sans porc : volaille, veau et un peu de crème pour le moelleux."],
+  g27: ["Au chèvre et au miel, ou au maroilles.", "Sans porc : filet de dinde, sans jambon, jusqu'à 74 °C à cœur."],
+  g28: ["En ramequins : 14 à 16 minutes.", "Au roquefort et aux noix, ou aux épinards bien pressés."],
+  g29: ["Pâte à brioche à la place du feuilletage, version russe plus ancienne.", "Au cabillaud et aux poireaux."],
+  g30: ["Aux filets de limande ou de plie, bien moins chers.", "Farcies d'une mousse de saumon."],
+  g31: ["À la lotte ou aux gambas, nettement plus abordable.", "Traditionnellement flambé au cognac avant le vin."],
+  g32: ["Avec des champignons de Paris et des cèpes, plus économique.", "En garniture de vol-au-vent."],
+  g33: ["Avec un reste de bourguignon ou de pot-au-feu.", "Farce ricotta-citron, sans braisage."],
+  g34: ["Les restes, tranchés froids dans un pain croustillant : le sandwich romain.", "Avec le filet laissé attaché, plus maigre au centre."],
+  m31: ["Au pigeon, la recette d'origine de Fès.", "Aux fruits de mer et vermicelles, sans sucre (elle n'est alors plus halal avec des crevettes)."],
+  s32: ["À l'agneau : 1 heure 15 de cuisson de la viande avant le montage.", "Végétarien : chou-fleur, pommes de terre et pois chiches."],
+  f30: ["En autocuiseur : 2 heures pour le bouillon.", "Au poulet (tori paitan) : ailes et carcasses, 4 heures, sans porc."],
+  f31: ["Sans poisson cru : saumon cuit, thon en boîte ou omelette japonaise.", "Végétariens : avocat, concombre et patate douce rôtie."],
+  f32: ["Au poulet croustillant, ou aux champignons laqués.", "Avec des baos surgelés d'épicerie asiatique : le plat devient facile."],
+  e44: ["À la choucroute et aux champignons, la garniture de Noël en Pologne.", "À la viande hachée et à l'oignon (ils ne sont alors plus végétariens)."],
   a08: ["Sans gluten : flocons d'avoine certifiés sans gluten ou un peu plus de noix à la place de la chapelure, servie avec des bâtonnets de légumes.", "Plus rapide : poivrons grillés en bocal, bien égouttés."],
   a09: ["Plus riche : beurre mou ou fromage frais à la place du fromage blanc.", "Sans lactose : avocat écrasé à la place du fromage blanc."],
   a10: ["Au saumon fumé ou au jambon de dinde en dés à la place des champignons.", "Sans gluten : mouillettes de légumes (asperges, bâtonnets de carotte)."],
@@ -3680,7 +4871,8 @@ const VARIANTS = {
    ou se congèlent sans perdre en qualité.                                          */
 const BATCH = ["p08", "p15", "f16", "v01", "v02", "v04", "v05", "v07", "v13", "v18", "s07", "m03", "e03", "e13", "g08", "g12",
   "p17", "p18", "s17", "m17", "m18", "a04", "b03", "b05", "d09",
-  "e25", "p21", "s20", "a08", "d12", "e26", "f19", "v19", "s22", "p23", "p24", "s24", "e31", "p25", "p26", "p27", "p28", "m22", "m23"];
+  "e25", "p21", "s20", "a08", "d12", "e26", "f19", "v19", "s22", "p23", "p24", "s24", "e31", "p25", "p26", "p27", "p28", "m22", "m23",
+  "p29", "e38", "v20", "p31", "s30", "p34", "e41", "e42", "s31", "m25", "m28", "m29", "m30", "p36", "p38", "p40", "p41", "g20", "s32"];
 
 /* course : plat (par défaut), entree, dessert, petit-dejeuner.
    Seuls les plats entrent dans la génération du planning (déjeuner, dîner). */
