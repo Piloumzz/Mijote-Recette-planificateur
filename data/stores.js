@@ -27,6 +27,7 @@ const STORE_STOCK = {
       "Orecchiette", "Paneer", "Riz carnaroli", "Sauge", "Sumac", "Tahini", "Tamari (sauce soja sans gluten)"
     ],
     incertain: [
+      "Citron confit", "Confit de canard",
       "Agar-agar", "Agneau haché", "Aneth", "Betterave crue", "Bière brune", "Boulgour", "Carré d'agneau", "Dinde hachée", "Dés de dinde fumée",
       "Farine de sarrasin", "Fenouil", "Feuilles de brick", "Filet de bar", "Filet de bœuf", "Filet de dorade", "Filet de truite",
       "Fond de veau (déshydraté)", "Fond de volaille (déshydraté)", "Galettes de riz", "Gambas crues entières", "Garam masala", "Girolles",
@@ -44,6 +45,7 @@ const STORE_STOCK = {
       "Sauge", "Sumac", "Tamari (sauce soja sans gluten)"
     ],
     incertain: [
+      "Citron confit", "Confit de canard",
       "Agar-agar", "Agneau haché", "Aneth", "Bière brune", "Carré d'agneau", "Cèpes séchés", "Dinde hachée", "Dés de dinde fumée",
       "Farine de sarrasin", "Feuilles de brick", "Filet de bar", "Filet de bœuf", "Filet de dorade", "Fond de veau (déshydraté)",
       "Fond de volaille (déshydraté)", "Galettes de riz", "Garam masala", "Girolles", "Graines de coriandre", "Graines de cumin",
@@ -94,5 +96,6 @@ const SUBSTITUTES = {
   "Petits oignons grelots": "échalotes", "Piment d'Espelette": "paprika doux et une pointe de piment", "Pois gourmands": "haricots verts",
   "Ras el hanout": "cumin, coriandre moulue et cannelle", "Riz carnaroli": "riz arborio", "Safran": "curcuma, pour la couleur seulement",
   "Sauge": "thym", "Sumac": "zeste de citron", "Suprême de volaille fermière": "blanc de poulet", "Vinaigre de riz": "vinaigre de cidre",
+  "Citron confit": "zeste de citron et une pincée de sel", "Confit de canard": "magret de canard",
   "Épaule d'agneau": "collier d'agneau", "Épaule de veau": "sauté de dinde", "Épices à colombo": "curry en poudre"
 };

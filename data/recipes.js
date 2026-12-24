@@ -2900,6 +2900,166 @@ RECIPES.push(
 }
 );
 
+/* ---------- LOT 4 : FAMILIAUX ET PLATS DU MONDE ---------- */
+RECIPES.push(
+{
+  id: "x23", name: "Tagliatelles crémeuses au saumon, citron et aneth", category: "express", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 5, cookTime: 13, difficulty: 1,
+  costPerPerson: 4, calories: 690, protein: 36,
+  skills: ["Garder un saumon nacré", "Sauce crème au citron", "Lier à l'eau de cuisson"],
+  ingredients: [i("Tagliatelles", 90), i("Pavé de saumon", 110), i("Échalote", 1, "pièce"), i("Crème fraîche épaisse", 45), i("Citron", 0.25, "pièce"), i("Aneth", 4), i("Huile d'olive", 8, "ml")],
+  instructions: [
+    "Pâtes|Cuire les tagliatelles dans une grande eau salée, 1 minute de moins que le temps du paquet. Garder une tasse d'eau de cuisson.",
+    "Saumon|Pendant ce temps, retirer la peau du saumon et le couper en cubes de 2 cm. Le saler et le saisir 2 minutes dans l'huile à feu moyen-vif, puis le réserver : il finira de cuire dans la sauce.",
+    "Sauce|Dans la même poêle, faire fondre l'échalote ciselée 2 minutes. Ajouter la crème et une petite louche d'eau de cuisson, puis laisser frémir 2 minutes.",
+    "Lier|Ajouter les pâtes et mélanger 1 minute. Couper le feu, incorporer le saumon, le zeste, un trait de jus de citron et l'aneth. Poivrer généreusement et servir aussitôt."
+  ],
+  tips: ["Le citron s'ajoute hors du feu : dans une crème qui bout, il peut la faire trancher.", "Remuez délicatement après avoir remis le saumon, sinon il s'émiette dans la sauce."]
+},
+{
+  id: "f22", name: "Cordon bleu maison à la dinde et au comté, haricots verts", category: "fastfood", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 25, cookTime: 20, difficulty: 1,
+  costPerPerson: 4, calories: 640, protein: 52,
+  skills: ["Fermer une escalope farcie", "Paner à l'anglaise", "Cuire une panure sans la brûler"],
+  ingredients: [i("Escalope de dinde", 150), i("Jambon de dinde", 1, "tranche"), i("Comté", 30), i("Farine de blé", 10), i("Œuf", 0.5, "pièce"), i("Chapelure", 30), i("Huile neutre", 20, "ml"), i("Haricots verts", 180), i("Beurre", 5), i("Ail", 0.5, "gousse"), i("Citron", 0.25, "pièce")],
+  instructions: [
+    "Aplatir|Poser l'escalope entre deux feuilles de papier cuisson et l'aplatir à 5 mm avec une casserole, sans la déchirer. Saler légèrement et poivrer.",
+    "Garnir|Poser le jambon et le comté en lamelles sur une moitié, en laissant 1 cm de bord libre. Replier et presser les bords : c'est ce bord sans garniture qui retient le fromage.",
+    "Paner|Passer le cordon bleu dans la farine, l'œuf battu puis la chapelure, sans oublier la tranche. Laisser 10 minutes au frais pour que la panure adhère.",
+    "Haricots verts|Cuire les haricots 8 minutes dans l'eau bouillante salée, les égoutter, puis les faire sauter 2 minutes avec le beurre et l'ail haché.",
+    "Cuire|Chauffer l'huile à feu moyen et cuire le cordon bleu 5 à 6 minutes par face, jusqu'à ce qu'il soit bien doré et la viande cuite à cœur (74 °C).",
+    "Servir|Égoutter 1 minute sur du papier absorbant et servir avec les haricots et le citron."
+  ],
+  tips: ["À feu trop vif, la panure brunit avant que la dinde soit cuite : restez à feu moyen.", "Panés à l'avance, les cordons bleus se congèlent crus. Finissez-les alors 20 minutes au four à 180 °C après les avoir dorés."]
+},
+{
+  id: "e32", name: "Saucisse de Toulouse et purée maison, jus aux oignons", category: "economique", course: "plat",
+  diet: [], equipments: ["base"], prepTime: 15, cookTime: 35, difficulty: 1,
+  costPerPerson: 2.9, calories: 740, protein: 26,
+  skills: ["Purée lisse", "Cuire une saucisse sans l'éclater", "Jus aux oignons"],
+  ingredients: [i("Saucisse de Toulouse", 1.25, "pièce"), i("Pomme de terre", 300), i("Lait", 60, "ml"), i("Beurre", 20), i("Muscade", 0.1, "càc"), i("Oignon", 0.75, "pièce"), i("Fond de veau (déshydraté)", 0.5, "càc"), i("Moutarde", 1, "càc"), i("Huile neutre", 5, "ml")],
+  instructions: [
+    "Pommes de terre|Éplucher les pommes de terre, les couper en gros morceaux et les cuire 20 minutes dans l'eau salée, en partant à froid.",
+    "Saucisses|Pendant ce temps, cuire les saucisses 15 à 18 minutes dans l'huile à feu moyen-doux en les retournant souvent. Ne pas les piquer : elles garderaient moins de jus. Elles doivent être cuites à cœur, sans rosé.",
+    "Jus|Réserver les saucisses. Dans la même poêle, faire dorer les oignons émincés 8 minutes. Verser le fond dissous dans {80 ml} d'eau chaude, gratter les sucs, réduire de moitié et ajouter la moutarde hors du feu.",
+    "Purée|Égoutter les pommes de terre et les laisser sécher 1 minute sur le feu éteint. Les passer au presse-purée, incorporer le beurre, puis le lait chaud peu à peu. Assaisonner de sel et de muscade.",
+    "Servir|Creuser un puits dans la purée, y verser le jus aux oignons et poser les saucisses."
+  ],
+  tips: ["Jamais de mixeur pour une purée : il libère l'amidon et la rend élastique.", "Le lait doit être chaud : froid, il refroidit la purée et l'absorption se fait mal."]
+},
+{
+  id: "e33", name: "Quiche au saumon et aux épinards, salade verte", category: "economique", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 20, cookTime: 45, difficulty: 1,
+  costPerPerson: 3.5, calories: 620, protein: 28,
+  skills: ["Essorer des épinards", "Cuisson à blanc", "Appareil à quiche"],
+  ingredients: [i("Pâte brisée", 0.25, "pièce"), i("Pavé de saumon", 75), i("Épinards frais", 100), i("Œuf", 0.75, "pièce"), i("Crème liquide 30 %", 50, "ml"), i("Lait", 40, "ml"), i("Emmental râpé", 15), i("Muscade", 0.1, "càc"), i("Salade verte", 50), i("Huile d'olive", 8, "ml"), i("Vinaigre de cidre", 1, "càc")],
+  instructions: [
+    "Fond|Préchauffer le four à 180 °C. Garnir un moule de 28 cm avec la pâte (un rouleau pour 4 personnes), la piquer et la précuire 10 minutes.",
+    "Épinards|Faire tomber les épinards 2 minutes à la poêle avec la moitié de l'huile. Les laisser tiédir, puis les presser fortement dans les mains : ils ne doivent plus rendre d'eau.",
+    "Appareil|Battre les œufs avec la crème, le lait, la muscade, du sel et du poivre.",
+    "Garnir|Répartir les épinards hachés et le saumon cru en cubes de 2 cm, sans peau ni arêtes. Verser l'appareil et parsemer d'emmental.",
+    "Cuire|Enfourner 30 à 35 minutes, jusqu'à ce que le dessus soit doré et le centre à peine tremblant.",
+    "Servir|Laisser reposer 10 minutes. Servir avec la salade assaisonnée du reste d'huile et du vinaigre."
+  ],
+  tips: ["L'eau des épinards est l'ennemie de la quiche : pressez-les deux fois plutôt qu'une.", "Le saumon se met cru : précuit, il serait sec à la sortie du four."]
+},
+{
+  id: "p27", name: "Poule au pot, légumes d'hiver, riz et sauce crémeuse au bouillon", category: "proteine", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base"], prepTime: 25, cookTime: 80, difficulty: 2,
+  costPerPerson: 4.2, calories: 720, protein: 42,
+  skills: ["Pocher une volaille", "Velouté au bouillon", "Lier au jaune d'œuf"],
+  ingredients: [i("Cuisse de poulet", 1, "pièce"), i("Carotte", 100), i("Poireau", 80), i("Navet", 70), i("Céleri branche", 30), i("Oignon", 0.25, "pièce"), i("Clou de girofle", 1, "pièce"), i("Laurier", 1, "feuille"), i("Thym", 0.25, "càc"), i("Riz basmati", 60), i("Beurre", 10), i("Farine de blé", 10), i("Crème fraîche épaisse", 25), i("Jaune d'œuf", 0.5, "pièce"), i("Citron", 0.25, "pièce")],
+  instructions: [
+    "Pocher|Mettre le poulet dans une marmite, le couvrir d'eau froide et porter doucement à frémissement. Écumer 5 minutes, puis ajouter l'oignon piqué du clou de girofle, le céleri, le laurier, le thym et du sel. Laisser frémir 25 minutes.",
+    "Légumes|Ajouter les carottes et les navets en tronçons, cuire 15 minutes, puis les poireaux pour 20 minutes de plus. La chair du poulet doit se détacher de l'os.",
+    "Riz|Cuire le riz rincé dans 1,5 fois son volume de bouillon prélevé dans la marmite, couvert, 12 minutes à feu très doux, puis 5 minutes de repos.",
+    "Sauce|Faire fondre le beurre, ajouter la farine et remuer 2 minutes sans coloration. Verser {150 ml} de bouillon chaud en fouettant et cuire 5 minutes.",
+    "Lier|Mélanger la crème et le jaune d'œuf, les délayer avec une louche de sauce, puis verser le tout dans la casserole. Chauffer 1 minute en remuant, sans faire bouillir. Finir avec un trait de citron.",
+    "Servir|Dresser le poulet et les légumes égouttés avec le riz, et napper de sauce."
+  ],
+  tips: ["Une vraie poule, plus ferme et plus goûteuse, demande 2 h 30 à 3 heures de frémissement.", "Après l'ajout du jaune, la sauce ne doit plus bouillir : il coagulerait en grains."]
+},
+{
+  id: "p28", name: "Parmentier de canard confit, purée dorée au four et salade", category: "proteine", course: "plat",
+  diet: [T.SP, T.H], equipments: ["base", "four"], prepTime: 25, cookTime: 50, difficulty: 2,
+  costPerPerson: 5.6, calories: 780, protein: 34,
+  skills: ["Dégraisser et effilocher un confit", "Purée lisse", "Gratiner"],
+  ingredients: [i("Confit de canard", 0.75, "pièce"), i("Pomme de terre", 300), i("Lait", 60, "ml"), i("Beurre", 10), i("Échalote", 1.5, "pièce"), i("Ail", 0.5, "gousse"), i("Persil plat", 5), i("Muscade", 0.1, "càc"), i("Chapelure", 6), i("Salade verte", 50), i("Huile d'olive", 5, "ml"), i("Vinaigre de cidre", 1, "càc")],
+  instructions: [
+    "Purée|Cuire les pommes de terre épluchées 20 minutes dans l'eau salée, en partant à froid. Les écraser au presse-purée avec le beurre, puis incorporer le lait chaud et la muscade.",
+    "Confit|Pendant ce temps, faire fondre le gras du confit 10 minutes à la poêle à feu doux, côté peau. Retirer la peau et les os, puis effilocher la chair en vérifiant qu'il ne reste aucun petit os.",
+    "Garniture|Garder une cuillère de gras dans la poêle et y faire fondre les échalotes émincées 6 minutes. Ajouter l'ail, le canard et le persil, et mélanger 2 minutes. Goûter avant de saler : le confit l'est déjà.",
+    "Monter|Préchauffer le four à 200 °C. Étaler le canard dans un plat, couvrir de purée, strier la surface à la fourchette et parsemer de chapelure.",
+    "Gratiner|Enfourner 20 minutes, jusqu'à ce que le dessus soit doré. Servir avec la salade assaisonnée d'huile et de vinaigre."
+  ],
+  tips: ["Gardez le gras du confit au réfrigérateur : il fait des pommes de terre sautées remarquables.", "Salez peu la purée, elle compense une garniture naturellement salée."]
+},
+{
+  id: "m22", name: "Parmigiana d'aubergines à la mozzarella et au basilic", category: "mediterraneen", course: "plat",
+  diet: [T.SP, T.H, T.SG, T.VG], equipments: ["base", "four"], prepTime: 25, cookTime: 65, difficulty: 2,
+  costPerPerson: 4.2, calories: 560, protein: 24,
+  skills: ["Rôtir des aubergines sans excès d'huile", "Monter un plat en couches", "Laisser reposer un gratin"],
+  ingredients: [i("Aubergine", 350), i("Tomates concassées", 220), i("Mozzarella", 80), i("Parmesan", 20), i("Oignon", 0.25, "pièce"), i("Ail", 1, "gousse"), i("Basilic frais", 6), i("Origan", 0.25, "càc"), i("Huile d'olive", 25, "ml")],
+  instructions: [
+    "Aubergines|Préchauffer le four à 210 °C. Couper les aubergines en tranches de 1 cm, les badigeonner d'huile des deux côtés et les saler. Les rôtir 25 minutes sur une plaque en les retournant une fois : elles doivent être souples et dorées.",
+    "Sauce|Faire suer l'oignon ciselé 5 minutes dans le reste d'huile, ajouter l'ail 30 secondes, puis les tomates et l'origan. Laisser réduire 20 minutes à feu doux : la sauce doit être épaisse.",
+    "Mozzarella|Couper la mozzarella en tranches et la laisser égoutter sur du papier absorbant pendant la cuisson de la sauce.",
+    "Monter|Alterner dans un plat une fine couche de sauce, des aubergines, du basilic, de la mozzarella et du parmesan. Répéter, puis terminer par de la sauce et du parmesan.",
+    "Cuire|Enfourner 30 minutes à 190 °C, jusqu'à ce que le dessus soit gratiné et que la sauce bouillonne sur les bords.",
+    "Reposer|Attendre 15 minutes avant de couper : les couches se tiennent et les goûts se fondent."
+  ],
+  tips: ["La recette traditionnelle frit les aubergines. Rôties, elles absorbent beaucoup moins d'huile.", "Comme les lasagnes, la parmigiana est meilleure le lendemain."]
+},
+{
+  id: "m23", name: "Tajine de poulet au citron confit et aux olives, semoule", category: "mediterraneen", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 15, cookTime: 60, difficulty: 1,
+  costPerPerson: 3.9, calories: 670, protein: 38,
+  skills: ["Mijoter à l'étouffée", "Doser le citron confit", "Égrainer une semoule"],
+  ingredients: [i("Haut de cuisse de poulet", 2, "pièce"), i("Citron confit", 0.5, "pièce"), i("Olives vertes", 25), i("Oignon", 1, "pièce"), i("Ail", 1, "gousse"), i("Gingembre frais", 4), i("Curcuma", 0.5, "càc"), i("Cumin moulu", 0.5, "càc"), i("Coriandre fraîche", 6), i("Huile d'olive", 15, "ml"), i("Semoule", 65)],
+  instructions: [
+    "Dorer|Dorer le poulet côté peau 8 minutes dans les deux tiers de l'huile, puis 3 minutes de l'autre côté. Réserver et ne garder qu'une cuillère de gras.",
+    "Épices|Faire fondre les oignons émincés 8 minutes. Ajouter l'ail, le gingembre râpé, le curcuma et le cumin, et remuer 1 minute.",
+    "Mijoter|Remettre le poulet, verser {180 ml} d'eau et ajouter la moitié de la coriandre. Couvrir et cuire 30 minutes à feu doux.",
+    "Citron et olives|Rincer le citron confit, retirer la pulpe et couper l'écorce en lanières. L'ajouter avec les olives rincées et poursuivre 10 minutes à découvert, le temps que la sauce réduise.",
+    "Semoule|Verser le même volume d'eau bouillante salée sur la semoule, couvrir 5 minutes, puis l'égrainer à la fourchette avec le reste d'huile.",
+    "Servir|Goûter avant de saler, car le citron et les olives le sont déjà. Parsemer du reste de coriandre."
+  ],
+  tips: ["Seule l'écorce du citron confit se mange : la pulpe est très salée et amère.", "Pas besoin de plat à tajine : une cocotte à couvercle lourd donne le même résultat."]
+},
+{
+  id: "s25", name: "Bo bun au bœuf et à la citronnelle, vermicelles, herbes et cacahuètes", category: "sain", course: "plat",
+  diet: [T.SP, T.H, T.SL, T.SG], equipments: ["base"], prepTime: 25, cookTime: 10, difficulty: 2,
+  costPerPerson: 5.6, calories: 610, protein: 38,
+  skills: ["Mariner et saisir un bœuf émincé", "Équilibrer une sauce nuoc-cham", "Monter un bol chaud-froid"],
+  ingredients: [i("Bœuf à sauter", 130), i("Nouilles de riz", 65), i("Citronnelle", 0.5, "pièce"), i("Ail", 2, "gousse"), i("Oignon", 0.25, "pièce"), i("Sauce nuoc-mâm", 5, "càc"), i("Citron vert", 0.5, "pièce"), i("Sucre", 3, "càc"), i("Carotte", 60), i("Concombre", 70), i("Salade verte", 40), i("Pousses de soja", 40), i("Menthe fraîche", 5), i("Cacahuètes", 15), i("Huile neutre", 10, "ml"), i("Piment d'Espelette", 0.25, "càc")],
+  instructions: [
+    "Mariner|Émincer le bœuf très finement contre les fibres. Le mélanger avec la citronnelle hachée menu, la moitié de l'ail, un quart du nuoc-mâm et un tiers du sucre. Laisser 15 minutes.",
+    "Sauce|Dissoudre le reste du sucre dans {50 ml} d'eau tiède. Ajouter le reste du nuoc-mâm, le jus de citron vert, le reste d'ail et le piment. La sauce doit être à la fois salée, sucrée et acide.",
+    "Crudités|Râper la carotte, couper le concombre en bâtonnets et ciseler la salade. Rincer les pousses de soja et les blanchir 30 secondes à l'eau bouillante.",
+    "Nouilles|Cuire les nouilles selon le paquet, puis les rincer aussitôt à l'eau froide et bien les égoutter pour qu'elles ne collent pas.",
+    "Bœuf|Chauffer l'huile dans un wok à feu très vif. Saisir l'oignon 1 minute, puis le bœuf 2 minutes en une seule couche : il doit colorer sans rendre d'eau.",
+    "Monter|Répartir salade, nouilles et crudités dans un bol, poser le bœuf chaud et parsemer de menthe et de cacahuètes concassées. Verser la sauce au dernier moment et mélanger."
+  ],
+  tips: ["Tout le plaisir vient du contraste entre le bœuf brûlant et les crudités froides : saisissez la viande en dernier.", "Au restaurant, le bo bun est souvent servi avec un nem coupé en morceaux : à ajouter si vous en avez."]
+},
+{
+  id: "f23", name: "Fajitas au bœuf, poivrons et oignons grillés, guacamole", category: "fastfood", course: "plat",
+  diet: [T.SP, T.H, T.SL], equipments: ["base"], prepTime: 20, cookTime: 15, difficulty: 1,
+  costPerPerson: 5.6, calories: 690, protein: 38,
+  skills: ["Griller à feu vif", "Marinade sèche aux épices", "Réchauffer des tortillas"],
+  ingredients: [i("Bœuf à sauter", 130), i("Poivron rouge", 0.75, "pièce"), i("Oignon rouge", 0.5, "pièce"), i("Tortilla de blé", 2, "pièce"), i("Avocat", 0.5, "pièce"), i("Citron vert", 0.5, "pièce"), i("Tomate", 50), i("Ail", 1, "gousse"), i("Cumin moulu", 0.5, "càc"), i("Paprika fumé", 0.5, "càc"), i("Origan", 0.25, "càc"), i("Piment d'Espelette", 0.25, "càc"), i("Coriandre fraîche", 4), i("Huile neutre", 12, "ml")],
+  instructions: [
+    "Mariner|Couper le bœuf en lanières contre les fibres. Le mélanger avec le cumin, le paprika, l'origan, le piment, l'ail râpé, la moitié de l'huile et un trait de citron vert. Laisser 10 minutes.",
+    "Guacamole|Écraser l'avocat à la fourchette avec le reste du citron vert, la tomate épépinée en petits dés, la coriandre et du sel.",
+    "Légumes|Chauffer une grande poêle à feu vif avec le reste d'huile. Griller le poivron et l'oignon en lanières 6 à 7 minutes : ils doivent brunir par endroits et rester croquants. Réserver.",
+    "Bœuf|Dans la même poêle très chaude, saisir la viande 2 minutes en une seule couche, puis la retourner 1 minute. Saler et remettre les légumes pour les mélanger.",
+    "Tortillas|Réchauffer les tortillas 20 secondes par face dans une poêle sèche et les garder sous un torchon propre.",
+    "Servir|Tout poser sur la table : chacun garnit ses tortillas de bœuf, de légumes et de guacamole."
+  ],
+  tips: ["Le citron ne reste que 10 minutes sur la viande : au-delà, il en modifie la texture.", "Une poêle surchargée bout au lieu de griller. Cuisez en deux fois dès 3 personnes."]
+}
+);
+
 /* ---------- ENTRÉES ---------- */
 RECIPES.push(
 {
@@ -3370,12 +3530,15 @@ const RECIPE_META = {
   p24: { ahead: "Préparer le navarin la veille : il se dégraisse facilement et gagne en goût." },
   p25: { ahead: "Le mafé peut se préparer la veille : la sauce épaissit et se parfume." },
   p26: { ahead: "Mettre le poulet à mariner dans le vin la veille au soir (12 heures)." },
+  f22: { waitTime: 10 }, s25: { waitTime: 15 }, f23: { waitTime: 10 },
+  m22: { waitTime: 15, ahead: "Monter la parmigiana la veille, la cuire le jour même ou la réchauffer." },
+  p27: { ahead: "Cuire le poulet et les légumes la veille dans leur bouillon : il ne reste que le riz et la sauce." },
   d10: { waitTime: 30 }, d12: { waitTime: 60, ahead: "Préparer la pâte du far la veille au soir." },
   a01: { waitTime: 60 }, d01: { waitTime: 30 }, d02: { waitTime: 240 }, d08: { waitTime: 120 },
   d03: { waitTime: 360, ahead: "Monter le tiramisu la veille : il doit reposer au moins 6 heures." }
 };
 const NO_LEFTOVER = ["p09", "p16", "f01", "f02", "f03", "f04", "f05", "f06", "f08", "f10", "f11", "f12", "f13", "f14", "s09", "v08", "x01", "x02", "x06", "x07", "x13", "x15", "e06", "e07", "e14", "m07", "g03", "g04", "g05", "g09", "g10", "g13", "g14", "g15", "x18", "e21", "e22",
-  "e23", "m19", "x19", "f18", "x20", "x21", "x22", "s21"];
+  "e23", "m19", "x19", "f18", "x20", "x21", "x22", "s21", "x23", "f22", "s25", "f23"];
 
 /* ---------- VARIANTES ET SUBSTITUTIONS ----------
    Affichées sous les astuces dans la fiche recette. Une variante qui change un régime
@@ -3493,6 +3656,16 @@ const VARIANTS = {
   e31: ["Sans porc : saucisses de volaille, sans les pocher.", "Végétarien : tofu fumé et haricots rouges doublés."],
   p25: ["Au poulet : hauts de cuisse, 45 minutes de cuisson au total.", "Végétarien : sans viande, avec plus de légumes et des haricots rouges."],
   p26: ["Sans porc : champignons doublés, une pincée de paprika fumé à la place des lardons.", "Au vin blanc, façon riesling, avec un peu de crème en fin de cuisson."],
+  x23: ["Au saumon fumé : en lanières, ajouté hors du feu sans le cuire.", "Sans lactose : crème de coco et citron vert à la place de la crème et du citron."],
+  f22: ["Au poulet : blanc ouvert en portefeuille.", "Au four : badigeonné d'huile, 25 minutes à 200 °C en le retournant à mi-cuisson."],
+  e32: ["Sans porc : saucisses de volaille, 12 minutes de cuisson.", "Purée moitié pommes de terre, moitié céleri-rave."],
+  e33: ["Au saumon fumé : 40 g par personne, sans saler l'appareil.", "Végétarienne : feta à la place du saumon."],
+  p27: ["Farcie, façon béarnaise : pain, foies de volaille et herbes dans une poule entière.", "Sans gluten : fécule de maïs à la place de la farine."],
+  p28: ["Purée de patate douce ou de potimarron à la place des pommes de terre.", "Avec un reste de poulet rôti ou de pot-au-feu effiloché."],
+  m22: ["Avec des courgettes grillées à la place d'une partie des aubergines.", "Plus rapide : aubergines grillées surgelées."],
+  m23: ["Avec des pommes de terre ou du fenouil ajoutés à mi-cuisson.", "Sans gluten : riz ou quinoa à la place de la semoule."],
+  s25: ["Aux crevettes ou au poulet, même marinade (avec des crevettes, la recette n'est plus halal).", "Végétarien : tofu ferme, et sauce soja à la place du nuoc-mâm (elle n'est alors plus sans gluten)."],
+  f23: ["Au poulet : lanières de blanc, 5 minutes de cuisson.", "Végétarien : haricots noirs et champignons à la place du bœuf."],
   a08: ["Sans gluten : flocons d'avoine certifiés sans gluten ou un peu plus de noix à la place de la chapelure, servie avec des bâtonnets de légumes.", "Plus rapide : poivrons grillés en bocal, bien égouttés."],
   a09: ["Plus riche : beurre mou ou fromage frais à la place du fromage blanc.", "Sans lactose : avocat écrasé à la place du fromage blanc."],
   a10: ["Au saumon fumé ou au jambon de dinde en dés à la place des champignons.", "Sans gluten : mouillettes de légumes (asperges, bâtonnets de carotte)."],
@@ -3507,7 +3680,7 @@ const VARIANTS = {
    ou se congèlent sans perdre en qualité.                                          */
 const BATCH = ["p08", "p15", "f16", "v01", "v02", "v04", "v05", "v07", "v13", "v18", "s07", "m03", "e03", "e13", "g08", "g12",
   "p17", "p18", "s17", "m17", "m18", "a04", "b03", "b05", "d09",
-  "e25", "p21", "s20", "a08", "d12", "e26", "f19", "v19", "s22", "p23", "p24", "s24", "e31", "p25", "p26"];
+  "e25", "p21", "s20", "a08", "d12", "e26", "f19", "v19", "s22", "p23", "p24", "s24", "e31", "p25", "p26", "p27", "p28", "m22", "m23"];
 
 /* course : plat (par défaut), entree, dessert, petit-dejeuner.
    Seuls les plats entrent dans la génération du planning (déjeuner, dîner). */

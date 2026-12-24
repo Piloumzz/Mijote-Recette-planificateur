@@ -249,6 +249,16 @@ export const VISUALS = {
   e31: ["a plate of sausage rougail: thick slices of browned sausage in a chunky tomato and onion sauce, with white rice and red kidney beans"],
   p25: ["a bowl of beef mafe: tender beef chunks, sweet potato and carrot in a thick orange-brown peanut sauce, served with white rice"],
   p26: ["a cast iron pot of coq au vin: chicken legs in a dark glossy red wine sauce with button mushrooms, pearl onions and bacon lardons, steamed potatoes beside it"],
+  x23: ["a shallow bowl of tagliatelle in a light cream sauce with pink salmon cubes, chopped fresh dill and lemon zest"],
+  f22: ["a plate with a golden breaded cordon bleu cut open showing melted cheese and ham inside, green beans and a lemon wedge beside it"],
+  e32: ["a plate of browned Toulouse sausage on smooth mashed potatoes with a well of glossy brown onion gravy"],
+  e33: ["a round quiche with a golden top showing pink salmon pieces and dark green spinach, one slice cut out"],
+  p27: ["a shallow plate of poached chicken leg with whole carrots, leeks and turnips, white rice and a pale creamy sauce poured over"],
+  p28: ["a baking dish of duck shepherd's pie: shredded duck under a ridged golden mashed potato crust, one portion scooped out"],
+  m22: ["a baking dish of eggplant parmigiana: layers of roasted eggplant, red tomato sauce and melted browned mozzarella with basil leaves"],
+  m23: ["a clay dish of chicken tagine: golden chicken thighs with green olives and strips of yellow preserved lemon in a turmeric onion sauce, couscous beside it"],
+  s25: ["a bowl of bo bun: white rice vermicelli with seared sliced beef, grated carrot, cucumber sticks, lettuce, bean sprouts, mint and crushed peanuts"],
+  f23: ["two wheat tortillas filled with grilled beef strips, charred red pepper and red onion strips, a small bowl of green guacamole beside them"],
 };
 
 /* Prompt complet : sujet d'abord (le modèle donne plus de poids au début), cadrage serré ensuite,

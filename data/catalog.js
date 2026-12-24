@@ -65,7 +65,8 @@ const PRICES = {
   "Feuilles à gyoza|pièce": 0.08, "Gochujang|càs": 0.3, "Pain d'épices|tranche": 0.25, "Paneer|g": 16, "Poire|pièce": 0.5,
   "Poudre d'amande|g": 18, "Pruneaux|g": 10, "Ravioles du Dauphiné|g": 16, "Reblochon|g": 14,
   /* ajouts : classiques du quotidien et légumes d'hiver (lot 3) */
-  "Châtaignes cuites|g": 14, "Potimarron|g": 2.5, "Épaule d'agneau|g": 18, "Épices à colombo|càc": 0.08
+  "Châtaignes cuites|g": 14, "Potimarron|g": 2.5, "Épaule d'agneau|g": 18, "Épices à colombo|càc": 0.08,
+  "Citron confit|pièce": 0.7, "Confit de canard|pièce": 4.5
 };
 
 /* Formats vendus : taille dans l'unité de la recette + libellé */
@@ -113,7 +114,8 @@ const PACKS = {
   "Dés de dinde fumée": [150, "barquette de 150 g"], "Ravioles du Dauphiné": [240, "paquet de 240 g"], "Paneer": [200, "bloc de 200 g"],
   "Feuilles de brick": [10, "paquet de 10 feuilles"], "Feuilles à gyoza": [30, "paquet de 30"], "Bière brune": [330, "bouteille de 33 cl"],
   "Pain d'épices": [12, "pain d'épices (12 tranches)"], "Poudre d'amande": [125, "sachet de 125 g"], "Pruneaux": [250, "sachet de 250 g"],
-  "Gochujang": [12, "pot de 200 g"], "Châtaignes cuites": [420, "bocal de 420 g"]
+  "Gochujang": [12, "pot de 200 g"], "Châtaignes cuites": [420, "bocal de 420 g"],
+  "Citron confit": [4, "bocal de 4"], "Confit de canard": [2, "paquet de 2 cuisses"]
 };
 
 /* Placard : à vérifier, pas à racheter chaque semaine */
