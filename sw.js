@@ -4,7 +4,7 @@
 const VERSION = "mijote-3e5b2c3c6058";
 /* Les images de recettes ont leur propre cache : elles survivent aux mises à jour du code
    et ne sont pas préchargées (environ 20 Mo au total), seulement gardées à la demande. */
-const IMG_CACHE = "mijote-img-11faddb16e5d", IMG_MAX = 900;
+const IMG_CACHE = "mijote-img-84779d46bf88", IMG_MAX = 900;
 const ASSETS = [
   "./", "index.html", "css/app.css", "theme.js",
   "js/engine.js", "js/base.js", "js/state.js", "js/wizard.js", "js/plan.js", "js/catalog.js", "js/progress.js", "js/recipe.js", "js/shopping.js", "js/cook.js", "js/events.js",
