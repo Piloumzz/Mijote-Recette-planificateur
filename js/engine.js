@@ -1,6 +1,6 @@
 /* ============================================================
    MIJOTE : MOTEUR
-   Filtres, planning (restes, saison, progression), coûts calculés,
+   Filtres, planning (restes, saison, progression), coûts et ticket de caisse,
    quantités, liste de courses (placard, formats vendus).
    Dépend de data/recipes.js, data/catalog.js, data/allergens.js,
    data/origins.js, data/stores.js et data/store-prices.js.
@@ -139,7 +139,7 @@ function substituteFor(item, exclude = []) {
 }
 
 /* ---------- coûts calculés à partir des ingrédients ---------- */
-let MIN_COST = 0;
+let activeStore, activeFixes; /* enseigne et corrections en cours : voir applyStore */
 function ingredientCost(g, store, fixes) {
   const p = priceInfo(g.item, g.unit, store, fixes).price;
   if (p === undefined) return 0;
@@ -148,9 +148,45 @@ function ingredientCost(g, store, fixes) {
 /* Recalcule le coût de toutes les recettes pour une enseigne : le budget du planning suit. */
 function applyStore(store, fixes) {
   RECIPES.forEach(r => { r.costPerPerson = Math.round(r.ingredients.reduce((s, g) => s + ingredientCost(g, store, fixes), 0) * 100) / 100; });
-  MIN_COST = Math.min(...RECIPES.filter(r => isMain(r) && r.category !== "gastronomique").map(r => r.costPerPerson));
+  activeStore = store; activeFixes = fixes;
 }
 applyStore();
+
+/* ---------- ticket de caisse ----------
+   costPerPerson compte les quantités utilisées ; au magasin, on paie des paquets entiers.
+   Le budget du planning s'applique au ticket. Le placard (huile, épices...) reste compté à l'usage :
+   il n'est pas racheté chaque semaine. */
+const roundUp = (q, size) => Math.ceil(q / size - 1e-9) * size;
+/* Format acheté : celui de la correction de l'utilisateur s'il y en a une, sinon PACKS.
+   Sans format connu (vrac, boucherie), null : on paie la quantité voulue. */
+function packOf(item, unit, store = activeStore, fixes = activeFixes) {
+  const p = own(PACKS, item);
+  if (!p) return null;
+  const fix = STORE_IDS.includes(store) ? own(own(fixes, store), item + "|" + unit) : undefined;
+  return fix && !fix.out && fix.q !== p[0] ? [fix.q, byBulk(unit) ? "paquet de " + fmtShopQty(fix.q, unit) : "paquet de " + fix.q] : p;
+}
+function paidCost(item, unit, qty, store = activeStore, fixes = activeFixes) {
+  const price = priceInfo(item, unit, store, fixes).price;
+  if (price === undefined || qty <= 0) return 0;
+  const pack = PANTRY_RE.test(item) ? null : packOf(item, unit, store, fixes);
+  const q = pack ? roundUp(qty, pack[0]) : unit === "pièce" && !PANTRY_RE.test(item) ? roundUp(qty, 1) : qty;
+  return byBulk(unit) ? q * price / 1000 : q * price;
+}
+/* Panier : quantités cumulées par ingrédient. Un paquet entamé sert aux recettes suivantes. */
+function basketAdd(basket, r, portions) {
+  r.ingredients.forEach(g => { const k = g.item + "|" + g.unit, cur = basket.get(k); basket.set(k, { item: g.item, unit: g.unit, qty: (cur ? cur.qty : 0) + g.baseQty * portions }); });
+  return basket;
+}
+const basketCost = basket => [...basket.values()].reduce((s, b) => s + paidCost(b.item, b.unit, b.qty), 0);
+/* Ce qu'une recette ajoute au ticket, compte tenu de ce qui est déjà dans le panier. */
+function addedCost(basket, r, portions) {
+  let sum = 0;
+  basketAdd(new Map(), r, portions).forEach((b, k) => {
+    const had = basket.has(k) ? basket.get(k).qty : 0;
+    sum += paidCost(b.item, b.unit, had + b.qty) - paidCost(b.item, b.unit, had);
+  });
+  return sum;
+}
 /* Un ingrédient absent de PRICES compterait 0 € sans prévenir : on le signale en console
    (et tests/data.test.js fait échouer la CI). */
 const MISSING_PRICES = RECIPES.flatMap(r => r.ingredients.filter(g => PRICES[g.item + "|" + g.unit] === undefined).map(g => `${r.id} : ${g.item} (${g.unit})`));
@@ -257,39 +293,51 @@ function buildPlan(cfg, opts = {}) {
   const pool = poolFor(cfg);
   const unused = shuffle(pool, rng);
   const chosen = new Array(slots.length).fill(null);
+  const basket = new Map();
   const order = slots.map((s, k) => k).filter(k => slots[k].leftoverOf === undefined);
-  let spent = 0, overBudget = false;
+  /* Ticket de chaque recette achetée seule : partager un paquet ne peut que faire baisser le total,
+     donc réserver les moins chères garantit que la suite du planning tient dans le budget. */
+  const alone = [1, 2].map(m => gastro ? [] : pool.map(r => ({ r, c: addedCost(basket, r, P * m) })).sort((a, b) => a.c - b.c));
+  let spent = 0;
 
   order.forEach((k, pos) => {
     if (!unused.length) return;
     const mult = slots[k].feeds !== undefined ? 2 : 1;
     const remainingMults = order.slice(pos + 1).map(j => (slots[j].feeds !== undefined ? 2 : 1)).sort((a, b) => b - a);
+    const free = new Set(unused), added = new Map(unused.map(r => [r, addedCost(basket, r, P * mult)]));
+    const cheap = alone.map(l => l.filter(x => free.has(x.r)).slice(0, order.length + 1));
     const feasible = r => {
       if (gastro) return true;
-      const others = unused.filter(x => x !== r).map(x => x.costPerPerson).sort((a, b) => a - b);
-      const reserve = remainingMults.slice(0, others.length).reduce((s, m, i) => s + m * others[i], 0) * P;
-      return spent + r.costPerPerson * P * mult + reserve <= B + 1e-9;
+      const taken = new Set([r]);
+      const reserve = remainingMults.reduce((s, m) => {
+        const x = cheap[m - 1].find(y => !taken.has(y.r));
+        if (x) taken.add(x.r);
+        return s + (x ? x.c : 0);
+      }, 0);
+      return spent + added.get(r) + reserve <= B + 1e-9;
     };
     let cands = unused.filter(r => (mult === 1 || r.leftover) && feasible(r));
     if (!cands.length) cands = unused.filter(feasible);
     let pick;
     if (!cands.length) {
-      pick = unused.slice().sort((a, b) => a.costPerPerson - b.costPerPerson)[0];
-      overBudget = true;
+      /* Budget serré : la recette qui ajoute le moins au ticket, en réutilisant les paquets déjà achetés. */
+      const ok = unused.filter(r => mult === 1 || r.leftover);
+      pick = (ok.length ? ok : unused).slice().sort((a, b) => added.get(a) - added.get(b))[0];
     } else {
       const scored = cands.map(r => ({ r, s: candidateScore(r, cfg, ctx) }));
       const best = Math.min(...scored.map(x => x.s));
       let top = scored.filter(x => x.s <= best + 5).map(x => x.r);
       if (!gastro) {
         const remCount = order.length - pos;
-        const target = (B - spent) / remCount / mult;
-        const bal = top.filter(r => r.costPerPerson * P <= target * 1.3);
+        const target = (B - spent) / remCount;
+        const bal = top.filter(r => added.get(r) <= target * 1.3);
         if (bal.length) top = bal;
       }
       pick = top[Math.floor(rng() * top.length)];
     }
     if (pick.difficulty > ctx.target) ctx.challengeUsed = true;
-    spent += pick.costPerPerson * P * mult;
+    spent += added.get(pick);
+    basketAdd(basket, pick, P * mult);
     unused.splice(unused.indexOf(pick), 1);
     chosen[k] = pick;
   });
@@ -298,10 +346,22 @@ function buildPlan(cfg, opts = {}) {
   return {
     slots: slots.map((s, k) => ({ ...s, rid: chosen[k] ? chosen[k].id : null })),
     createdAt: Date.now(),
-    stats: { poolSize: pool.length, slotCount: slots.length, filled, missing: slots.length - filled, overBudget: !gastro && overBudget }
+    stats: { poolSize: pool.length, slotCount: slots.length, filled, missing: slots.length - filled, overBudget: !gastro && spent > B + 1e-9 }
   };
 }
 
+/* planCost : quantités utilisées. planTicket : ce qu'on paie en caisse, paquets entiers. */
+function planBasket(plan, P, skip = []) {
+  const basket = new Map();
+  plan.slots.forEach((sl, k) => { if (sl.rid && !skip.includes(k)) basketAdd(basket, recipeById(sl.rid), P); });
+  return basket;
+}
+const planTicket = (plan, P) => basketCost(planBasket(plan, P));
+/* Ticket approximatif de la semaine la moins chère avec ces filtres (prévient d'un budget irréaliste). */
+function cheapestTicket(cfg) {
+  const styles = cfg.styles.filter(s => s !== "gastronomique");
+  return planTicket(buildPlan({ ...cfg, styles, budget: 0 }, { rng: () => 0 }), cfg.people);
+}
 function planCost(plan, P) {
   return plan.slots.reduce((s, sl) => s + (sl.rid ? recipeById(sl.rid).costPerPerson * P : 0), 0);
 }
@@ -312,9 +372,11 @@ function slotAlternatives(plan, idx, cfg, { ignoreBudget = false } = {}) {
   const mult = sl.feeds !== undefined ? 2 : 1;
   const used = new Set(plan.slots.filter((s, k) => k !== idx && k !== sl.feeds).map(s => s.rid).filter(Boolean));
   const cur = sl.rid ? recipeById(sl.rid) : null;
-  const base = planCost(plan, P) - (cur ? cur.costPerPerson * P * mult : 0);
+  const basket = planBasket(plan, P, [idx, sl.feeds]), base = basketCost(basket);
+  /* Budget déjà dépassé : accepter au moins ce qui fait baisser le ticket. */
+  const now = planTicket(plan, P), fitsIn = t => t <= B + 1e-9 || (now > B && t < now - 0.005);
   const alts = poolFor(cfg).filter(r => !used.has(r.id) && (!cur || r.id !== cur.id) && (mult === 1 || r.leftover));
-  const fits = gastroMode(cfg) || ignoreBudget ? alts : alts.filter(r => base + r.costPerPerson * P * mult <= B + 1e-9);
+  const fits = gastroMode(cfg) || ignoreBudget ? alts : alts.filter(r => fitsIn(base + addedCost(basket, r, P * mult)));
   return { alts, fits };
 }
 function pickReplacement(plan, idx, cfg, opts = {}) {
@@ -425,8 +487,8 @@ function fmtShopQty(q, unit) {
   const lab = UNIT_LABEL[unit] || unit;
   return n + " " + (PLURAL_UNITS.has(unit) && n > 1 ? lab + "s" : lab);
 }
-function packHint(item, unit, q) {
-  const p = PACKS[item];
+function packHint(item, unit, q, store, fixes) {
+  const p = packOf(item, unit, store, fixes);
   if (!p) return "";
   const n = Math.ceil(q / p[0] - 1e-9);
   return n + " × " + p[1];
@@ -455,10 +517,11 @@ function buildShopping(plan, P, opts = {}) {
     g.items.push({
       key, item: v.item, unit: v.unit, pantry: v.pantry, src: info.src, stock: info.stock,
       cost: v.pantry ? 0 : byBulk(v.unit) ? v.qty * info.price / 1000 : v.qty * info.price,
+      paid: v.pantry ? 0 : paidCost(v.item, v.unit, v.qty, store, opts.fixes),
       hint: flagged ? [STOCK_LABEL[info.stock], other.length ? "plutôt chez " + other.map(id => STORE_LABEL[id]).join(" ou ") : "", substituteFor(v.item, opts.exclude) ? "à défaut : " + substituteFor(v.item, opts.exclude) : ""].filter(Boolean).join(" · ") : "",
       name: !v.pantry && v.unit === "pièce" ? plural(v.item, count) : v.item,
       qty: v.pantry ? "" : fmtShopQty(v.qty, v.unit),
-      pack: v.pantry ? "" : packHint(v.item, v.unit, v.qty)
+      pack: v.pantry ? "" : packHint(v.item, v.unit, v.qty, store, opts.fixes)
     });
   });
   groups.forEach(g => g.items.sort((a, b) => a.name.localeCompare(b.name, "fr")));

@@ -2,7 +2,7 @@
    MIJOTE : référentiel ingrédients
    PRICES   : prix moyen en grande surface (France, estimation 2026).
               g -> €/kg, ml -> €/L, autres unités -> € l'unité.
-   PACKS    : format vendu le plus courant (pour arrondir la liste de courses).
+   PACKS    : format vendu le plus courant (pour arrondir la liste de courses et calculer le ticket).
    PANTRY   : produits de placard, à vérifier plutôt qu'à racheter chaque semaine.
    SEASONS  : mois de pleine saison en France métropolitaine (1 = janvier).
    Pour mettre un prix à jour : modifier une seule ligne ici, tout se recalcule.
@@ -135,7 +135,13 @@ const PACKS = {
   "Croûte de vol-au-vent": [4, "paquet de 4"], "Morilles séchées": [20, "sachet de 20 g"], "Chorizo": [225, "chorizo de 225 g"],
   "Feuille de nori": [10, "paquet de 10"], "Graisse de canard": [320, "bocal de 320 g"], "Tomme fraîche": [400, "morceau de 400 g"],
   "Saumon fumé": [120, "paquet de 120 g"], "Kimchi": [300, "bocal de 300 g"], "Merguez": [6, "barquette de 6"],
-  "Farine de maïs précuite": [1000, "paquet de 1 kg"], "Vermicelles de patate douce": [400, "paquet de 400 g"]
+  "Farine de maïs précuite": [1000, "paquet de 1 kg"], "Vermicelles de patate douce": [400, "paquet de 400 g"],
+  /* vendus entiers ou en botte : poids moyens estimés */
+  "Vin blanc": [750, "bouteille de 75 cl"], "Vin rouge": [750, "bouteille de 75 cl"], "Céleri branche": [500, "pied (environ 500 g)"],
+  "Chou blanc": [1000, "chou (environ 1 kg)"], "Chou rouge": [1000, "chou (environ 1 kg)"], "Chou vert": [1000, "chou (environ 1 kg)"],
+  "Chou-fleur": [1000, "chou-fleur (environ 1 kg)"], "Brocoli": [500, "brocoli (environ 500 g)"], "Céleri-rave": [800, "céleri-rave (environ 800 g)"],
+  "Courge butternut": [1000, "courge (environ 1 kg)"], "Potimarron": [1000, "potimarron (environ 1 kg)"], "Radis": [200, "botte (environ 200 g)"],
+  "Pain de campagne": [12, "pain (environ 12 tranches)"], "Pain complet": [14, "paquet (14 tranches)"]
 };
 
 /* Placard : à vérifier, pas à racheter chaque semaine */

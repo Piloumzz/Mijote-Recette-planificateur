@@ -8,7 +8,7 @@ const STEP_HEAD = [
   ["Quels styles de cuisine ?", "Choisissez-en plusieurs. La gamme Gastronomique n'apparaît que si vous la cochez, et rend le budget indicatif."],
   ["Des restrictions alimentaires ?", "Ces filtres sont stricts : une recette qui ne les respecte pas n'est jamais proposée. Vous pouvez aussi exclure des ingrédients."],
   ["De quel matériel disposez-vous ?", "Seules les recettes réalisables avec votre équipement sont proposées."],
-  ["Budget et niveau", "Le coût est calculé à partir du prix de chaque ingrédient. Le niveau adaptatif propose un défi par semaine et monte avec vous."]
+  ["Budget et niveau", "Le budget couvre le ticket de caisse estimé, en paquets entiers. Le niveau adaptatif propose un défi par semaine et monte avec vous."]
 ];
 function wizardShell() {
   $("#view").innerHTML = `
@@ -278,7 +278,7 @@ const isRealStore = () => STORE_IDS.includes(state.cfg.store);
 const storeSeg = () => `<div class="stores" role="group" aria-label="Magasin où vous faites vos courses">${STORES.map(x => `<button type="button" class="store-btn" data-store="${x.id}" aria-pressed="${state.cfg.store === x.id}">${esc(x.label)}</button>`).join("")}</div>`;
 /* Ce que le magasin choisi change pour ce planning : total et articles à trouver ailleurs. */
 function storeResult() {
-  const label = STORE_LABEL[state.cfg.store], total = eur(Math.round(planCost(state.plan, state.cfg.people) * 100) / 100);
+  const label = STORE_LABEL[state.cfg.store], total = eur(Math.round(planTicket(state.plan, state.cfg.people) * 100) / 100);
   if (!isRealStore()) return `<p class="store-result"><strong>Prix moyens : ${total}</strong> pour la semaine. Choisissez votre magasin pour utiliser ses prix.</p>`;
   const groups = buildShopping(state.plan, state.cfg.people, { store: state.cfg.store, fixes: state.storeFixes, exclude: state.cfg.exclude });
   const items = groups.filter(g => g.aisle !== "Placard").flatMap(g => g.items), known = items.filter(i => i.src !== "estime").length;
@@ -334,10 +334,18 @@ function stepBudget() {
     </div>
     ${poolBox}`;
 }
+/* Recalculé seulement si autre chose que le budget change : le curseur appelle syncBudget à chaque pas. */
+let cheapCache = { key: "", v: 0 };
+function weekMinimum() {
+  const { budget, ...rest } = state.cfg, key = JSON.stringify([rest, state.storeFixes]);
+  if (cheapCache.key !== key) cheapCache = { key, v: cheapestTicket(state.cfg) };
+  return cheapCache.v;
+}
 function budgetPresets() {
   const n = Math.max(1, slotList(state.cfg.days, state.cfg.leftovers).length) * state.cfg.people;
-  const clamp = v => Math.min(400, Math.max(20, Math.round(v / 5) * 5));
-  return [["Éco", 2.5], ["Équilibré", 4.5], ["Confort", 7]].map(([l, per]) => ({ l, v: clamp(n * per) }));
+  const clamp = v => Math.min(400, Math.max(20, Math.ceil(v / 5) * 5)), min = weekMinimum();
+  /* Seul ou pour peu de repas, les paquets entiers pèsent plus que le prix par portion. */
+  return [["Éco", 2.5, 1.2], ["Équilibré", 4.5, 1.7], ["Confort", 7, 2.4]].map(([l, per, k]) => ({ l, v: clamp(Math.max(n * per, min * k)) }));
 }
 function syncBudget(skipInputs) {
   const { budget, people, days, leftovers } = state.cfg;
@@ -356,7 +364,8 @@ function syncBudget(skipInputs) {
   $("#b-marker").style.left = Math.min(100, (per / 10) * 100) + "%";
   $("#b-gastro").hidden = !gastroMode(state.cfg);
   const w = $("#b-warn");
-  if (per < MIN_COST && !gastroMode(state.cfg)) { w.hidden = false; w.innerHTML = `<span>Sous ${eur(MIN_COST)} par repas et par personne, aucune recette n'est assez économique. Augmentez le budget ou réduisez le nombre de repas.</span>`; }
+  const min = weekMinimum();
+  if (budget < min && !gastroMode(state.cfg)) { w.hidden = false; w.innerHTML = `<span>Budget difficile à tenir : en paquets entiers, la semaine la moins chère trouvée coûte environ ${eur(Math.ceil(min))}. Augmentez le budget ou réduisez le nombre de repas.</span>`; }
   else w.hidden = true;
   syncPool();
 }

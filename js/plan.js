@@ -89,9 +89,9 @@ function renderPlan({ intro = false, prev = null } = {}) {
       </section>
       <section class="stats" aria-label="Résumé du budget et de la nutrition">
         <div class="stat stat-cost" id="stat-cost">
-          <div class="stat-row"><p class="eyebrow">Coût estimé${isRealStore() ? " · " + esc(STORE_LABEL[cfg.store]) : ""}</p><span class="level" id="s-level"></span></div>
+          <div class="stat-row"><p class="eyebrow">Ticket estimé${isRealStore() ? " · " + esc(STORE_LABEL[cfg.store]) : ""}</p><span class="level" id="s-level"></span></div>
           <p class="stat-num"><span id="s-cost" data-v="${prev ? prev.cost : 0}"></span><span class="stat-of">sur ${eur(cfg.budget)}</span></p>
-          <div class="meter" id="s-meter" role="progressbar" aria-label="Coût estimé par rapport au budget" aria-valuemin="0" aria-valuemax="100"><span id="s-bar"${prev ? ` style="width:${prev.bar}"` : ""}></span></div>
+          <div class="meter" id="s-meter" role="progressbar" aria-label="Ticket estimé par rapport au budget" aria-valuemin="0" aria-valuemax="100"><span id="s-bar"${prev ? ` style="width:${prev.bar}"` : ""}></span></div>
           <p class="small stat-note" id="s-note"></p>
         </div>
         <div class="stat"><p class="eyebrow">Énergie</p><p class="stat-num"><span id="s-kcal" data-v="${prev ? prev.kcal : 0}"></span><small> kcal</small></p><p class="small muted">par repas et par personne, estimation</p></div>
@@ -123,8 +123,8 @@ function refreshPlanMeta() {
   const { cfg, plan } = state, P = cfg.people, B = cfg.budget, gastro = gastroMode(cfg);
   const filled = plan.slots.filter(s => s.rid);
   const missing = plan.slots.length - filled.length;
-  const nMeals = filled.length, cost = planCost(plan, P), over = !gastro && cost > B + 0.005;
-  const perMeal = nMeals ? cost / (nMeals * P) : 0, lvl = budgetLevel(perMeal);
+  const nMeals = filled.length, cost = planTicket(plan, P), used = planCost(plan, P), over = !gastro && cost > B + 0.005;
+  const perMeal = nMeals ? used / (nMeals * P) : 0, lvl = budgetLevel(perMeal);
   const avgK = nMeals ? Math.round(filled.reduce((s, x) => s + recipeById(x.rid).calories, 0) / nMeals) : 0;
   const avgP = nMeals ? Math.round(filled.reduce((s, x) => s + recipeById(x.rid).protein, 0) / nMeals) : 0;
   const fallback = cfg.styles.length ? cookedSlots(filled).filter(s => !prefersStyle(recipeById(s.rid), cfg)).length : 0;
@@ -139,9 +139,10 @@ function refreshPlanMeta() {
   bar.style.width = pct + "%";
   $("#s-meter").setAttribute("aria-valuenow", Math.round(pct));
   $("#s-meter").setAttribute("aria-valuetext", `${eur(cost)} sur ${eur(B)}`);
+  const usedNote = `Vos repas n'en utilisent que ${eur(Math.round(used * 100) / 100)}, soit ${eur(Math.round(perMeal * 100) / 100)} par personne et par repas : le reste sert les semaines suivantes ou se congèle.`;
   $("#s-note").innerHTML = gastro
-    ? `Mode gastronomique : budget indicatif de ${eur(B)}${cost > B ? `, dépassé de <b>${eur(cost - B)}</b>` : ""}. Soit ${eur(Math.round(perMeal * 100) / 100)} par personne et par repas.`
-    : `${over ? `Dépassement de <b>${eur(cost - B)}</b>` : `Marge restante : <b>${eur(B - cost)}</b>`}, soit ${eur(Math.round(perMeal * 100) / 100)} par personne et par repas.`;
+    ? `Mode gastronomique : budget indicatif de ${eur(B)}${cost > B ? `, dépassé de <b>${eur(cost - B)}</b>` : ""}. ${usedNote}`
+    : `${over ? `Dépassement de <b>${eur(cost - B)}</b>` : `Marge restante : <b>${eur(B - cost)}</b>`}, paquets entiers compris. ${usedNote}`;
   const lv = $("#s-level"); lv.textContent = lvl.label; lv.dataset.l = lvl.id;
   const alerts = [];
   if (over) alerts.push(`<div class="alert tone-err" role="alert"><span><strong>Budget dépassé de ${eur(cost - B)}.</strong> Augmentez le budget, réduisez le nombre de repas ou activez les restes pour le midi.</span></div>`);

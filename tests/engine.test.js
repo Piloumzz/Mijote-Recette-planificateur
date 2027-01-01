@@ -73,8 +73,43 @@ test("budget respecté quand il est atteignable", () => {
   for (const seed of SEEDS) {
     const c = cfg({ budget: 40 }), p = E.buildPlan(c, { rng: seeded(seed) });
     assert.equal(p.stats.overBudget, false);
-    assert.ok(E.planCost(p, c.people) <= c.budget + 1e-9, `coût ${E.planCost(p, c.people)} > ${c.budget}`);
+    assert.ok(E.planTicket(p, c.people) <= c.budget + 1e-9, `ticket ${E.planTicket(p, c.people)} > ${c.budget}`);
   }
+});
+
+test("ticket : paquets entiers, et un paquet entamé sert aux recettes suivantes", () => {
+  const near = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-9, `${m} : ${a} au lieu de ${b}`);
+  near(E.paidCost("Riz basmati", "g", 140), 3, "140 g de riz : un paquet de 1 kg");
+  near(E.paidCost("Riz basmati", "g", 1001), 6, "un gramme de trop : deux paquets");
+  near(E.paidCost("Œuf", "pièce", 2), 1.8, "une boîte de 6");
+  near(E.paidCost("Oignon", "pièce", 0.5), 0.25, "pas de demi-oignon en magasin");
+  near(E.paidCost("Blanc de poulet", "g", 300), 3.9, "au poids, sans format");
+  near(E.paidCost("Huile d'olive", "ml", 15), 0.18, "placard compté à l'usage");
+  const one = { slots: [{ day: 0, meal: "dinner", rid: "p01" }] }, two = { slots: [...one.slots, { day: 1, meal: "dinner", rid: "p01" }] };
+  assert.ok(E.planTicket(two, 2) < 2 * E.planTicket(one, 2), "le deuxième plat réutilise les paquets");
+});
+
+test("ticket : le prix saisi pour un autre format remplace le paquet par défaut", () => {
+  const fixes = { aldi: { "Riz basmati|g": { p: 1.49, q: 500 } } };
+  assert.ok(Math.abs(E.paidCost("Riz basmati", "g", 140, "aldi", fixes) - 1.49) < 1e-9);
+  const it = E.buildShopping({ slots: [{ day: 0, meal: "dinner", rid: "p01" }] }, 2, { store: "aldi", fixes }).flatMap(g => g.items).find(i => i.item === "Riz basmati");
+  assert.equal(it.pack, "1 × paquet de 500 g");
+});
+
+test("ticket : jamais inférieur aux quantités utilisées, et signalé s'il dépasse le budget", () => {
+  for (const seed of SEEDS) for (const c of [cfg({ budget: 30 }), cfg({ budget: 60, people: 1 }), cfg({ budget: 90, days: week("both"), leftovers: true })]) {
+    const p = E.buildPlan(c, { rng: seeded(seed) }), t = E.planTicket(p, c.people);
+    assert.ok(t >= E.planCost(p, c.people) - 0.1);
+    assert.equal(p.stats.overBudget, t > c.budget + 1e-6);
+  }
+});
+
+test("remplacement : respecte le budget, ou fait baisser un ticket déjà trop élevé", () => {
+  const c = cfg({ budget: 60 }), p = E.buildPlan(c, { rng: seeded(7) });
+  const swap = (plan, id) => E.planTicket({ slots: plan.slots.map((s, k) => (k === 0 ? { ...s, rid: id } : s)) }, c.people);
+  for (const r of E.slotAlternatives(p, 0, c).fits) assert.ok(swap(p, r.id) <= 60 + 1e-6, r.id);
+  const now = E.planTicket(p, c.people), fits = E.slotAlternatives(p, 0, { ...c, budget: 20 }).fits;
+  for (const r of fits) assert.ok(swap(p, r.id) < now, r.id);
 });
 
 test("budget impossible : le planning le signale au lieu de mentir", () => {
@@ -207,7 +242,7 @@ test("enseigne : le coût des recettes et le budget du planning suivent, puis re
   assert.notDeepEqual(F.RECIPES.map(r => r.costPerPerson), before);
   for (const seed of SEEDS) {
     const p = F.buildPlan(cfg({ budget: 60, store: "lidl" }), { rng: seeded(seed) });
-    if (!p.stats.overBudget) assert.ok(F.planCost(p, 2) <= 60 + 1e-6);
+    if (!p.stats.overBudget) assert.ok(F.planTicket(p, 2) <= 60 + 1e-6);
   }
   F.applyStore("moyenne", {});
   assert.deepEqual(F.RECIPES.map(r => r.costPerPerson), before);
@@ -225,6 +260,8 @@ test("enseigne : le total de la liste (hors placard) concorde avec le coût du p
       pantry += 2 * g.baseQty * price / (g.unit === "g" || g.unit === "ml" ? 1000 : 1);
     }
     assert.ok(Math.abs(list + pantry - F.planCost(p, 2)) < 0.1, `${store} : ${list + pantry} contre ${F.planCost(p, 2)}`);
+    const paid = F.buildShopping(p, 2, { store, fixes }).flatMap(g => g.items).reduce((s, it) => s + it.paid, 0);
+    assert.ok(Math.abs(paid + pantry - F.planTicket(p, 2)) < 0.01, `${store} : ticket ${paid + pantry} contre ${F.planTicket(p, 2)}`);
   }
 });
 
