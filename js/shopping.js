@@ -45,7 +45,7 @@ function fixForm(it) {
 function shopRow(it) {
   const real = isRealStore(), open = real && shopEdit === it.key;
   return `<li><div class="shop-row"><label class="check"><input type="checkbox" class="vh" data-item="${esc(it.key)}" ${state.checked.has(it.key) ? "checked" : ""}><span class="tick" aria-hidden="true">${TICK}</span><span class="qty">${esc(it.qty)}</span><span class="txt">${esc(it.name)}${it.pack ? `<span class="pack">${esc(it.pack)}</span>` : ""}${it.hint ? `<span class="pack stock-hint">${esc(it.hint)}</span>` : ""}</span></label>${real
-    ? `<button type="button" class="price-btn" data-price="${esc(it.key)}" aria-expanded="${open}" aria-label="${esc(`${it.name} : ${eur(Math.round(it.cost * 100) / 100)}, prix ${SRC_LABEL[it.src]}. Corriger`)}"><b>${eur(Math.round(it.cost * 100) / 100)}</b><span class="src" data-src="${it.src}">${SRC_LABEL[it.src]}</span></button>` : ""}</div>${open ? fixForm(it) : ""}</li>`;
+    ? `<button type="button" class="price-btn" data-price="${esc(it.key)}" aria-expanded="${open}" aria-label="${esc(`${it.name} : ${eur(Math.round(it.paid * 100) / 100)}, prix ${SRC_LABEL[it.src]}. Corriger`)}"><b>${eur(Math.round(it.paid * 100) / 100)}</b><span class="src" data-src="${it.src}">${SRC_LABEL[it.src]}</span></button>` : ""}</div>${open ? fixForm(it) : ""}</li>`;
 }
 function shopBody() {
   const groups = buildShopping(state.plan, state.cfg.people, { store: state.cfg.store, fixes: state.storeFixes, exclude: state.cfg.exclude });
@@ -53,7 +53,7 @@ function shopBody() {
   const main = groups.filter(g => g.aisle !== "Placard"), pantry = groups.find(g => g.aisle === "Placard");
   const items = main.flatMap(g => g.items), total = items.length;
   const meals = state.plan.slots.filter(s => s.rid).length, P = state.cfg.people, real = isRealStore();
-  const sum = items.reduce((s, it) => s + it.cost, 0), sure = items.reduce((s, it) => s + (it.src === "estime" ? 0 : it.cost), 0);
+  const sum = items.reduce((s, it) => s + it.paid, 0), sure = items.reduce((s, it) => s + (it.src === "estime" ? 0 : it.paid), 0);
   return `
     <header class="shop-head">
       <div class="ring" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="26" class="ring-track"/><circle cx="32" cy="32" r="26" class="ring-fill" id="ring-fill" stroke-dasharray="${RING_C}" stroke-dashoffset="${RING_C}"/></svg><b id="ring-pct">0%</b></div>
@@ -62,8 +62,8 @@ function shopBody() {
     </header>
     <section class="shop-store" aria-label="Magasin et total">
       ${storeSeg()}
-      <p class="shop-total" role="status"><span>Total estimé${real ? " chez " + esc(STORE_LABEL[state.cfg.store]) : ""}</span><b>${eur(Math.round(planCost(state.plan, P) * 100) / 100)}</b></p>
-      <p class="small muted">${real ? `${sum ? Math.round(sure / sum * 100) : 0} % du montant hors placard vient de prix relevés ou saisis par vous, le reste est estimé. Touchez un prix pour le corriger. ` : ""}Calculé sur les quantités utilisées, placard compris : le ticket de caisse sera plus élevé, car les paquets s'achètent entiers.</p>
+      <p class="shop-total" role="status"><span>Ticket estimé${real ? " chez " + esc(STORE_LABEL[state.cfg.store]) : ""}</span><b>${eur(Math.round(planTicket(state.plan, P) * 100) / 100)}</b></p>
+      <p class="small muted">${real ? `${sum ? Math.round(sure / sum * 100) : 0} % du montant hors placard vient de prix relevés ou saisis par vous, le reste est estimé. Touchez un prix pour le corriger. ` : ""}Calculé en paquets entiers. Le placard n'est compté que pour les quantités utilisées : prévoyez plus s'il vous manque des épices ou de l'huile. Ce que vous avez déjà chez vous n'est pas déduit.</p>
     </section>
     ${main.map(g => `
       <section class="aisle${g.aisle === ELSEWHERE ? " aisle-check" : ""}" aria-label="${esc(g.aisle)}" style="--c:${AISLE_COLOR[g.aisle]}">

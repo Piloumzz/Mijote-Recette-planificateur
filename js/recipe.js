@@ -211,9 +211,9 @@ function startPicker(idx) {
 }
 function assignFromPicker(rid) {
   const idx = state.picker, cfg = state.cfg;
-  const before = planCost(state.plan, cfg.people);
+  const before = planTicket(state.plan, cfg.people);
   assignSlot(state.plan, idx, rid);
-  const after = planCost(state.plan, cfg.people);
+  const after = planTicket(state.plan, cfg.people);
   state.picker = null;
   closeModal(true);
   state.tab = "plan";

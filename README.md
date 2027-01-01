@@ -42,6 +42,8 @@ Netlify ou Cloudflare Pages fonctionnent aussi (glisser-déposer du dossier).
 
 Le coût de chaque recette est calculé à partir de `PRICES` : modifier un prix met à jour toutes les recettes.
 
+Le budget, lui, s'applique au **ticket estimé** (`planTicket`) : les quantités de la semaine sont cumulées, puis arrondies aux paquets entiers de `PACKS`. Un paquet entamé par une recette sert aux suivantes. Le coût des quantités utilisées (`planCost`) reste affiché à côté.
+
 ## Choisir son magasin
 
 En haut du planning, à l'étape budget ou dans la liste de courses : « Moyenne » (par défaut), Aldi, Lidl, Carrefour, Auchan ou Intermarché. Le choix change le coût des recettes, donc le budget du planning. Changer de magasin ne modifie pas un planning existant.
@@ -140,7 +142,7 @@ Travailler avec git en local (clone, commit, push) plutôt que par l'upload de l
 
 - Prix (estimations 2026, grande surface), calories et protéines sont des estimations, pas des mesures.
 - Enseignes : 41 ingrédients relevés chez Aldi, 97 chez Lidl, 124 à 134 chez Carrefour, Auchan et Intermarché, sur 322. Certains ne reposent que sur un seul prix, et les prix varient selon le magasin. Ne pas s'en servir pour comparer les enseignes : les produits relevés ne sont pas les mêmes (marques nationales chez les unes, marques de distributeur chez les autres).
-- Le coût compte les quantités utilisées, pas les paquets entiers : le ticket de caisse sera plus élevé.
+- Le ticket estimé ne déduit pas ce que vous avez déjà chez vous, et ne compte le placard (huile, épices) qu'à l'usage. Les articles sans format dans `PACKS` (vrac, boucherie) sont comptés au poids exact.
 - Avec un seul appareil (seulement micro-ondes, air fryer ou cuiseur vapeur), le choix de recettes reste limité.
 
 ## Licence
